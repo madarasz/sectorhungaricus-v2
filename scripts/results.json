@@ -5,6 +5,10 @@
             "min_tournaments": 1,
             "tournaments": [
                 {
+                    "name": "Contrast Clash - November 2026",
+                    "bcp_id": "OxNZXfrYQBNR"
+                },
+                {
                     "name": "TTS Liga #2",
                     "bcp_id": "o0R3SmfUqj8Y"
                 },
@@ -19,25 +23,9 @@
             ],
             "players": [
                 {
-                    "id": "FcxMFW6YGC",
-                    "name": "Istvan Madarasz",
-                    "rank": 1,
-                    "elo": 1598,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 0,
-                    "tournaments": [
-                        {
-                            "name": "TTS Liga #2",
-                            "faction": "Deathwatch",
-                            "elo_change": 98
-                        }
-                    ]
-                },
-                {
                     "id": "VYHC05G2Q9",
                     "name": "Sándor Ágota",
-                    "rank": 2,
+                    "rank": 1,
                     "elo": 1591,
                     "wins": 7,
                     "draws": 0,
@@ -52,6 +40,27 @@
                             "name": "Ordo Arrabona #2",
                             "faction": "Inquisitorial Agents",
                             "elo_change": -52
+                        }
+                    ]
+                },
+                {
+                    "id": "FcxMFW6YGC",
+                    "name": "Istvan Madarasz",
+                    "rank": 2,
+                    "elo": 1587,
+                    "wins": 5,
+                    "draws": 1,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "TTS Liga #2",
+                            "faction": "Deathwatch",
+                            "elo_change": 98
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Deathwatch",
+                            "elo_change": -11
                         }
                     ]
                 },
@@ -77,9 +86,51 @@
                     ]
                 },
                 {
+                    "id": "8CNWfK1ydjAc",
+                    "name": "Lőrinc Soós",
+                    "rank": 4,
+                    "elo": 1572,
+                    "wins": 4,
+                    "draws": 1,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Brood Brothers",
+                            "elo_change": 54
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Brood Brothers",
+                            "elo_change": 18
+                        }
+                    ]
+                },
+                {
+                    "id": "5311PUN37U",
+                    "name": "Omar Bandar",
+                    "rank": 5,
+                    "elo": 1570,
+                    "wins": 4,
+                    "draws": 2,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Fellgor Ravagers",
+                            "elo_change": 48
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Exodite Dragon Masters",
+                            "elo_change": 22
+                        }
+                    ]
+                },
+                {
                     "id": "CX52MVLLE7",
                     "name": "Gergely Darmos",
-                    "rank": 4,
+                    "rank": 6,
                     "elo": 1555,
                     "wins": 4,
                     "draws": 0,
@@ -95,7 +146,7 @@
                 {
                     "id": "oR63vcViuRP3",
                     "name": "Federico Berluskony",
-                    "rank": 4,
+                    "rank": 6,
                     "elo": 1555,
                     "wins": 2,
                     "draws": 1,
@@ -109,25 +160,9 @@
                     ]
                 },
                 {
-                    "id": "8CNWfK1ydjAc",
-                    "name": "Lőrinc Soós",
-                    "rank": 6,
-                    "elo": 1554,
-                    "wins": 2,
-                    "draws": 1,
-                    "losses": 0,
-                    "tournaments": [
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Brood Brothers",
-                            "elo_change": 54
-                        }
-                    ]
-                },
-                {
                     "id": "8X7T1T70T7",
                     "name": "Dávid Nagy",
-                    "rank": 7,
+                    "rank": 8,
                     "elo": 1550,
                     "wins": 3,
                     "draws": 0,
@@ -141,25 +176,30 @@
                     ]
                 },
                 {
-                    "id": "5311PUN37U",
-                    "name": "Omar Bandar",
-                    "rank": 8,
-                    "elo": 1548,
-                    "wins": 3,
+                    "id": "MJ9CVFF33X",
+                    "name": "Róbert Károly",
+                    "rank": 9,
+                    "elo": 1549,
+                    "wins": 5,
                     "draws": 0,
-                    "losses": 1,
+                    "losses": 3,
                     "tournaments": [
                         {
                             "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Fellgor Ravagers",
-                            "elo_change": 48
+                            "faction": "Wrecka Krew",
+                            "elo_change": 29
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Wrecka Krew",
+                            "elo_change": 20
                         }
                     ]
                 },
                 {
                     "id": "EPYx2IJCcj23",
                     "name": "Istvan Losonczi",
-                    "rank": 8,
+                    "rank": 10,
                     "elo": 1548,
                     "wins": 3,
                     "draws": 0,
@@ -173,9 +213,35 @@
                     ]
                 },
                 {
+                    "id": "7BA37A23AG",
+                    "name": "Márton Mati",
+                    "rank": 11,
+                    "elo": 1544,
+                    "wins": 5,
+                    "draws": 1,
+                    "losses": 4,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Nemesis Claw",
+                            "elo_change": -75
+                        },
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Nemesis Claw",
+                            "elo_change": 34
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Nemesis Claw",
+                            "elo_change": 85
+                        }
+                    ]
+                },
+                {
                     "id": "bBprM45472wL",
                     "name": "Andrej andrej2200",
-                    "rank": 10,
+                    "rank": 12,
                     "elo": 1543,
                     "wins": 2,
                     "draws": 1,
@@ -191,7 +257,7 @@
                 {
                     "id": "WFZkqTxeAF0X",
                     "name": "Dávid Gunst",
-                    "rank": 11,
+                    "rank": 13,
                     "elo": 1542,
                     "wins": 2,
                     "draws": 1,
@@ -205,9 +271,30 @@
                     ]
                 },
                 {
+                    "id": "Z1jtDyM2tgib",
+                    "name": "Ádám Kriza",
+                    "rank": 14,
+                    "elo": 1535,
+                    "wins": 3,
+                    "draws": 1,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Plague Marines",
+                            "elo_change": -2
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": 37
+                        }
+                    ]
+                },
+                {
                     "id": "Ir7VLvcwBV",
                     "name": "Dominik Öller",
-                    "rank": 12,
+                    "rank": 14,
                     "elo": 1535,
                     "wins": 2,
                     "draws": 0,
@@ -221,25 +308,9 @@
                     ]
                 },
                 {
-                    "id": "MJ9CVFF33X",
-                    "name": "Róbert Károly",
-                    "rank": 13,
-                    "elo": 1529,
-                    "wins": 3,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Wrecka Krew",
-                            "elo_change": 29
-                        }
-                    ]
-                },
-                {
                     "id": "QALEQ4LMPG",
                     "name": "RadoVan Gallai",
-                    "rank": 14,
+                    "rank": 16,
                     "elo": 1526,
                     "wins": 1,
                     "draws": 2,
@@ -255,7 +326,7 @@
                 {
                     "id": "M60FB4YA4K",
                     "name": "Gombás Bence",
-                    "rank": 15,
+                    "rank": 17,
                     "elo": 1525,
                     "wins": 3,
                     "draws": 0,
@@ -271,7 +342,7 @@
                 {
                     "id": "9X338XRL0W",
                     "name": "Csaba Jerzsabek",
-                    "rank": 15,
+                    "rank": 17,
                     "elo": 1525,
                     "wins": 2,
                     "draws": 1,
@@ -287,7 +358,7 @@
                 {
                     "id": "xhzwId2YZ7",
                     "name": "Lóránd “Clostry” Papp",
-                    "rank": 17,
+                    "rank": 19,
                     "elo": 1523,
                     "wins": 2,
                     "draws": 1,
@@ -301,25 +372,67 @@
                     ]
                 },
                 {
-                    "id": "vE9a72A3rk",
-                    "name": "Gábor Kiss",
-                    "rank": 18,
-                    "elo": 1505,
+                    "id": "TNHH1AVCYQ",
+                    "name": "SInka Gabor",
+                    "rank": 19,
+                    "elo": 1523,
                     "wins": 2,
                     "draws": 0,
-                    "losses": 2,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": 23
+                        }
+                    ]
+                },
+                {
+                    "id": "46EYFWQMYA",
+                    "name": "Dániel Károly",
+                    "rank": 21,
+                    "elo": 1519,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": 0
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Hierotek Circle",
+                            "elo_change": 19
+                        }
+                    ]
+                },
+                {
+                    "id": "vE9a72A3rk",
+                    "name": "Gábor Kiss",
+                    "rank": 22,
+                    "elo": 1506,
+                    "wins": 3,
+                    "draws": 1,
+                    "losses": 3,
                     "tournaments": [
                         {
                             "name": "TTS Liga #2",
                             "faction": "Murderwing",
                             "elo_change": 5
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Murderwing",
+                            "elo_change": 1
                         }
                     ]
                 },
                 {
                     "id": "klus9GDt2XE7",
                     "name": "Novak Botond",
-                    "rank": 19,
+                    "rank": 23,
                     "elo": 1502,
                     "wins": 2,
                     "draws": 0,
@@ -335,7 +448,7 @@
                 {
                     "id": "94B1KX1DQ6",
                     "name": "Attila Pulger",
-                    "rank": 19,
+                    "rank": 23,
                     "elo": 1502,
                     "wins": 2,
                     "draws": 0,
@@ -351,7 +464,7 @@
                 {
                     "id": "hIz4hMDU7Qgw",
                     "name": "Artur Lencsés",
-                    "rank": 19,
+                    "rank": 23,
                     "elo": 1502,
                     "wins": 2,
                     "draws": 0,
@@ -365,25 +478,9 @@
                     ]
                 },
                 {
-                    "id": "46EYFWQMYA",
-                    "name": "Dániel Károly",
-                    "rank": 22,
-                    "elo": 1500,
-                    "wins": 2,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": 0
-                        }
-                    ]
-                },
-                {
                     "id": "AqzkqzUGsYk8",
                     "name": "Gaspar Nemeth",
-                    "rank": 22,
+                    "rank": 26,
                     "elo": 1500,
                     "wins": 2,
                     "draws": 0,
@@ -399,7 +496,7 @@
                 {
                     "id": "LAkP193dbQ4s",
                     "name": "Dominik Szarvas",
-                    "rank": 22,
+                    "rank": 26,
                     "elo": 1500,
                     "wins": 2,
                     "draws": 0,
@@ -415,7 +512,7 @@
                 {
                     "id": "E06L4XEMQ7",
                     "name": "Szecsodi Patrik",
-                    "rank": 25,
+                    "rank": 28,
                     "elo": 1498,
                     "wins": 1,
                     "draws": 2,
@@ -429,25 +526,9 @@
                     ]
                 },
                 {
-                    "id": "Z1jtDyM2tgib",
-                    "name": "Ádám Kriza",
-                    "rank": 25,
-                    "elo": 1498,
-                    "wins": 1,
-                    "draws": 1,
-                    "losses": 1,
-                    "tournaments": [
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Plague Marines",
-                            "elo_change": -2
-                        }
-                    ]
-                },
-                {
                     "id": "MM4LYb4oN78R",
                     "name": "Zsolt Sáfrányos",
-                    "rank": 27,
+                    "rank": 29,
                     "elo": 1497,
                     "wins": 2,
                     "draws": 0,
@@ -463,7 +544,7 @@
                 {
                     "id": "Y9THNTUYLK",
                     "name": "Barnabás László",
-                    "rank": 28,
+                    "rank": 30,
                     "elo": 1479,
                     "wins": 1,
                     "draws": 1,
@@ -479,7 +560,7 @@
                 {
                     "id": "YHCjHfMU5p",
                     "name": "Lakatos János",
-                    "rank": 28,
+                    "rank": 30,
                     "elo": 1479,
                     "wins": 1,
                     "draws": 0,
@@ -495,7 +576,7 @@
                 {
                     "id": "LfMPbiaHuJaC",
                     "name": "Sandor Magyar",
-                    "rank": 28,
+                    "rank": 30,
                     "elo": 1479,
                     "wins": 1,
                     "draws": 0,
@@ -511,7 +592,7 @@
                 {
                     "id": "Zgi6NgA2g9",
                     "name": "Matteo Facchino",
-                    "rank": 31,
+                    "rank": 33,
                     "elo": 1478,
                     "wins": 0,
                     "draws": 3,
@@ -525,9 +606,25 @@
                     ]
                 },
                 {
+                    "id": "HPGSNpjWTtl3",
+                    "name": "András Szilassi",
+                    "rank": 33,
+                    "elo": 1478,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": -22
+                        }
+                    ]
+                },
+                {
                     "id": "FuAQE1plD0tM",
                     "name": "Gergely Acosta",
-                    "rank": 32,
+                    "rank": 35,
                     "elo": 1477,
                     "wins": 1,
                     "draws": 1,
@@ -541,9 +638,25 @@
                     ]
                 },
                 {
+                    "id": "HjTZpPLRYzcs",
+                    "name": "Zsolt Galba",
+                    "rank": 35,
+                    "elo": 1477,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Ratlings",
+                            "elo_change": -23
+                        }
+                    ]
+                },
+                {
                     "id": "UAHFDTNGE1",
                     "name": "Csimma Vilmos",
-                    "rank": 33,
+                    "rank": 37,
                     "elo": 1475,
                     "wins": 1,
                     "draws": 1,
@@ -557,25 +670,9 @@
                     ]
                 },
                 {
-                    "id": "LLNhIcmRCW",
-                    "name": "Péter Oláh",
-                    "rank": 33,
-                    "elo": 1475,
-                    "wins": 0,
-                    "draws": 3,
-                    "losses": 1,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": -25
-                        }
-                    ]
-                },
-                {
                     "id": "cOHk4iYN1y4p",
                     "name": "Dávid Viniczay",
-                    "rank": 35,
+                    "rank": 38,
                     "elo": 1473,
                     "wins": 1,
                     "draws": 1,
@@ -589,30 +686,30 @@
                     ]
                 },
                 {
-                    "id": "7BA37A23AG",
-                    "name": "Márton Mati",
-                    "rank": 36,
-                    "elo": 1459,
-                    "wins": 2,
-                    "draws": 1,
-                    "losses": 4,
+                    "id": "LLNhIcmRCW",
+                    "name": "Péter Oláh",
+                    "rank": 39,
+                    "elo": 1455,
+                    "wins": 1,
+                    "draws": 3,
+                    "losses": 3,
                     "tournaments": [
                         {
                             "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Nemesis Claw",
-                            "elo_change": -75
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": -25
                         },
                         {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Nemesis Claw",
-                            "elo_change": 34
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "XV26 Stealth Battlesuits",
+                            "elo_change": -20
                         }
                     ]
                 },
                 {
                     "id": "wxizNvJJMu",
                     "name": "Kovács István Tamás",
-                    "rank": 37,
+                    "rank": 40,
                     "elo": 1453,
                     "wins": 1,
                     "draws": 0,
@@ -628,7 +725,7 @@
                 {
                     "id": "d357dPnkg63q",
                     "name": "Gabor Szentannai",
-                    "rank": 38,
+                    "rank": 41,
                     "elo": 1452,
                     "wins": 1,
                     "draws": 0,
@@ -644,7 +741,7 @@
                 {
                     "id": "HiZJvScWGiuz",
                     "name": "Mark Lukovics",
-                    "rank": 38,
+                    "rank": 41,
                     "elo": 1452,
                     "wins": 1,
                     "draws": 0,
@@ -660,7 +757,7 @@
                 {
                     "id": "EHV1LKB7G8",
                     "name": "Tamás Szücs",
-                    "rank": 38,
+                    "rank": 41,
                     "elo": 1452,
                     "wins": 1,
                     "draws": 0,
@@ -676,7 +773,7 @@
                 {
                     "id": "wbzJZYbJthZp",
                     "name": "Lili Bor",
-                    "rank": 41,
+                    "rank": 44,
                     "elo": 1450,
                     "wins": 1,
                     "draws": 0,
@@ -692,7 +789,7 @@
                 {
                     "id": "Crm610QuK3t8",
                     "name": "Grónás Máté László",
-                    "rank": 41,
+                    "rank": 44,
                     "elo": 1450,
                     "wins": 1,
                     "draws": 0,
@@ -708,7 +805,7 @@
                 {
                     "id": "nEP7FJneZe6G",
                     "name": "Szalai Mátyás",
-                    "rank": 43,
+                    "rank": 46,
                     "elo": 1445,
                     "wins": 0,
                     "draws": 1,
@@ -724,7 +821,7 @@
                 {
                     "id": "2A8AFPUY6J",
                     "name": "Martin Szalontai",
-                    "rank": 44,
+                    "rank": 47,
                     "elo": 1430,
                     "wins": 0,
                     "draws": 0,
@@ -738,9 +835,41 @@
                     ]
                 },
                 {
+                    "id": "jtwxwGZPqAe1",
+                    "name": "Dénes Csóka",
+                    "rank": 48,
+                    "elo": 1428,
+                    "wins": 0,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Blades of Khaine",
+                            "elo_change": -72
+                        }
+                    ]
+                },
+                {
+                    "id": "EPKJADKQCL",
+                    "name": "Péter Kóbor",
+                    "rank": 49,
+                    "elo": 1423,
+                    "wins": 0,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Deathwatch",
+                            "elo_change": -77
+                        }
+                    ]
+                },
+                {
                     "id": "6TX7YAB8VM",
                     "name": "Péter Sinkó",
-                    "rank": 45,
+                    "rank": 50,
                     "elo": 1419,
                     "wins": 0,
                     "draws": 0,
@@ -756,7 +885,7 @@
                 {
                     "id": "oIxkuGrPphAS",
                     "name": "Bence Janicsek",
-                    "rank": 46,
+                    "rank": 51,
                     "elo": 1392,
                     "wins": 0,
                     "draws": 2,
@@ -2700,6 +2829,10 @@
             "min_tournaments": 3,
             "tournaments": [
                 {
+                    "name": "Contrast Clash - November 2026",
+                    "bcp_id": "OxNZXfrYQBNR"
+                },
+                {
                     "name": "TTS Liga #2",
                     "bcp_id": "o0R3SmfUqj8Y"
                 },
@@ -2838,9 +2971,9 @@
                     "id": "5311PUN37U",
                     "name": "Omar Bandar",
                     "rank": 2,
-                    "elo": 1705,
-                    "wins": 15,
-                    "draws": 1,
+                    "elo": 1709,
+                    "wins": 16,
+                    "draws": 3,
                     "losses": 4,
                     "tournaments": [
                         {
@@ -2872,6 +3005,11 @@
                             "name": "2026 Invitational",
                             "faction": "Exodite Dragon Masters",
                             "elo_change": 68
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Exodite Dragon Masters",
+                            "elo_change": 4
                         }
                     ]
                 },
@@ -2907,54 +3045,13 @@
                     ]
                 },
                 {
-                    "id": "FcxMFW6YGC",
-                    "name": "Istvan Madarasz",
-                    "rank": 4,
-                    "elo": 1682,
-                    "wins": 14,
-                    "draws": 2,
-                    "losses": 5,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Wrecka Krew",
-                            "elo_change": -25
-                        },
-                        {
-                            "name": "Contrast Clash - March 2026",
-                            "faction": "Murderwing",
-                            "elo_change": 71
-                        },
-                        {
-                            "name": "TTS Liga",
-                            "faction": "Chaos Cult",
-                            "elo_change": 19
-                        },
-                        {
-                            "name": "Contrast Clash - June 2026",
-                            "faction": "Chaos Cult",
-                            "elo_change": 26
-                        },
-                        {
-                            "name": "Contrast Clash - September 2026",
-                            "faction": "Deathwatch",
-                            "elo_change": 15
-                        },
-                        {
-                            "name": "TTS Liga #2",
-                            "faction": "Deathwatch",
-                            "elo_change": 76
-                        }
-                    ]
-                },
-                {
                     "id": "8CNWfK1ydjAc",
                     "name": "Lőrinc Soós",
                     "rank": 4,
-                    "elo": 1682,
-                    "wins": 20,
+                    "elo": 1687,
+                    "wins": 22,
                     "draws": 2,
-                    "losses": 9,
+                    "losses": 10,
                     "tournaments": [
                         {
                             "name": "Contrast Clash - February 2026",
@@ -3005,6 +3102,57 @@
                             "name": "Ordo Arrabona #2",
                             "faction": "Brood Brothers",
                             "elo_change": 30
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Brood Brothers",
+                            "elo_change": 5
+                        }
+                    ]
+                },
+                {
+                    "id": "FcxMFW6YGC",
+                    "name": "Istvan Madarasz",
+                    "rank": 5,
+                    "elo": 1674,
+                    "wins": 15,
+                    "draws": 3,
+                    "losses": 6,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Wrecka Krew",
+                            "elo_change": -25
+                        },
+                        {
+                            "name": "Contrast Clash - March 2026",
+                            "faction": "Murderwing",
+                            "elo_change": 71
+                        },
+                        {
+                            "name": "TTS Liga",
+                            "faction": "Chaos Cult",
+                            "elo_change": 19
+                        },
+                        {
+                            "name": "Contrast Clash - June 2026",
+                            "faction": "Chaos Cult",
+                            "elo_change": 26
+                        },
+                        {
+                            "name": "Contrast Clash - September 2026",
+                            "faction": "Deathwatch",
+                            "elo_change": 15
+                        },
+                        {
+                            "name": "TTS Liga #2",
+                            "faction": "Deathwatch",
+                            "elo_change": 76
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Deathwatch",
+                            "elo_change": -8
                         }
                     ]
                 },
@@ -3156,10 +3304,10 @@
                     "id": "MJ9CVFF33X",
                     "name": "Róbert Károly",
                     "rank": 10,
-                    "elo": 1606,
-                    "wins": 14,
+                    "elo": 1620,
+                    "wins": 16,
                     "draws": 0,
-                    "losses": 10,
+                    "losses": 11,
                     "tournaments": [
                         {
                             "name": "Contrast Double Clash - November 2025",
@@ -3195,29 +3343,18 @@
                             "name": "Contrast Clash - October 2026",
                             "faction": "Wrecka Krew",
                             "elo_change": 37
-                        }
-                    ]
-                },
-                {
-                    "id": "HPGSNpjWTtl3",
-                    "name": "András Szilassi",
-                    "rank": 11,
-                    "elo": 1595,
-                    "wins": 3,
-                    "draws": 0,
-                    "losses": 0,
-                    "tournaments": [
+                        },
                         {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "Plague Marines",
-                            "elo_change": 95
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Wrecka Krew",
+                            "elo_change": 14
                         }
                     ]
                 },
                 {
                     "id": "oR63vcViuRP3",
                     "name": "Federico Berluskony",
-                    "rank": 12,
+                    "rank": 11,
                     "elo": 1572,
                     "wins": 6,
                     "draws": 1,
@@ -3248,7 +3385,7 @@
                 {
                     "id": "FCN8D689FP",
                     "name": "Misi Szabolcs",
-                    "rank": 13,
+                    "rank": 12,
                     "elo": 1570,
                     "wins": 5,
                     "draws": 3,
@@ -3274,7 +3411,7 @@
                 {
                     "id": "KGKURJ514D",
                     "name": "Kristóf Haász",
-                    "rank": 14,
+                    "rank": 13,
                     "elo": 1567,
                     "wins": 5,
                     "draws": 0,
@@ -3293,9 +3430,66 @@
                     ]
                 },
                 {
+                    "id": "Z1jtDyM2tgib",
+                    "name": "Ádám Kriza",
+                    "rank": 14,
+                    "elo": 1566,
+                    "wins": 8,
+                    "draws": 2,
+                    "losses": 6,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - September 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": 2
+                        },
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": 35
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Plague Marines",
+                            "elo_change": 0
+                        },
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Plague Marines",
+                            "elo_change": -11
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": 40
+                        }
+                    ]
+                },
+                {
+                    "id": "HPGSNpjWTtl3",
+                    "name": "András Szilassi",
+                    "rank": 15,
+                    "elo": 1560,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": 95
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": -35
+                        }
+                    ]
+                },
+                {
                     "id": "28GpmgXa6K3d",
                     "name": "Sándor Tamás Balogh",
-                    "rank": 15,
+                    "rank": 16,
                     "elo": 1553,
                     "wins": 7,
                     "draws": 0,
@@ -3321,7 +3515,7 @@
                 {
                     "id": "PAV5D0B8TL",
                     "name": "Donát Palinkas-Oszlovics",
-                    "rank": 16,
+                    "rank": 17,
                     "elo": 1550,
                     "wins": 3,
                     "draws": 0,
@@ -3337,7 +3531,7 @@
                 {
                     "id": "Y9THNTUYLK",
                     "name": "Barnabás László",
-                    "rank": 17,
+                    "rank": 18,
                     "elo": 1546,
                     "wins": 18,
                     "draws": 3,
@@ -3398,7 +3592,7 @@
                 {
                     "id": "3dQ7qBl5SSvg",
                     "name": "Gabor Kovacs",
-                    "rank": 17,
+                    "rank": 18,
                     "elo": 1546,
                     "wins": 3,
                     "draws": 1,
@@ -3419,7 +3613,7 @@
                 {
                     "id": "QALEQ4LMPG",
                     "name": "RadoVan Gallai",
-                    "rank": 19,
+                    "rank": 20,
                     "elo": 1545,
                     "wins": 3,
                     "draws": 2,
@@ -3438,999 +3632,11 @@
                     ]
                 },
                 {
-                    "id": "bBprM45472wL",
-                    "name": "Andrej andrej2200",
-                    "rank": 20,
-                    "elo": 1543,
-                    "wins": 2,
-                    "draws": 1,
-                    "losses": 0,
-                    "tournaments": [
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Celestian Insidiants",
-                            "elo_change": 43
-                        }
-                    ]
-                },
-                {
-                    "id": "Ir7VLvcwBV",
-                    "name": "Dominik Öller",
-                    "rank": 21,
-                    "elo": 1541,
-                    "wins": 2,
-                    "draws": 0,
-                    "losses": 1,
-                    "tournaments": [
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Raveners",
-                            "elo_change": 41
-                        }
-                    ]
-                },
-                {
-                    "id": "vE9a72A3rk",
-                    "name": "Gábor Kiss",
-                    "rank": 22,
-                    "elo": 1540,
-                    "wins": 11,
-                    "draws": 0,
-                    "losses": 10,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - January 2026",
-                            "faction": "Murderwing",
-                            "elo_change": 30
-                        },
-                        {
-                            "name": "Contrast Clash - April 2026",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": -28
-                        },
-                        {
-                            "name": "TTS Liga",
-                            "faction": "Battleclade",
-                            "elo_change": 12
-                        },
-                        {
-                            "name": "Contrast Clash - August 2026",
-                            "faction": "Battleclade",
-                            "elo_change": 34
-                        },
-                        {
-                            "name": "TTS Liga #2",
-                            "faction": "Murderwing",
-                            "elo_change": -8
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Battleclade",
-                            "elo_change": 0
-                        }
-                    ]
-                },
-                {
-                    "id": "Zgi6NgA2g9",
-                    "name": "Matteo Facchino",
-                    "rank": 23,
-                    "elo": 1531,
-                    "wins": 3,
-                    "draws": 3,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Goremongers",
-                            "elo_change": 49
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Goremongers",
-                            "elo_change": -18
-                        }
-                    ]
-                },
-                {
-                    "id": "M60FB4YA4K",
-                    "name": "Gombás Bence",
-                    "rank": 24,
-                    "elo": 1529,
-                    "wins": 14,
-                    "draws": 2,
-                    "losses": 11,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Hunter Clade",
-                            "elo_change": 29
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Celestian Insidiants",
-                            "elo_change": -6
-                        },
-                        {
-                            "name": "Contrast Clash - January 2026",
-                            "faction": "Deathwatch",
-                            "elo_change": -37
-                        },
-                        {
-                            "name": "Contrast Clash - April 2026",
-                            "faction": "Celestian Insidiants",
-                            "elo_change": 58
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Celestian Insidiants",
-                            "elo_change": 22
-                        },
-                        {
-                            "name": "Contrast Clash - August 2026",
-                            "faction": "Plague Marines",
-                            "elo_change": 4
-                        },
-                        {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "Celestian Insidiants",
-                            "elo_change": -42
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": 1
-                        }
-                    ]
-                },
-                {
-                    "id": "AqzkqzUGsYk8",
-                    "name": "Gaspar Nemeth",
-                    "rank": 24,
-                    "elo": 1529,
-                    "wins": 10,
-                    "draws": 0,
-                    "losses": 12,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - April 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": -75
-                        },
-                        {
-                            "name": "Contrast Clash - May 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": -31
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Angels of Death",
-                            "elo_change": 26
-                        },
-                        {
-                            "name": "Contrast Clash - August 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": 1
-                        },
-                        {
-                            "name": "Contrast Clash - September 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": 84
-                        },
-                        {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": 24
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Angels of Death",
-                            "elo_change": 0
-                        }
-                    ]
-                },
-                {
-                    "id": "dSgI9AWDHIa4",
-                    "name": "Péter Borsányi",
-                    "rank": 24,
-                    "elo": 1529,
-                    "wins": 2,
-                    "draws": 0,
-                    "losses": 1,
-                    "tournaments": [
-                        {
-                            "name": "HTC Kísérleti verseny",
-                            "faction": "Kommandos",
-                            "elo_change": 29
-                        }
-                    ]
-                },
-                {
-                    "id": "Z1jtDyM2tgib",
-                    "name": "Ádám Kriza",
-                    "rank": 27,
-                    "elo": 1526,
-                    "wins": 6,
-                    "draws": 2,
-                    "losses": 5,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - September 2026",
-                            "faction": "Plague Marines",
-                            "elo_change": 2
-                        },
-                        {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "Plague Marines",
-                            "elo_change": 35
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Plague Marines",
-                            "elo_change": 0
-                        },
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Plague Marines",
-                            "elo_change": -11
-                        }
-                    ]
-                },
-                {
-                    "id": "9X338XRL0W",
-                    "name": "Csaba Jerzsabek",
-                    "rank": 28,
-                    "elo": 1521,
-                    "wins": 4,
-                    "draws": 1,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Deathwatch",
-                            "elo_change": 1
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Deathwatch",
-                            "elo_change": 20
-                        }
-                    ]
-                },
-                {
-                    "id": "nnqpcmM9sMrt",
-                    "name": "Csaba Toth",
-                    "rank": 29,
-                    "elo": 1520,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": 2
-                        },
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": 18
-                        }
-                    ]
-                },
-                {
-                    "id": "46EYFWQMYA",
-                    "name": "Dániel Károly",
-                    "rank": 29,
-                    "elo": 1520,
-                    "wins": 9,
-                    "draws": 0,
-                    "losses": 8,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Battleclade",
-                            "elo_change": -31
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Vespid Stingwings",
-                            "elo_change": 58
-                        },
-                        {
-                            "name": "Contrast Clash - March 2026",
-                            "faction": "Sanctifiers",
-                            "elo_change": -34
-                        },
-                        {
-                            "name": "Contrast Clash - April 2026",
-                            "faction": "Goremongers",
-                            "elo_change": 36
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": -9
-                        }
-                    ]
-                },
-                {
-                    "id": "EPYx2IJCcj23",
-                    "name": "Istvan Losonczi",
-                    "rank": 31,
-                    "elo": 1519,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 4,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Wolf Scouts",
-                            "elo_change": -56
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Wolf Scouts",
-                            "elo_change": 75
-                        }
-                    ]
-                },
-                {
-                    "id": "LF2VQKJL82",
-                    "name": "Gábor Mervó",
-                    "rank": 32,
-                    "elo": 1518,
-                    "wins": 6,
-                    "draws": 0,
-                    "losses": 5,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Goremongers",
-                            "elo_change": 50
-                        },
-                        {
-                            "name": "HTC Kísérleti verseny",
-                            "faction": "Corsair Voidscarred",
-                            "elo_change": 19
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Mandrakes",
-                            "elo_change": -51
-                        }
-                    ]
-                },
-                {
-                    "id": "MM4LYb4oN78R",
-                    "name": "Zsolt Sáfrányos",
-                    "rank": 32,
-                    "elo": 1518,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "TTS Liga #2",
-                            "faction": "Wrecka Krew",
-                            "elo_change": -2
-                        },
-                        {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "Wrecka Krew",
-                            "elo_change": 20
-                        }
-                    ]
-                },
-                {
-                    "id": "QBBHPWYKDP",
-                    "name": "Dávid \"Shurama\" Nagy",
-                    "rank": 34,
-                    "elo": 1515,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Canoptek Circle",
-                            "elo_change": 19
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Canoptek Circle",
-                            "elo_change": -4
-                        }
-                    ]
-                },
-                {
-                    "id": "94B1KX1DQ6",
-                    "name": "Attila Pulger",
-                    "rank": 34,
-                    "elo": 1515,
-                    "wins": 6,
-                    "draws": 1,
-                    "losses": 5,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Canoptek Circle",
-                            "elo_change": 48
-                        },
-                        {
-                            "name": "TTS Liga",
-                            "faction": "Exaction Squad",
-                            "elo_change": -29
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Hand of the Archon",
-                            "elo_change": -4
-                        }
-                    ]
-                },
-                {
-                    "id": "hIz4hMDU7Qgw",
-                    "name": "Artur Lencsés",
-                    "rank": 36,
-                    "elo": 1514,
-                    "wins": 2,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "TTS Liga #2",
-                            "faction": "XV26 Stealth Battlesuits",
-                            "elo_change": 14
-                        }
-                    ]
-                },
-                {
-                    "id": "8X7T1T70T7",
-                    "name": "Dávid Nagy",
-                    "rank": 37,
-                    "elo": 1513,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 4,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Deathwatch",
-                            "elo_change": -50
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Angels of Death",
-                            "elo_change": 63
-                        }
-                    ]
-                },
-                {
-                    "id": "zdsyVL0Smrpn",
-                    "name": "Ferenc Vitarius",
-                    "rank": 38,
-                    "elo": 1500,
-                    "wins": 2,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Angels of Death",
-                            "elo_change": 0
-                        }
-                    ]
-                },
-                {
-                    "id": "OBvsFyi3tvhW",
-                    "name": "Botond Bednárik",
-                    "rank": 38,
-                    "elo": 1500,
-                    "wins": 1,
-                    "draws": 1,
-                    "losses": 1,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - June 2026",
-                            "faction": "Blades of Khaine",
-                            "elo_change": 0
-                        }
-                    ]
-                },
-                {
-                    "id": "e22tB8ZP7S",
-                    "name": "Áron Kovács",
-                    "rank": 40,
-                    "elo": 1499,
-                    "wins": 3,
-                    "draws": 1,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Deathwatch",
-                            "elo_change": 0
-                        },
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Deathwatch",
-                            "elo_change": -1
-                        }
-                    ]
-                },
-                {
-                    "id": "E06L4XEMQ7",
-                    "name": "Szecsodi Patrik",
-                    "rank": 41,
-                    "elo": 1497,
-                    "wins": 3,
-                    "draws": 2,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Chaos Cult",
-                            "elo_change": 1
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Wrecka Krew",
-                            "elo_change": -4
-                        }
-                    ]
-                },
-                {
-                    "id": "YHCjHfMU5p",
-                    "name": "Lakatos János",
-                    "rank": 42,
-                    "elo": 1486,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Nemesis Claw",
-                            "elo_change": -14
-                        }
-                    ]
-                },
-                {
-                    "id": "Pp6EVShefuc5",
-                    "name": "Gergő Disznósi",
-                    "rank": 43,
-                    "elo": 1482,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "HTC Kísérleti verseny",
-                            "faction": "Fellgor Ravagers",
-                            "elo_change": -18
-                        }
-                    ]
-                },
-                {
-                    "id": "CX52MVLLE7",
-                    "name": "Gergely Darmos",
-                    "rank": 44,
-                    "elo": 1481,
-                    "wins": 9,
-                    "draws": 2,
-                    "losses": 9,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Deathwatch",
-                            "elo_change": -1
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Wolf Scouts",
-                            "elo_change": 0
-                        },
-                        {
-                            "name": "Contrast Clash - May 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": 38
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Angels of Death",
-                            "elo_change": 60
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Angels of Death",
-                            "elo_change": -116
-                        }
-                    ]
-                },
-                {
-                    "id": "FuAQE1plD0tM",
-                    "name": "Gergely Acosta",
-                    "rank": 44,
-                    "elo": 1481,
-                    "wins": 1,
-                    "draws": 1,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Angels of Death",
-                            "elo_change": -19
-                        }
-                    ]
-                },
-                {
-                    "id": "LfMPbiaHuJaC",
-                    "name": "Sandor Magyar",
-                    "rank": 46,
-                    "elo": 1480,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Ordo Arrabona #2",
-                            "faction": "Deathwatch",
-                            "elo_change": -20
-                        }
-                    ]
-                },
-                {
-                    "id": "XUYHTBG1HU",
-                    "name": "Máté Bujdosó",
-                    "rank": 47,
-                    "elo": 1478,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - January 2026",
-                            "faction": "Mandrakes",
-                            "elo_change": -22
-                        }
-                    ]
-                },
-                {
-                    "id": "M5VH2K4N57",
-                    "name": "Miklos Stemler",
-                    "rank": 47,
-                    "elo": 1478,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "HTC Kísérleti verseny",
-                            "faction": "Ratlings",
-                            "elo_change": -22
-                        }
-                    ]
-                },
-                {
-                    "id": "UAHFDTNGE1",
-                    "name": "Csimma Vilmos",
-                    "rank": 49,
-                    "elo": 1476,
-                    "wins": 1,
-                    "draws": 1,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Angels of Death",
-                            "elo_change": -24
-                        }
-                    ]
-                },
-                {
-                    "id": "bYgUYJB3BUHS",
-                    "name": "Benedek Horváth",
-                    "rank": 50,
-                    "elo": 1475,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "HTC Kísérleti verseny",
-                            "faction": "Wrecka Krew",
-                            "elo_change": -25
-                        }
-                    ]
-                },
-                {
-                    "id": "usItcc9VTB",
-                    "name": "Zoltán Valastyán",
-                    "rank": 51,
-                    "elo": 1474,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - September 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": -26
-                        }
-                    ]
-                },
-                {
-                    "id": "zSlIzzsoHdjw",
-                    "name": "Balázs Bihari",
-                    "rank": 52,
-                    "elo": 1473,
-                    "wins": 1,
-                    "draws": 1,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Plague Marines",
-                            "elo_change": -27
-                        }
-                    ]
-                },
-                {
-                    "id": "wxizNvJJMu",
-                    "name": "Kovács István Tamás",
-                    "rank": 52,
-                    "elo": 1473,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Hernkyn Yaegir",
-                            "elo_change": -27
-                        }
-                    ]
-                },
-                {
-                    "id": "jtwxwGZPqAe1",
-                    "name": "Dénes Csóka",
-                    "rank": 54,
-                    "elo": 1472,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - June 2026",
-                            "faction": "Hearthkyn Salvagers",
-                            "elo_change": -28
-                        }
-                    ]
-                },
-                {
-                    "id": "06AolbQd0Eor",
-                    "name": "András Benedek",
-                    "rank": 55,
-                    "elo": 1468,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 2,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - August 2026",
-                            "faction": "Angels of Death",
-                            "elo_change": -32
-                        }
-                    ]
-                },
-                {
-                    "id": "cOHk4iYN1y4p",
-                    "name": "Dávid Viniczay",
-                    "rank": 56,
-                    "elo": 1466,
-                    "wins": 8,
-                    "draws": 4,
-                    "losses": 12,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - February 2026",
-                            "faction": "Raveners",
-                            "elo_change": 31
-                        },
-                        {
-                            "name": "TTS Liga",
-                            "faction": "Raveners",
-                            "elo_change": -20
-                        },
-                        {
-                            "name": "Contrast Clash - June 2026",
-                            "faction": "Raveners",
-                            "elo_change": -23
-                        },
-                        {
-                            "name": "Contrast Clash - August 2026",
-                            "faction": "Raveners",
-                            "elo_change": 7
-                        },
-                        {
-                            "name": "TTS Liga #2",
-                            "faction": "Raveners",
-                            "elo_change": -23
-                        },
-                        {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "Raveners",
-                            "elo_change": -22
-                        },
-                        {
-                            "name": "2026 Invitational",
-                            "faction": "Raveners",
-                            "elo_change": 16
-                        }
-                    ]
-                },
-                {
-                    "id": "0jMvlbJbQNl0",
-                    "name": "Balázs Schunder",
-                    "rank": 57,
-                    "elo": 1463,
-                    "wins": 2,
-                    "draws": 1,
-                    "losses": 4,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Wolf Scouts",
-                            "elo_change": -52
-                        },
-                        {
-                            "name": "Contrast Clash - February 2026",
-                            "faction": "Nemesis Claw",
-                            "elo_change": 15
-                        }
-                    ]
-                },
-                {
-                    "id": "SOA6G3pvgiEz",
-                    "name": "Szabolcs Berényi",
-                    "rank": 58,
-                    "elo": 1462,
-                    "wins": 3,
-                    "draws": 3,
-                    "losses": 5,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Warp Coven",
-                            "elo_change": -4
-                        },
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Sanctifiers",
-                            "elo_change": -19
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Murderwing",
-                            "elo_change": -15
-                        }
-                    ]
-                },
-                {
-                    "id": "F6YUEGMF69",
-                    "name": "Gergely Szabó",
-                    "rank": 59,
-                    "elo": 1458,
-                    "wins": 4,
-                    "draws": 0,
-                    "losses": 6,
-                    "tournaments": [
-                        {
-                            "name": "Meta Liga 2025",
-                            "faction": "Legionary",
-                            "elo_change": 2
-                        },
-                        {
-                            "name": "Contrast Clash - March 2026",
-                            "faction": "Nemesis Claw",
-                            "elo_change": -77
-                        },
-                        {
-                            "name": "Contrast Clash - April 2026",
-                            "faction": "Nemesis Claw",
-                            "elo_change": 33
-                        }
-                    ]
-                },
-                {
-                    "id": "LLNhIcmRCW",
-                    "name": "Péter Oláh",
-                    "rank": 60,
-                    "elo": 1454,
-                    "wins": 8,
-                    "draws": 3,
-                    "losses": 11,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Double Clash - November 2025",
-                            "faction": "Nemesis Claw",
-                            "elo_change": 25
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "XV26 Stealth Battlesuits",
-                            "elo_change": -79
-                        },
-                        {
-                            "name": "Contrast Clash - January 2026",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": 64
-                        },
-                        {
-                            "name": "Contrast Clash - April 2026",
-                            "faction": "XV26 Stealth Battlesuits",
-                            "elo_change": -29
-                        },
-                        {
-                            "name": "Contrast Phase Liga - Season 5",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": -19
-                        },
-                        {
-                            "name": "Contrast Clash - August 2026",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": 35
-                        },
-                        {
-                            "name": "Contrast Clash - September 2026",
-                            "faction": "Tempestus Aquilons",
-                            "elo_change": -12
-                        },
-                        {
-                            "name": "Contrast Clash - October 2026",
-                            "faction": "XV26 Stealth Battlesuits",
-                            "elo_change": -31
-                        }
-                    ]
-                },
-                {
-                    "id": "vLL3VWDxRtrw",
-                    "name": "Laszlo Balatincz",
-                    "rank": 61,
-                    "elo": 1453,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Mandrakes",
-                            "elo_change": -47
-                        }
-                    ]
-                },
-                {
-                    "id": "u8amPonIBSG5",
-                    "name": "Flóra Farkas",
-                    "rank": 62,
-                    "elo": 1452,
-                    "wins": 1,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Phase Liga - Season 4",
-                            "faction": "Angels of Death",
-                            "elo_change": -48
-                        }
-                    ]
-                },
-                {
                     "id": "7BA37A23AG",
                     "name": "Márton Mati",
-                    "rank": 63,
-                    "elo": 1451,
-                    "wins": 13,
+                    "rank": 21,
+                    "elo": 1544,
+                    "wins": 16,
                     "draws": 1,
                     "losses": 25,
                     "tournaments": [
@@ -4493,13 +3699,950 @@
                             "name": "Ordo Arrabona #2",
                             "faction": "Nemesis Claw",
                             "elo_change": 45
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Nemesis Claw",
+                            "elo_change": 93
+                        }
+                    ]
+                },
+                {
+                    "id": "vE9a72A3rk",
+                    "name": "Gábor Kiss",
+                    "rank": 21,
+                    "elo": 1544,
+                    "wins": 12,
+                    "draws": 1,
+                    "losses": 11,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - January 2026",
+                            "faction": "Murderwing",
+                            "elo_change": 30
+                        },
+                        {
+                            "name": "Contrast Clash - April 2026",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": -28
+                        },
+                        {
+                            "name": "TTS Liga",
+                            "faction": "Battleclade",
+                            "elo_change": 12
+                        },
+                        {
+                            "name": "Contrast Clash - August 2026",
+                            "faction": "Battleclade",
+                            "elo_change": 34
+                        },
+                        {
+                            "name": "TTS Liga #2",
+                            "faction": "Murderwing",
+                            "elo_change": -8
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Battleclade",
+                            "elo_change": 0
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Murderwing",
+                            "elo_change": 4
+                        }
+                    ]
+                },
+                {
+                    "id": "bBprM45472wL",
+                    "name": "Andrej andrej2200",
+                    "rank": 23,
+                    "elo": 1543,
+                    "wins": 2,
+                    "draws": 1,
+                    "losses": 0,
+                    "tournaments": [
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Celestian Insidiants",
+                            "elo_change": 43
+                        }
+                    ]
+                },
+                {
+                    "id": "Ir7VLvcwBV",
+                    "name": "Dominik Öller",
+                    "rank": 24,
+                    "elo": 1541,
+                    "wins": 2,
+                    "draws": 0,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Raveners",
+                            "elo_change": 41
+                        }
+                    ]
+                },
+                {
+                    "id": "46EYFWQMYA",
+                    "name": "Dániel Károly",
+                    "rank": 25,
+                    "elo": 1536,
+                    "wins": 11,
+                    "draws": 0,
+                    "losses": 9,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Battleclade",
+                            "elo_change": -31
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Vespid Stingwings",
+                            "elo_change": 58
+                        },
+                        {
+                            "name": "Contrast Clash - March 2026",
+                            "faction": "Sanctifiers",
+                            "elo_change": -34
+                        },
+                        {
+                            "name": "Contrast Clash - April 2026",
+                            "faction": "Goremongers",
+                            "elo_change": 36
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": -9
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Hierotek Circle",
+                            "elo_change": 16
+                        }
+                    ]
+                },
+                {
+                    "id": "Zgi6NgA2g9",
+                    "name": "Matteo Facchino",
+                    "rank": 26,
+                    "elo": 1531,
+                    "wins": 3,
+                    "draws": 3,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Goremongers",
+                            "elo_change": 49
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Goremongers",
+                            "elo_change": -18
+                        }
+                    ]
+                },
+                {
+                    "id": "M60FB4YA4K",
+                    "name": "Gombás Bence",
+                    "rank": 27,
+                    "elo": 1529,
+                    "wins": 14,
+                    "draws": 2,
+                    "losses": 11,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Hunter Clade",
+                            "elo_change": 29
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Celestian Insidiants",
+                            "elo_change": -6
+                        },
+                        {
+                            "name": "Contrast Clash - January 2026",
+                            "faction": "Deathwatch",
+                            "elo_change": -37
+                        },
+                        {
+                            "name": "Contrast Clash - April 2026",
+                            "faction": "Celestian Insidiants",
+                            "elo_change": 58
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Celestian Insidiants",
+                            "elo_change": 22
+                        },
+                        {
+                            "name": "Contrast Clash - August 2026",
+                            "faction": "Plague Marines",
+                            "elo_change": 4
+                        },
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "Celestian Insidiants",
+                            "elo_change": -42
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "AqzkqzUGsYk8",
+                    "name": "Gaspar Nemeth",
+                    "rank": 27,
+                    "elo": 1529,
+                    "wins": 10,
+                    "draws": 0,
+                    "losses": 12,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - April 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": -75
+                        },
+                        {
+                            "name": "Contrast Clash - May 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": -31
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Angels of Death",
+                            "elo_change": 26
+                        },
+                        {
+                            "name": "Contrast Clash - August 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": 1
+                        },
+                        {
+                            "name": "Contrast Clash - September 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": 84
+                        },
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": 24
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Angels of Death",
+                            "elo_change": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "dSgI9AWDHIa4",
+                    "name": "Péter Borsányi",
+                    "rank": 27,
+                    "elo": 1529,
+                    "wins": 2,
+                    "draws": 0,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "HTC Kísérleti verseny",
+                            "faction": "Kommandos",
+                            "elo_change": 29
+                        }
+                    ]
+                },
+                {
+                    "id": "TNHH1AVCYQ",
+                    "name": "SInka Gabor",
+                    "rank": 30,
+                    "elo": 1523,
+                    "wins": 2,
+                    "draws": 0,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": 23
+                        }
+                    ]
+                },
+                {
+                    "id": "9X338XRL0W",
+                    "name": "Csaba Jerzsabek",
+                    "rank": 31,
+                    "elo": 1521,
+                    "wins": 4,
+                    "draws": 1,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Deathwatch",
+                            "elo_change": 1
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Deathwatch",
+                            "elo_change": 20
+                        }
+                    ]
+                },
+                {
+                    "id": "nnqpcmM9sMrt",
+                    "name": "Csaba Toth",
+                    "rank": 32,
+                    "elo": 1520,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": 2
+                        },
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": 18
+                        }
+                    ]
+                },
+                {
+                    "id": "EPYx2IJCcj23",
+                    "name": "Istvan Losonczi",
+                    "rank": 33,
+                    "elo": 1519,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 4,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Wolf Scouts",
+                            "elo_change": -56
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Wolf Scouts",
+                            "elo_change": 75
+                        }
+                    ]
+                },
+                {
+                    "id": "LF2VQKJL82",
+                    "name": "Gábor Mervó",
+                    "rank": 34,
+                    "elo": 1518,
+                    "wins": 6,
+                    "draws": 0,
+                    "losses": 5,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Goremongers",
+                            "elo_change": 50
+                        },
+                        {
+                            "name": "HTC Kísérleti verseny",
+                            "faction": "Corsair Voidscarred",
+                            "elo_change": 19
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Mandrakes",
+                            "elo_change": -51
+                        }
+                    ]
+                },
+                {
+                    "id": "MM4LYb4oN78R",
+                    "name": "Zsolt Sáfrányos",
+                    "rank": 34,
+                    "elo": 1518,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "TTS Liga #2",
+                            "faction": "Wrecka Krew",
+                            "elo_change": -2
+                        },
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "Wrecka Krew",
+                            "elo_change": 20
+                        }
+                    ]
+                },
+                {
+                    "id": "QBBHPWYKDP",
+                    "name": "Dávid \"Shurama\" Nagy",
+                    "rank": 36,
+                    "elo": 1515,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Canoptek Circle",
+                            "elo_change": 19
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Canoptek Circle",
+                            "elo_change": -4
+                        }
+                    ]
+                },
+                {
+                    "id": "94B1KX1DQ6",
+                    "name": "Attila Pulger",
+                    "rank": 36,
+                    "elo": 1515,
+                    "wins": 6,
+                    "draws": 1,
+                    "losses": 5,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Canoptek Circle",
+                            "elo_change": 48
+                        },
+                        {
+                            "name": "TTS Liga",
+                            "faction": "Exaction Squad",
+                            "elo_change": -29
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Hand of the Archon",
+                            "elo_change": -4
+                        }
+                    ]
+                },
+                {
+                    "id": "hIz4hMDU7Qgw",
+                    "name": "Artur Lencsés",
+                    "rank": 38,
+                    "elo": 1514,
+                    "wins": 2,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "TTS Liga #2",
+                            "faction": "XV26 Stealth Battlesuits",
+                            "elo_change": 14
+                        }
+                    ]
+                },
+                {
+                    "id": "8X7T1T70T7",
+                    "name": "Dávid Nagy",
+                    "rank": 39,
+                    "elo": 1513,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 4,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Deathwatch",
+                            "elo_change": -50
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Angels of Death",
+                            "elo_change": 63
+                        }
+                    ]
+                },
+                {
+                    "id": "zdsyVL0Smrpn",
+                    "name": "Ferenc Vitarius",
+                    "rank": 40,
+                    "elo": 1500,
+                    "wins": 2,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Angels of Death",
+                            "elo_change": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "OBvsFyi3tvhW",
+                    "name": "Botond Bednárik",
+                    "rank": 40,
+                    "elo": 1500,
+                    "wins": 1,
+                    "draws": 1,
+                    "losses": 1,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - June 2026",
+                            "faction": "Blades of Khaine",
+                            "elo_change": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "e22tB8ZP7S",
+                    "name": "Áron Kovács",
+                    "rank": 42,
+                    "elo": 1499,
+                    "wins": 3,
+                    "draws": 1,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Deathwatch",
+                            "elo_change": 0
+                        },
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Deathwatch",
+                            "elo_change": -1
+                        }
+                    ]
+                },
+                {
+                    "id": "E06L4XEMQ7",
+                    "name": "Szecsodi Patrik",
+                    "rank": 43,
+                    "elo": 1497,
+                    "wins": 3,
+                    "draws": 2,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Chaos Cult",
+                            "elo_change": 1
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Wrecka Krew",
+                            "elo_change": -4
+                        }
+                    ]
+                },
+                {
+                    "id": "YHCjHfMU5p",
+                    "name": "Lakatos János",
+                    "rank": 44,
+                    "elo": 1486,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Nemesis Claw",
+                            "elo_change": -14
+                        }
+                    ]
+                },
+                {
+                    "id": "Pp6EVShefuc5",
+                    "name": "Gergő Disznósi",
+                    "rank": 45,
+                    "elo": 1482,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "HTC Kísérleti verseny",
+                            "faction": "Fellgor Ravagers",
+                            "elo_change": -18
+                        }
+                    ]
+                },
+                {
+                    "id": "CX52MVLLE7",
+                    "name": "Gergely Darmos",
+                    "rank": 46,
+                    "elo": 1481,
+                    "wins": 9,
+                    "draws": 2,
+                    "losses": 9,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Deathwatch",
+                            "elo_change": -1
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Wolf Scouts",
+                            "elo_change": 0
+                        },
+                        {
+                            "name": "Contrast Clash - May 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": 38
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Angels of Death",
+                            "elo_change": 60
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Angels of Death",
+                            "elo_change": -116
+                        }
+                    ]
+                },
+                {
+                    "id": "FuAQE1plD0tM",
+                    "name": "Gergely Acosta",
+                    "rank": 46,
+                    "elo": 1481,
+                    "wins": 1,
+                    "draws": 1,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Angels of Death",
+                            "elo_change": -19
+                        }
+                    ]
+                },
+                {
+                    "id": "LfMPbiaHuJaC",
+                    "name": "Sandor Magyar",
+                    "rank": 48,
+                    "elo": 1480,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Ordo Arrabona #2",
+                            "faction": "Deathwatch",
+                            "elo_change": -20
+                        }
+                    ]
+                },
+                {
+                    "id": "HjTZpPLRYzcs",
+                    "name": "Zsolt Galba",
+                    "rank": 49,
+                    "elo": 1479,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Ratlings",
+                            "elo_change": -21
+                        }
+                    ]
+                },
+                {
+                    "id": "XUYHTBG1HU",
+                    "name": "Máté Bujdosó",
+                    "rank": 50,
+                    "elo": 1478,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - January 2026",
+                            "faction": "Mandrakes",
+                            "elo_change": -22
+                        }
+                    ]
+                },
+                {
+                    "id": "M5VH2K4N57",
+                    "name": "Miklos Stemler",
+                    "rank": 50,
+                    "elo": 1478,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "HTC Kísérleti verseny",
+                            "faction": "Ratlings",
+                            "elo_change": -22
+                        }
+                    ]
+                },
+                {
+                    "id": "UAHFDTNGE1",
+                    "name": "Csimma Vilmos",
+                    "rank": 52,
+                    "elo": 1476,
+                    "wins": 1,
+                    "draws": 1,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Angels of Death",
+                            "elo_change": -24
+                        }
+                    ]
+                },
+                {
+                    "id": "bYgUYJB3BUHS",
+                    "name": "Benedek Horváth",
+                    "rank": 53,
+                    "elo": 1475,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "HTC Kísérleti verseny",
+                            "faction": "Wrecka Krew",
+                            "elo_change": -25
+                        }
+                    ]
+                },
+                {
+                    "id": "usItcc9VTB",
+                    "name": "Zoltán Valastyán",
+                    "rank": 54,
+                    "elo": 1474,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - September 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": -26
+                        }
+                    ]
+                },
+                {
+                    "id": "zSlIzzsoHdjw",
+                    "name": "Balázs Bihari",
+                    "rank": 55,
+                    "elo": 1473,
+                    "wins": 1,
+                    "draws": 1,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Plague Marines",
+                            "elo_change": -27
+                        }
+                    ]
+                },
+                {
+                    "id": "wxizNvJJMu",
+                    "name": "Kovács István Tamás",
+                    "rank": 55,
+                    "elo": 1473,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Hernkyn Yaegir",
+                            "elo_change": -27
+                        }
+                    ]
+                },
+                {
+                    "id": "06AolbQd0Eor",
+                    "name": "András Benedek",
+                    "rank": 57,
+                    "elo": 1468,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 2,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - August 2026",
+                            "faction": "Angels of Death",
+                            "elo_change": -32
+                        }
+                    ]
+                },
+                {
+                    "id": "cOHk4iYN1y4p",
+                    "name": "Dávid Viniczay",
+                    "rank": 58,
+                    "elo": 1466,
+                    "wins": 8,
+                    "draws": 4,
+                    "losses": 12,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - February 2026",
+                            "faction": "Raveners",
+                            "elo_change": 31
+                        },
+                        {
+                            "name": "TTS Liga",
+                            "faction": "Raveners",
+                            "elo_change": -20
+                        },
+                        {
+                            "name": "Contrast Clash - June 2026",
+                            "faction": "Raveners",
+                            "elo_change": -23
+                        },
+                        {
+                            "name": "Contrast Clash - August 2026",
+                            "faction": "Raveners",
+                            "elo_change": 7
+                        },
+                        {
+                            "name": "TTS Liga #2",
+                            "faction": "Raveners",
+                            "elo_change": -23
+                        },
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "Raveners",
+                            "elo_change": -22
+                        },
+                        {
+                            "name": "2026 Invitational",
+                            "faction": "Raveners",
+                            "elo_change": 16
+                        }
+                    ]
+                },
+                {
+                    "id": "0jMvlbJbQNl0",
+                    "name": "Balázs Schunder",
+                    "rank": 59,
+                    "elo": 1463,
+                    "wins": 2,
+                    "draws": 1,
+                    "losses": 4,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Wolf Scouts",
+                            "elo_change": -52
+                        },
+                        {
+                            "name": "Contrast Clash - February 2026",
+                            "faction": "Nemesis Claw",
+                            "elo_change": 15
+                        }
+                    ]
+                },
+                {
+                    "id": "SOA6G3pvgiEz",
+                    "name": "Szabolcs Berényi",
+                    "rank": 60,
+                    "elo": 1462,
+                    "wins": 3,
+                    "draws": 3,
+                    "losses": 5,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Warp Coven",
+                            "elo_change": -4
+                        },
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Sanctifiers",
+                            "elo_change": -19
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Murderwing",
+                            "elo_change": -15
+                        }
+                    ]
+                },
+                {
+                    "id": "F6YUEGMF69",
+                    "name": "Gergely Szabó",
+                    "rank": 61,
+                    "elo": 1458,
+                    "wins": 4,
+                    "draws": 0,
+                    "losses": 6,
+                    "tournaments": [
+                        {
+                            "name": "Meta Liga 2025",
+                            "faction": "Legionary",
+                            "elo_change": 2
+                        },
+                        {
+                            "name": "Contrast Clash - March 2026",
+                            "faction": "Nemesis Claw",
+                            "elo_change": -77
+                        },
+                        {
+                            "name": "Contrast Clash - April 2026",
+                            "faction": "Nemesis Claw",
+                            "elo_change": 33
+                        }
+                    ]
+                },
+                {
+                    "id": "vLL3VWDxRtrw",
+                    "name": "Laszlo Balatincz",
+                    "rank": 62,
+                    "elo": 1453,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Mandrakes",
+                            "elo_change": -47
+                        }
+                    ]
+                },
+                {
+                    "id": "u8amPonIBSG5",
+                    "name": "Flóra Farkas",
+                    "rank": 63,
+                    "elo": 1452,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 3,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "Angels of Death",
+                            "elo_change": -48
                         }
                     ]
                 },
                 {
                     "id": "7oJELakiYeOl",
                     "name": "Szimeiszter Ákos",
-                    "rank": 63,
+                    "rank": 64,
                     "elo": 1451,
                     "wins": 0,
                     "draws": 1,
@@ -4603,6 +4746,62 @@
                     ]
                 },
                 {
+                    "id": "LLNhIcmRCW",
+                    "name": "Péter Oláh",
+                    "rank": 70,
+                    "elo": 1437,
+                    "wins": 9,
+                    "draws": 3,
+                    "losses": 13,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Double Clash - November 2025",
+                            "faction": "Nemesis Claw",
+                            "elo_change": 25
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 4",
+                            "faction": "XV26 Stealth Battlesuits",
+                            "elo_change": -79
+                        },
+                        {
+                            "name": "Contrast Clash - January 2026",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": 64
+                        },
+                        {
+                            "name": "Contrast Clash - April 2026",
+                            "faction": "XV26 Stealth Battlesuits",
+                            "elo_change": -29
+                        },
+                        {
+                            "name": "Contrast Phase Liga - Season 5",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": -19
+                        },
+                        {
+                            "name": "Contrast Clash - August 2026",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": 35
+                        },
+                        {
+                            "name": "Contrast Clash - September 2026",
+                            "faction": "Tempestus Aquilons",
+                            "elo_change": -12
+                        },
+                        {
+                            "name": "Contrast Clash - October 2026",
+                            "faction": "XV26 Stealth Battlesuits",
+                            "elo_change": -31
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "XV26 Stealth Battlesuits",
+                            "elo_change": -17
+                        }
+                    ]
+                },
+                {
                     "id": "172A3ET1FA",
                     "name": "Báder Máté",
                     "rank": 70,
@@ -4621,7 +4820,7 @@
                 {
                     "id": "QNfbWYcCm744",
                     "name": "Levente Horváth",
-                    "rank": 71,
+                    "rank": 72,
                     "elo": 1432,
                     "wins": 0,
                     "draws": 0,
@@ -4637,7 +4836,7 @@
                 {
                     "id": "jyArkiYod6fD",
                     "name": "József Márton Bíró",
-                    "rank": 72,
+                    "rank": 73,
                     "elo": 1430,
                     "wins": 2,
                     "draws": 0,
@@ -4652,22 +4851,6 @@
                             "name": "Contrast Clash - February 2026",
                             "faction": "Wrecka Krew",
                             "elo_change": -79
-                        }
-                    ]
-                },
-                {
-                    "id": "EPKJADKQCL",
-                    "name": "Péter Kóbor",
-                    "rank": 72,
-                    "elo": 1430,
-                    "wins": 0,
-                    "draws": 0,
-                    "losses": 3,
-                    "tournaments": [
-                        {
-                            "name": "Contrast Clash - September 2026",
-                            "faction": "Hierotek Circle",
-                            "elo_change": -70
                         }
                     ]
                 },
@@ -4818,9 +5001,30 @@
                     ]
                 },
                 {
+                    "id": "jtwxwGZPqAe1",
+                    "name": "Dénes Csóka",
+                    "rank": 80,
+                    "elo": 1417,
+                    "wins": 1,
+                    "draws": 0,
+                    "losses": 5,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - June 2026",
+                            "faction": "Hearthkyn Salvagers",
+                            "elo_change": -28
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Blades of Khaine",
+                            "elo_change": -55
+                        }
+                    ]
+                },
+                {
                     "id": "Crm610QuK3t8",
                     "name": "Grónás Máté László",
-                    "rank": 80,
+                    "rank": 81,
                     "elo": 1416,
                     "wins": 1,
                     "draws": 0,
@@ -4841,7 +5045,7 @@
                 {
                     "id": "EHV1LKB7G8",
                     "name": "Tamás Szücs",
-                    "rank": 81,
+                    "rank": 82,
                     "elo": 1409,
                     "wins": 2,
                     "draws": 1,
@@ -4867,7 +5071,7 @@
                 {
                     "id": "2A8AFPUY6J",
                     "name": "Martin Szalontai",
-                    "rank": 82,
+                    "rank": 83,
                     "elo": 1407,
                     "wins": 1,
                     "draws": 0,
@@ -4888,7 +5092,7 @@
                 {
                     "id": "HiZJvScWGiuz",
                     "name": "Mark Lukovics",
-                    "rank": 83,
+                    "rank": 84,
                     "elo": 1403,
                     "wins": 1,
                     "draws": 0,
@@ -4909,7 +5113,7 @@
                 {
                     "id": "nEP7FJneZe6G",
                     "name": "Szalai Mátyás",
-                    "rank": 84,
+                    "rank": 85,
                     "elo": 1398,
                     "wins": 0,
                     "draws": 1,
@@ -4930,7 +5134,7 @@
                 {
                     "id": "oIxkuGrPphAS",
                     "name": "Bence Janicsek",
-                    "rank": 85,
+                    "rank": 86,
                     "elo": 1389,
                     "wins": 0,
                     "draws": 2,
@@ -4949,9 +5153,30 @@
                     ]
                 },
                 {
+                    "id": "EPKJADKQCL",
+                    "name": "Péter Kóbor",
+                    "rank": 87,
+                    "elo": 1367,
+                    "wins": 0,
+                    "draws": 0,
+                    "losses": 6,
+                    "tournaments": [
+                        {
+                            "name": "Contrast Clash - September 2026",
+                            "faction": "Hierotek Circle",
+                            "elo_change": -70
+                        },
+                        {
+                            "name": "Contrast Clash - November 2026",
+                            "faction": "Deathwatch",
+                            "elo_change": -63
+                        }
+                    ]
+                },
+                {
                     "id": "A1UFHL7OUu4C",
                     "name": "Kolos Szentpáli",
-                    "rank": 86,
+                    "rank": 88,
                     "elo": 1346,
                     "wins": 0,
                     "draws": 0,
@@ -4972,7 +5197,7 @@
                 {
                     "id": "6TX7YAB8VM",
                     "name": "Péter Sinkó",
-                    "rank": 87,
+                    "rank": 89,
                     "elo": 1315,
                     "wins": 0,
                     "draws": 0,
