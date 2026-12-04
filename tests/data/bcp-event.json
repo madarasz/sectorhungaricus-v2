@@ -1,0 +1,437 @@
+{
+  "event": {
+    "id": "OCYmsVJfUvMj",
+    "numberOfRounds": 11,
+    "timeZone": "Europe/Madrid"
+  },
+  "rounds": {
+    "1": [
+      {
+        "id": "Cc6SxHkMh4Jg",
+        "created_at": "2026-12-03T08:14:47.290Z",
+        "table": 0,
+        "round": 1,
+        "isDone": true,
+        "player1": {
+          "id": "Z8FVAAL3W7TH",
+          "user": {
+            "id": "Fyedb9tvit",
+            "firstName": "Fernándo",
+            "lastName": "Marcos \"Ace\""
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player2": {
+          "id": "dnAqkuQriXbt",
+          "user": {
+            "id": "7BA37A23AG",
+            "firstName": "Marton",
+            "lastName": "Mati"
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player1Game": {
+          "id": "MxT4r6gphC3i",
+          "result": 2,
+          "points": 20
+        },
+        "player2Game": {
+          "id": "XnlF7Vm1XvJF",
+          "result": 0,
+          "points": 2
+        }
+      },
+      {
+        "id": "bxQN2BECWEsu",
+        "created_at": "2026-12-03T08:07:03.973Z",
+        "table": 92,
+        "round": 1,
+        "isDone": true,
+        "player1": {
+          "id": "55kvSN9YqQRG",
+          "user": {
+            "id": "UODHkYMCMAbB",
+            "firstName": "Andrei",
+            "lastName": "Ramirez"
+          },
+          "faction": "Angels of Death"
+        },
+        "player2": {
+          "id": "aKLoJlQHi9SB",
+          "user": {
+            "id": "0chsx54R4d4J",
+            "firstName": "Wojciech",
+            "lastName": "Ogrodowczyk"
+          },
+          "faction": "Ratlings"
+        },
+        "player1Game": {
+          "id": "at6IFr8rogK9",
+          "result": 0,
+          "points": 11
+        },
+        "player2Game": {
+          "id": "u6IoQ7XMVGAr",
+          "result": 2,
+          "points": 15
+        }
+      },
+      {
+        "id": "gtTA9I29pc4i",
+        "created_at": "2026-12-03T09:32:56.306Z",
+        "table": 0,
+        "round": 1,
+        "isDone": true,
+        "player1": {
+          "id": "77eWyRWPqgen",
+          "user": {
+            "id": "2PU6GLUGHC",
+            "firstName": "Andrés",
+            "lastName": "Martín"
+          },
+          "faction": "Spectre Squad"
+        },
+        "player2": {
+          "id": "u03riREOT9pG",
+          "user": {
+            "id": "O4r92jnn0Dkn",
+            "firstName": "Alexi",
+            "lastName": "Seagrave"
+          },
+          "faction": "Deathwatch"
+        },
+        "player1Game": {
+          "id": "tcFJ4xmoGRrB",
+          "result": 2,
+          "points": 19
+        },
+        "player2Game": {
+          "id": "pDv3tcnDNldH",
+          "result": 0,
+          "points": 5
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "gCJrOtbvljNB",
+        "created_at": "2026-12-03T12:22:59.646Z",
+        "table": 91,
+        "round": 2,
+        "isDone": true,
+        "player1": {
+          "id": "aKLoJlQHi9SB",
+          "user": {
+            "id": "0chsx54R4d4J",
+            "firstName": "Wojciech",
+            "lastName": "Ogrodowczyk"
+          },
+          "faction": "Ratlings"
+        },
+        "player2": {
+          "id": "L2TwENqPDSL0",
+          "user": {
+            "id": "68YXUKJ5MH",
+            "firstName": "Sven",
+            "lastName": "Stickon2"
+          },
+          "faction": "Inquisitorial Agents"
+        },
+        "player1Game": {
+          "id": "BO1P5BySGqI4",
+          "result": 0,
+          "points": 10
+        },
+        "player2Game": {
+          "id": "TnA51POY5Y9D",
+          "result": 2,
+          "points": 19
+        }
+      },
+      {
+        "id": "bM71AtIiGyHR",
+        "created_at": "2026-12-03T12:22:59.681Z",
+        "table": 147,
+        "round": 2,
+        "isDone": true,
+        "player1": {
+          "id": "dnAqkuQriXbt",
+          "user": {
+            "id": "7BA37A23AG",
+            "firstName": "Marton",
+            "lastName": "Mati"
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player2": {
+          "id": "LCOjyOHUFXss",
+          "user": {
+            "id": "M4TL2Q0Q9D",
+            "firstName": "Clément",
+            "lastName": "Guihard"
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player1Game": {
+          "id": "ArH9y0Bi8NAR",
+          "result": 0,
+          "points": 7
+        },
+        "player2Game": {
+          "id": "Z1gUDvHrBbi7",
+          "result": 2,
+          "points": 13
+        }
+      },
+      {
+        "id": "TRGlGmTT9nls",
+        "created_at": "2026-12-03T12:22:59.639Z",
+        "table": 1,
+        "round": 2,
+        "isDone": true,
+        "player1": {
+          "id": "2JCVUeUjgPRi",
+          "user": {
+            "id": "GT09t4Hd77",
+            "firstName": "Juampi",
+            "lastName": "Rodriguez"
+          },
+          "faction": "Exaction Squad"
+        },
+        "player2": {
+          "id": "6gONqqBxpeS3",
+          "user": {
+            "id": "rqkpbGtEUD6r",
+            "firstName": "Michal",
+            "lastName": "Matejuk"
+          },
+          "faction": "Battleclade"
+        },
+        "player1Game": {
+          "id": "TVWODXlRyhgi",
+          "result": 0,
+          "points": 9
+        },
+        "player2Game": {
+          "id": "UllgJGJtZSrp",
+          "result": 2,
+          "points": 18
+        }
+      }
+    ],
+    "3": [
+      {
+        "id": "wSQ4L1awbV7E",
+        "created_at": "2026-12-03T16:20:46.380Z",
+        "table": 89,
+        "round": 3,
+        "isDone": true,
+        "player1": {
+          "id": "3iw1j3tHI8P2",
+          "user": {
+            "id": "R8H4JMLF69",
+            "firstName": "Guy",
+            "lastName": "Barton"
+          },
+          "faction": "Exaction Squad"
+        },
+        "player2": {
+          "id": "aKLoJlQHi9SB",
+          "user": {
+            "id": "0chsx54R4d4J",
+            "firstName": "Wojciech",
+            "lastName": "Ogrodowczyk"
+          },
+          "faction": "Ratlings"
+        },
+        "player1Game": {
+          "id": "rdPeateMPYgE",
+          "result": 2,
+          "points": 17
+        },
+        "player2Game": {
+          "id": "zlyjPuOwW0qh",
+          "result": 0,
+          "points": 10
+        }
+      },
+      {
+        "id": "l02S3nerSeUE",
+        "created_at": "2026-12-03T16:20:46.400Z",
+        "table": 144,
+        "round": 3,
+        "isDone": true,
+        "player1": {
+          "id": "JfjFJBjIbU7N",
+          "user": {
+            "id": "wxvlsggAFI",
+            "firstName": "Glyn",
+            "lastName": "Dewey"
+          },
+          "faction": "Tempestus Aquilons"
+        },
+        "player2": {
+          "id": "dnAqkuQriXbt",
+          "user": {
+            "id": "7BA37A23AG",
+            "firstName": "Marton",
+            "lastName": "Mati"
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player1Game": {
+          "id": "ai76Fza9P0eB",
+          "result": 2,
+          "points": 21
+        },
+        "player2Game": {
+          "id": "MsNnKaVDV2rq",
+          "result": 0,
+          "points": 2
+        }
+      },
+      {
+        "id": "TTUCy0HRklTq",
+        "created_at": "2026-12-03T16:20:46.362Z",
+        "table": 1,
+        "round": 3,
+        "isDone": true,
+        "player1": {
+          "id": "Ij6AVYI7IVdo",
+          "user": {
+            "id": "eJ7KnqHkq2jE",
+            "firstName": "Harvey",
+            "lastName": "Yeung"
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player2": {
+          "id": "c6lQFvKPo6RY",
+          "user": {
+            "id": "q53mqMKit6mL",
+            "firstName": "Aaron",
+            "lastName": "Arevalo"
+          },
+          "faction": "Vespid Stingwings"
+        },
+        "player1Game": {
+          "id": "Qs5kIF9gpCxb",
+          "result": 2,
+          "points": 15
+        },
+        "player2Game": {
+          "id": "BI8dXtamjoKh",
+          "result": 0,
+          "points": 7
+        }
+      }
+    ],
+    "4": [
+      {
+        "id": "HBNYhD2SsiqD",
+        "created_at": "2026-12-04T07:45:34.911Z",
+        "table": 93,
+        "round": 4,
+        "isDone": true,
+        "player1": {
+          "id": "wxhst6zXTIU1",
+          "user": {
+            "id": "nqDXGyv6MZxd",
+            "firstName": "Kyle",
+            "lastName": "Hoffhines"
+          },
+          "faction": "XV26 Stealth Battlesuits"
+        },
+        "player2": {
+          "id": "aKLoJlQHi9SB",
+          "user": {
+            "id": "0chsx54R4d4J",
+            "firstName": "Wojciech",
+            "lastName": "Ogrodowczyk"
+          },
+          "faction": "Ratlings"
+        },
+        "player1Game": {
+          "id": "hwjjz9Modat2",
+          "result": 0,
+          "points": 12
+        },
+        "player2Game": {
+          "id": "Z7HgYhRbybzn",
+          "result": 2,
+          "points": 14
+        }
+      },
+      {
+        "id": "RXUHWTdsw2zY",
+        "created_at": "2026-12-04T07:45:34.931Z",
+        "table": 144,
+        "round": 4,
+        "isDone": true,
+        "player1": {
+          "id": "Z8kVOJolu5wr",
+          "user": {
+            "id": "6NI5bEVDPi",
+            "firstName": "Piotr",
+            "lastName": "Sajewicz"
+          },
+          "faction": "Murderwing"
+        },
+        "player2": {
+          "id": "dnAqkuQriXbt",
+          "user": {
+            "id": "7BA37A23AG",
+            "firstName": "Marton",
+            "lastName": "Mati"
+          },
+          "faction": "Nemesis Claw"
+        },
+        "player1Game": {
+          "id": "5YRnkhE0UDLS",
+          "result": 2,
+          "points": 17
+        },
+        "player2Game": {
+          "id": "jtp1uedrDcMn",
+          "result": 0,
+          "points": 11
+        }
+      },
+      {
+        "id": "mTjTHH30FfYz",
+        "created_at": "2026-12-04T07:45:34.896Z",
+        "table": 1,
+        "round": 4,
+        "isDone": true,
+        "player1": {
+          "id": "DKOsX4OkeCCK",
+          "user": {
+            "id": "4C4TTA2TLQ",
+            "firstName": "Gregory",
+            "lastName": "Evevsky"
+          },
+          "faction": "Angels of Death"
+        },
+        "player2": {
+          "id": "SzuDm1HkNXiH",
+          "user": {
+            "id": "2J1QB7WBR3",
+            "firstName": "Sebastian",
+            "lastName": "Gamarra"
+          },
+          "faction": "Celestian Insidiants"
+        },
+        "player1Game": {
+          "id": "qzV8JdsR0KrX",
+          "result": 2,
+          "points": 17
+        },
+        "player2Game": {
+          "id": "tnN2OTDccYVO",
+          "result": 0,
+          "points": 14
+        }
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import html from 'remark-html'
 import { ContentBlock, KillTeam, KillTeamStoreBox } from '@/types/content'
 import { generateImageVariants } from './imageVariants'
 import { STORE_BOX_ATTRIBUTE } from './storeBoxes'
+import { TrackerSnapshot, fetchTrackerSnapshot } from './bcp'
 
 const contentDirectory = path.join(process.cwd(), 'content')
 
@@ -31,6 +32,18 @@ function insertStoreBoxes(html: string, storeBoxes: Map<string, KillTeamStoreBox
     used[slug] = box
     return `<span ${STORE_BOX_ATTRIBUTE}="${slug}"></span>`
   })
+}
+
+// One BCP fetch per event and player list in a build, because all locales of a page use the same results
+const trackerSnapshots = new Map<string, Promise<TrackerSnapshot>>()
+function getTrackerSnapshot(eventId: string, userIds: string[]): Promise<TrackerSnapshot> {
+  const key = `${eventId}:${userIds.join(',')}`
+  let snapshot = trackerSnapshots.get(key)
+  if (!snapshot) {
+    snapshot = fetchTrackerSnapshot(eventId, userIds)
+    trackerSnapshots.set(key, snapshot)
+  }
+  return snapshot
 }
 
 async function processContentBlocks(blocks: ContentBlock[], locale?: string): Promise<ContentBlock[]> {
@@ -117,6 +130,16 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
           ...artistInfo,
           galleryData: galleryDataResolved
         }
+      }
+    }
+
+    // Results snapshot for the BCP player tracker. The page also loads the live results in the browser,
+    // so a BCP failure at build time only removes the snapshot.
+    if (block.type === 'bcp_player_tracker' && block.event_id && block.players) {
+      try {
+        processedBlock.trackerSnapshot = await getTrackerSnapshot(block.event_id, block.players.map((p) => p.bcp_user_id))
+      } catch (error) {
+        console.warn(`Could not load BCP results of event ${block.event_id}:`, error)
       }
     }
 

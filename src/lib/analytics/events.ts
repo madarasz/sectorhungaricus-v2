@@ -5,6 +5,7 @@ export type AnalyticsEventMap = {
   kt_filter_change: { filter: string; value: string; selected: boolean }
   kt_filter_reset: Record<string, never>
   kt_team_select: { team: string }
+  bcp_tracker_refresh: { event: string }
 }
 
 export type AnalyticsEventName = keyof AnalyticsEventMap

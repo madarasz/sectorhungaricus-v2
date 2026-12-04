@@ -2,7 +2,7 @@
 title: Válassz Kill Teamet
 hide-title: false
 slug: choose-a-team
-order: 7
+order: 8
 metaTitle: Válaszd ki a Kill Teamed — Sector Hungaricus
 metaDescription: Nem tudod, melyik Kill Teammel kezdj? Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik csapat illik hozzád.
 game: kill-team

@@ -508,7 +508,7 @@ test.describe('Kill Team chooser', () => {
   });
 
   test.describe('tournament legality', () => {
-    // Teams are tournament legal until 30 November of their legal until year
+    // Teams are tournament legal until 31 December of their legal until year
     const legalUntil = Math.min(...killTeams().flatMap((t) => (t.legal_until === undefined ? [] : [t.legal_until])));
     const team = findKillTeam(`legal until ${legalUntil}`, (t) => t.legal_until === legalUntil);
     const laterTeam = findKillTeam(`legal after ${legalUntil}`, (t) => (t.legal_until ?? 0) > legalUntil);
@@ -525,19 +525,19 @@ test.describe('Kill Team chooser', () => {
       await page.goto(`${HU_PAGE_URL}?team=${team.slug}`);
       await expect(legal).toContainText(formatLegalUntil(HU.legal_until_label, legalUntil, 'hu'));
 
-      await page.clock.setFixedTime(new Date(`${legalUntil - 1}-12-01T12:00:00`));
+      await page.clock.setFixedTime(new Date(`${legalUntil}-01-01T12:00:00`));
       await page.goto(teamUrl);
       await expect(legal).toHaveAttribute('data-legality', 'rotates_soon');
       await expect(legal).toContainText(EN.rotates_soon_label);
 
-      await page.clock.setFixedTime(new Date(`${legalUntil}-12-01T12:00:00`));
+      await page.clock.setFixedTime(new Date(`${legalUntil + 1}-01-01T12:00:00`));
       await page.goto(teamUrl);
       await expect(legal).toHaveAttribute('data-legality', 'declassified');
       await expect(legal).toContainText(EN.not_legal_label);
     });
 
     test('declassified teams are hidden until the declassified checkbox is checked', async ({ page }) => {
-      await page.clock.setFixedTime(new Date(`${legalUntil}-12-01T12:00:00`));
+      await page.clock.setFixedTime(new Date(`${legalUntil + 1}-01-01T12:00:00`));
       await page.goto(PAGE_URL);
       await expect(page.getByTestId('kt-question-legal')).toContainText(EN.q_legal);
       const checkbox = page.getByTestId('kt-answer-legal-declassified');

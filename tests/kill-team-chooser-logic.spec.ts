@@ -84,27 +84,27 @@ test.describe('Kill Team chooser filters', () => {
 });
 
 test.describe('Kill Team legality', () => {
-  // Teams are tournament legal until 30 November of their legal until year
+  // Teams are tournament legal until 31 December of their legal until year
   const legalUntil = Math.min(...killTeams().flatMap((t) => (t.legal_until === undefined ? [] : [t.legal_until])));
 
-  test('is classified until 30 November a year before the legal until year', () => {
+  test('is classified until 31 December a year before the legal until year', () => {
     expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-03-01T12:00:00`))).toBe('classified');
-    expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-11-30T23:59:59`))).toBe('classified');
+    expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-12-31T23:59:59`))).toBe('classified');
   });
 
-  test('rotates soon from 1 December a year before until 30 November of the legal until year', () => {
-    expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-12-01T00:00:00`))).toBe('rotates_soon');
-    expect(getLegality(legalUntil, new Date(`${legalUntil}-11-30T23:59:59`))).toBe('rotates_soon');
+  test('rotates soon from 1 January until 31 December of the legal until year', () => {
+    expect(getLegality(legalUntil, new Date(`${legalUntil}-01-01T00:00:00`))).toBe('rotates_soon');
+    expect(getLegality(legalUntil, new Date(`${legalUntil}-12-31T23:59:59`))).toBe('rotates_soon');
   });
 
-  test('is declassified from 1 December of the legal until year, or without a legal until year', () => {
-    expect(getLegality(legalUntil, new Date(`${legalUntil}-12-01T00:00:00`))).toBe('declassified');
+  test('is declassified from 1 January after the legal until year, or without a legal until year', () => {
+    expect(getLegality(legalUntil, new Date(`${legalUntil + 1}-01-01T00:00:00`))).toBe('declassified');
     expect(getLegality(undefined, NOW)).toBe('declassified');
   });
 
   test('declassified teams match only with the declassified answer', () => {
     const team = findKillTeam(`legal until ${legalUntil}`, (t) => t.legal_until === legalUntil);
-    const after = new Date(`${legalUntil}-12-01T12:00:00`);
+    const after = new Date(`${legalUntil + 1}-01-01T12:00:00`);
 
     expect(matchesAnswers(team as KillTeam, {}, after)).toBe(false);
     expect(matchesAnswers(team as KillTeam, { legal: 'declassified' }, after)).toBe(true);

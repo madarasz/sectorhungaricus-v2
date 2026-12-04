@@ -2,7 +2,7 @@
 title: Képek
 hide-title: false
 slug: killteam-gallery
-order: 6
+order: 7
 game: kill-team
 content_blocks:
   - type: gallery_block

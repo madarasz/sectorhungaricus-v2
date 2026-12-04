@@ -39,7 +39,7 @@ export default function SubpageNav({ subpages, currentSlug, gameSlug, locale }: 
                       : 'text-white/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  {subpage.data.title}
+                  {subpage.data['menu-title'] || subpage.data.title}
                 </Link>
               )
             })}

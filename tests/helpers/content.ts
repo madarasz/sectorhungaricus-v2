@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle } from '@/types/content';
+import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle } from '@/types/content';
 
 // Tests read the expected texts from the CMS content, so content and translation changes do not break them
 
@@ -229,3 +229,29 @@ export function tournamentSeasons(): Array<{
     })),
   }));
 }
+
+export interface TestBcpTracker {
+  // URL path of the subpage, without the locale
+  path: string;
+  event_id: string;
+  players: BcpTrackerPlayer[];
+  labels: BcpTrackerLabels;
+}
+
+// First subpage with a BCP player tracker block
+export function bcpTracker(locale: Locale): TestBcpTracker {
+  for (const { data } of readCollection('subpages', locale)) {
+    const blocks = (data.content_blocks ?? []) as Array<Record<string, unknown>>;
+    const block = blocks.find((b) => b.type === 'bcp_player_tracker');
+    if (block) {
+      return {
+        path: `/${data.game}/${data.slug}/`,
+        event_id: block.event_id as string,
+        players: block.players as BcpTrackerPlayer[],
+        labels: block.tracker_labels as BcpTrackerLabels,
+      };
+    }
+  }
+  throw new Error('No subpage has a bcp_player_tracker block');
+}
+

@@ -1,3 +1,5 @@
+import type { TrackerSnapshot } from '@/lib/bcp'
+
 export interface ImageVariants {
   original?: string
   thumb?: string
@@ -67,7 +69,7 @@ export interface ArtistContent {
 }
 
 export interface ContentBlock {
-  type: 'text_block' | 'hero_block' | 'two_column_block' | 'gallery_block' | 'page_reference_block' | 'artist_block' | 'kill_team_chooser'
+  type: 'text_block' | 'hero_block' | 'two_column_block' | 'gallery_block' | 'page_reference_block' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
   content?: string
   style?: 'normal' | 'bordered' | 'small-print'
   block_title?: string
@@ -107,6 +109,35 @@ export interface ContentBlock {
   }
   labels?: KillTeamChooserLabels
   killTeams?: KillTeam[]
+  // BCP player tracker
+  event_id?: string
+  players?: BcpTrackerPlayer[]
+  tracker_labels?: BcpTrackerLabels
+  // Results fetched at build time. Missing when BCP was not available.
+  trackerSnapshot?: TrackerSnapshot
+}
+
+export interface BcpTrackerPlayer {
+  // BCP user ID (stable across events)
+  bcp_user_id: string
+  name: string
+}
+
+export interface BcpTrackerLabels {
+  // Use {day} and {round}
+  round_label: string
+  refresh: string
+  refreshing: string
+  // Use {time}
+  last_updated: string
+  win: string
+  draw: string
+  loss: string
+  in_progress: string
+  no_match: string
+  no_rounds: string
+  error: string
+  event_link: string
 }
 
 export type KillTeamStyle = 'melee' | 'shooting' | 'combo' | 'mobile' | 'slow' | 'fragile' | 'tough' | 'high-damage' | 'control'
@@ -201,6 +232,8 @@ export interface SubpageContent {
   slug: string
   data: {
     title: string
+    // Shorter title in the subpage menu
+    'menu-title'?: string
     'hide-title': boolean
     slug: string
     order: number

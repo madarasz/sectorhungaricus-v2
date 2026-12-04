@@ -2,7 +2,7 @@
 title: Choose a Kill Team
 hide-title: false
 slug: choose-a-team
-order: 7
+order: 8
 metaTitle: Choose your Kill Team — Sector Hungaricus
 metaDescription: Not sure which Kill Team to start with? Answer a few questions about how you like to play and see which teams fit you.
 game: kill-team

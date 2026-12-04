@@ -176,7 +176,7 @@ collections:
           - {label: "Tough", value: "tough"}
           - {label: "High damage", value: "high-damage"}
           - {label: "Control", value: "control"}
-      - {label: "Tournament legal until (year)", name: "legal_until", widget: "number", value_type: "int", required: false, hint: "The team is tournament legal until 30 November of this year. Empty means not tournament legal (declassified)."}
+      - {label: "Tournament legal until (year)", name: "legal_until", widget: "number", value_type: "int", required: false, hint: "The team is tournament legal until 31 December of this year. Empty means not tournament legal (declassified)."}
       - {label: "Image", name: "image", widget: "image", required: false}
       - {label: "Second image", name: "second_image", widget: "image", required: false, hint: "Shown next to the first image in the team details."}
       - {label: "Play style", name: "body", widget: "markdown", i18n: true}
@@ -202,6 +202,7 @@ collections:
     i18n: true
     fields:
       - {label: "Title", name: "title", widget: "string", i18n: true}
+      - {label: "Menu title", name: "menu-title", widget: "string", i18n: true, required: false, hint: "Shorter title in the subpage menu. Leave empty to use the title."}
       - {label: "Hide title", name: "hide-title", widget: "boolean", default: false, i18n: "duplicate"}
       - {label: "Slug", name: "slug", widget: "string", i18n: "duplicate"}
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
@@ -334,3 +335,31 @@ collections:
                   - {label: "Rotates soon label", name: "rotates_soon_label", widget: "string"}
                   - {label: "Not tournament legal label", name: "not_legal_label", widget: "string"}
                   - {label: "Close button label", name: "close_label", widget: "string"}
+          - label: "BCP Player Tracker"
+            name: "bcp_player_tracker"
+            widget: "object"
+            fields:
+              - {label: "BCP event ID", name: "event_id", widget: "string", hint: "The ID at the end of the BCP event URL, for example OCYmsVJfUvMj"}
+              - label: "Players"
+                name: "players"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - {label: "BCP user ID", name: "bcp_user_id", widget: "string", hint: "user.id of the player in the BCP pairings (not the event player ID)"}
+                  - {label: "Name", name: "name", widget: "string"}
+              - label: "Labels"
+                name: "tracker_labels"
+                widget: "object"
+                fields:
+                  - {label: "Round label", name: "round_label", widget: "string", hint: "Use {day} and {round}"}
+                  - {label: "Refresh button", name: "refresh", widget: "string"}
+                  - {label: "Refresh button while loading", name: "refreshing", widget: "string"}
+                  - {label: "Last updated", name: "last_updated", widget: "string", hint: "Use {time}"}
+                  - {label: "Win", name: "win", widget: "string"}
+                  - {label: "Draw", name: "draw", widget: "string"}
+                  - {label: "Loss", name: "loss", widget: "string"}
+                  - {label: "Game in progress", name: "in_progress", widget: "string"}
+                  - {label: "No game in the round", name: "no_match", widget: "string", hint: "The player has no pairing in the round (bye or dropped)"}
+                  - {label: "No rounds yet", name: "no_rounds", widget: "string"}
+                  - {label: "Load error", name: "error", widget: "string"}
+                  - {label: "BCP event link", name: "event_link", widget: "string"}
