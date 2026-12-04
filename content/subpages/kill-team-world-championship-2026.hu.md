@@ -23,6 +23,8 @@ content_blocks:
 
 
       Kövesd eredményeiket meccsről meccsre! Gyere, vitassuk meg és szurkolj nekik Discord csapatornánkon [#2026-worlds-champions](https://discord.com/channels/1025385427273789550/1577979437108953238)!
+  - type: gallery_block
+    gallery: wc20206
   - type: bcp_player_tracker
     event_id: OCYmsVJfUvMj
     players:

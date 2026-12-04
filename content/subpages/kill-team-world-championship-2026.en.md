@@ -22,6 +22,8 @@ content_blocks:
 
 
       Follow their games round by round! Come, discuss and cheer for them on our Discord channel [#2026-worlds-champions](https://discord.com/channels/1025385427273789550/1577979437108953238)!
+  - type: gallery_block
+    gallery: wc20206
   - type: bcp_player_tracker
     event_id: OCYmsVJfUvMj
     players:
