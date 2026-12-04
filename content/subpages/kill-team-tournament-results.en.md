@@ -14,10 +14,9 @@ content_blocks:
       #### 🏆 Winner of 2025 "Invitational": Clostry
   - type: text_block
     style: bordered
-    content: >-
-      🌍 Two of our players, **Wojciech Ogrodowczyk** and **Márton Mati**, are
-      competing at the Kill Team 2026 World Championships of Warhammer in
-      Barcelona. [Follow their results round by
+    content: 🌍 Two of our players, **Wojciech Ogrodowczyk** and **Márton Mati**,
+      are competing at the 2026 Kill Team World Championship in Barcelona.
+      [Follow their results round by
       round](/en/kill-team/world-championship-2026/).
   - type: page_reference_block
     page_reference: pages/TournamentResults

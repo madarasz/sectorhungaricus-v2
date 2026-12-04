@@ -14,10 +14,10 @@ content_blocks:
       #### 🏆 2025 "Invitational" győztese: Clostry
   - type: text_block
     style: bordered
-    content: >-
-      🌍 Két játékosunk, **Wojciech Ogrodowczyk** és **Mati Márton**, a Kill Team
-      2026-os Warhammer Világbajnokságon versenyez Barcelonában. [Kövesd az
-      eredményeiket fordulóról fordulóra](/hu/kill-team/world-championship-2026/).
+    content: 🌍 Két játékosunk, **Wojciech Ogrodowczyk** és **Mati Márton**, a
+      2026-os Kill Team Világbajnokságon versenyez Barcelonában. [Kövesd az
+      eredményeiket fordulóról
+      fordulóra](/hu/kill-team/world-championship-2026/).
   - type: page_reference_block
     page_reference: pages/TournamentResults
   - type: text_block
