@@ -6,7 +6,7 @@ slug: world-championship-2026
 order: 6
 metaTitle: Kill Team World Championship 2026 — Sector Hungaricus
 metaDescription: Follow the two Sector Hungaricus players at the Kill Team 2026
-  World Championships of Warhammer in Barcelona, round by round.
+  World Championships in Barcelona, round by round.
 game: kill-team
 content_blocks:
   - type: text_block
@@ -21,14 +21,16 @@ content_blocks:
       - **Márton Mati** with **Nemesis Claw**. 
 
 
-      Follow their games round by round! Come, discuss and cheer for them on our Discord channel [https://discord.com/channels/1025385427273789550/1577979437108953238](#2026-worlds-championship)!
+      Follow their games round by round! Come, discuss and cheer for them on our Discord channel [#2026-worlds-champions](https://discord.com/channels/1025385427273789550/1577979437108953238)!
   - type: bcp_player_tracker
     event_id: OCYmsVJfUvMj
     players:
       - bcp_user_id: 0chsx54R4d4J
         name: Wojciech Ogrodowczyk
+        team: Ratlings
       - bcp_user_id: 7BA37A23AG
         name: Márton Mati
+        team: Nemesis Claw
     tracker_labels:
       no_rounds: No pairings yet.
       round_label: Day {day}, round {round}

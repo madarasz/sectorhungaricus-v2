@@ -41,7 +41,8 @@ test.describe('BCP player tracker', () => {
     await page.goto(`/${locale}${tracker.path}`);
 
     const table = page.getByTestId('bcp-table');
-    await expect(page.getByTestId('bcp-player')).toHaveText(tracker.players.map((p) => p.name));
+    await expect(page.getByTestId('bcp-player-name')).toHaveText(tracker.players.map((p) => p.name));
+    await expect(page.getByTestId('bcp-player-team')).toHaveText(tracker.players.map((p) => p.team));
     await expectRounds(table, tracker, fixture);
     await expect(page.getByTestId('bcp-last-updated')).toContainText(fillTemplate(tracker.labels.last_updated, { time: '' }).trim());
     await expect(page.getByTestId('bcp-event-link')).toHaveAttribute('href', new RegExp(`${tracker.event_id}$`));

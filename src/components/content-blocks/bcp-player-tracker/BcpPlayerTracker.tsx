@@ -29,13 +29,13 @@ function MatchCell({ match, labels }: { match: TrackedMatch | undefined; labels:
   }
   const done = match.outcome !== 'in_progress'
   return (
-    <div className="flex flex-col gap-1.5" data-testid="bcp-match" data-outcome={match.outcome}>
+    <div className="flex flex-col items-center gap-1.5 text-center" data-testid="bcp-match" data-outcome={match.outcome}>
       <div className="leading-snug">
         <div className="font-semibold text-gray-900" data-testid="bcp-opponent">{match.opponentName}</div>
         <div className="text-xs text-gray-600" data-testid="bcp-opponent-team">{match.opponentTeam}</div>
       </div>
       <div
-        className={`self-start inline-flex flex-wrap items-baseline gap-x-2 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wide ${OUTCOME_CLASSES[match.outcome]}`}
+        className={`inline-flex flex-wrap justify-center items-baseline gap-x-2 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wide ${OUTCOME_CLASSES[match.outcome]}`}
         data-testid="bcp-result"
       >
         <span data-testid="bcp-outcome">{outcomeLabel(match.outcome, labels)}</span>
@@ -119,8 +119,9 @@ export default function BcpPlayerTracker({ block, locale }: BcpPlayerTrackerProp
               <tr>
                 <td />
                 {players.map((player) => (
-                  <th key={player.bcp_user_id} scope="col" className="px-2 md:px-4 py-3 text-left text-sm font-semibold text-gray-900" data-testid="bcp-player">
-                    {player.name}
+                  <th key={player.bcp_user_id} scope="col" className="px-2 md:px-4 py-3 text-center align-top leading-snug" data-testid="bcp-player">
+                    <div className="text-sm font-semibold text-gray-900" data-testid="bcp-player-name">{player.name}</div>
+                    <div className="text-xs font-normal text-gray-600" data-testid="bcp-player-team">{player.team}</div>
                   </th>
                 ))}
               </tr>
@@ -135,11 +136,11 @@ export default function BcpPlayerTracker({ block, locale }: BcpPlayerTrackerProp
                     data-testid="bcp-round"
                     data-day={round.day}
                   >
-                    <th scope="row" className="px-2 md:px-4 py-3 text-left text-xs md:text-sm font-medium text-gray-700" data-testid="bcp-round-label">
+                    <th scope="row" className="px-2 md:px-4 py-3 text-center text-xs md:text-sm font-medium text-gray-700" data-testid="bcp-round-label">
                       {labels.round_label.replace('{day}', String(round.day)).replace('{round}', String(round.round))}
                     </th>
                     {players.map((player) => (
-                      <td key={player.bcp_user_id} className="px-2 md:px-4 py-3 break-words">
+                      <td key={player.bcp_user_id} className="px-2 md:px-4 py-3 text-center break-words">
                         <MatchCell match={round.matches[player.bcp_user_id]} labels={labels} />
                       </td>
                     ))}

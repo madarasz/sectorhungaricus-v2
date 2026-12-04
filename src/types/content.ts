@@ -121,6 +121,8 @@ export interface BcpTrackerPlayer {
   // BCP user ID (stable across events)
   bcp_user_id: string
   name: string
+  // Kill team the player plays at the event
+  team: string
 }
 
 export interface BcpTrackerLabels {

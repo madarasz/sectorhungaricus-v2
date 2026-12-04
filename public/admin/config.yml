@@ -347,6 +347,7 @@ collections:
                 fields:
                   - {label: "BCP user ID", name: "bcp_user_id", widget: "string", hint: "user.id of the player in the BCP pairings (not the event player ID)"}
                   - {label: "Name", name: "name", widget: "string"}
+                  - {label: "Kill team", name: "team", widget: "string", hint: "The kill team the player plays at the event"}
               - label: "Labels"
                 name: "tracker_labels"
                 widget: "object"

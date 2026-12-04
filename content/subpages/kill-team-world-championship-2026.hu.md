@@ -6,7 +6,7 @@ slug: world-championship-2026
 order: 6
 metaTitle: Kill Team Világbajnokság 2026 — Sector Hungaricus
 metaDescription: Kövesd fordulóról fordulóra a Sector Hungaricus két játékosát a
-  2026-os barcelonai Kill Team Warhammer Világbajnokságon.
+  2026-os barcelonai Kill Team Világbajnokságon.
 game: kill-team
 content_blocks:
   - type: text_block
@@ -22,14 +22,16 @@ content_blocks:
       - **Mati Márton** csapata: **Nemesis Claw**
 
 
-      Kövesd eredményeiket meccsről meccsre! Gyere, vitassuk meg és szurkolj nekik Discord csapatornánkon [https://discord.com/channels/1025385427273789550/1577979437108953238](#2026-worlds-championship)!
+      Kövesd eredményeiket meccsről meccsre! Gyere, vitassuk meg és szurkolj nekik Discord csapatornánkon [#2026-worlds-champions](https://discord.com/channels/1025385427273789550/1577979437108953238)!
   - type: bcp_player_tracker
     event_id: OCYmsVJfUvMj
     players:
       - bcp_user_id: 0chsx54R4d4J
         name: Wojciech Ogrodowczyk
+        team: Ratlings
       - bcp_user_id: 7BA37A23AG
         name: Mati Márton
+        team: Nemesis Claw
     tracker_labels:
       no_rounds: Még nincs párosítás.
       round_label: "{day}. nap, {round}. forduló"
