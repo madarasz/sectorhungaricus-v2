@@ -40,12 +40,19 @@ content_blocks:
     content: >
       ### Ajánlott Games Workshop termékek
 
-      - **Armageddon** (2026) - NEMSOKÁ ÉRKEZIK. Új nagy doboz nyílt tereppel, *Legion of the Damned* és *Ork Nobs Mob* csapatokkal.
+      - {kill-team-armageddon} (2026) - Nagy doboz azoknak, akiknek az alapok már megvannak: két csapat, tokenek, adatkártyák, játéktábla, 17 darabos nyílt terep és egy küldetéseket is tartalmazó könyv. Kockát, mérőeszközt és *Core Bookot* nem tartalmaz. A két csapat a *Legion of the Damned* és a *Nobz Mob*. Csak a készlet erejéig kapható.
 
       - {kill-team-starter-set} (2024) - Tartalmazza az összes alapvető kelléket: két csapatot, kockákat, mérőeszközöket, tokeneket, játéktáblát és MDF terepet (magaslati és könnyű terep nélkül). Ez a legköltséghatékonyabb megoldás két játékos számára a hobbiba való belépéshez. A mellékelt csapatok (*Angels of Death*, *Plague Marines*) ideálisak kezdők számára.
 
 
       További információt a **Saját kellékek készítése** részben találsz nem hivatalos, kedvezőbb árú lehetőségekről.
+
+
+      ### Már nem gyártott dobozok
+
+      - Hivestorm (2024) - Minden, ami a játékhoz kell: kockák, mérőeszközök, tokenek, játéktábla, műanyag *Volkus* terep, szabálykönyv, küldetéskönyv, felszerelés modellek, küldetés- és felszereléskártyák. A két csapat (*Tempestus Aquilons*, *Vespid Stingwings*) kezdőknek bonyolultabb.
+
+      - Tomb World (2025) - Kiegészítő sok tereppel és két csapattal: *Deathwatch* és *Canoptek Circle*.
   - type: text_block
     style: normal
     content: >-

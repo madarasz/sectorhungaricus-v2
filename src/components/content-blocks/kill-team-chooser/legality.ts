@@ -1,16 +1,13 @@
-// Teams are tournament legal until the end of 31 December of their legal_until year
-export const LEGAL_UNTIL_MONTH = 11 // December (0-based)
-export const LEGAL_UNTIL_DAY = 31
+// Teams are tournament legal until the yearly rotation (declassification) on 9 December of their legal_until year.
+// The UI shows only the month of the rotation.
+export const ROTATION_MONTH = 11 // December (0-based)
+export const ROTATION_DAY = 9
 
 export type Legality = 'classified' | 'rotates_soon' | 'declassified'
 
-function legalUntilDate(year: number): Date {
-  return new Date(year, LEGAL_UNTIL_MONTH, LEGAL_UNTIL_DAY)
-}
-
-// First moment when the team is no longer legal (Date rolls the day after 31 December over to 1 January)
+// First moment when the team is no longer legal
 function rotationMoment(year: number): Date {
-  return new Date(year, LEGAL_UNTIL_MONTH, LEGAL_UNTIL_DAY + 1)
+  return new Date(year, ROTATION_MONTH, ROTATION_DAY)
 }
 
 export function getLegality(legalUntil: number | undefined, now: Date): Legality {
@@ -22,6 +19,6 @@ export function getLegality(legalUntil: number | undefined, now: Date): Legality
 
 // Fills the {month} and {year} placeholders of the CMS label
 export function formatLegalUntil(template: string, legalUntil: number, locale: string): string {
-  const month = new Intl.DateTimeFormat(locale, { month: 'long' }).format(legalUntilDate(legalUntil))
+  const month = new Intl.DateTimeFormat(locale, { month: 'long' }).format(rotationMoment(legalUntil))
   return template.replace('{month}', month).replace('{year}', String(legalUntil))
 }

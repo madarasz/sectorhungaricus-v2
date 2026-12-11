@@ -40,12 +40,19 @@ content_blocks:
     content: >-
       ### Recommended Games Workshop products
 
-      - **Armageddon** (2026) - COMING SOON. New big box with open terrain and *Legion of the Damned* and *Ork Nobs Mob* teams.
+      - {kill-team-armageddon} (2026) - A big box for players who already have the basics: two teams, tokens, data cards, a game board, 17 pieces of open terrain and a book with missions. Dice, measuring tools and the *Core Book* are not included. The two teams are *Legion of the Damned* and *Nobz Mob*. Only available while stocks last.
 
       - {kill-team-starter-set} (2024) - Includes all the essentials: two teams, dice, measuring tools, tokens, game board and MDF terrain (no vantage or light terrain). This is the most cost-effective option for two players entering the hobby. The two teams (*Angels of Death*, *Plague Marines*) are also ideal for newcomers.
 
 
       Check out **Custom game elements** for unofficial, cheaper options.
+
+
+      ### Out of print
+
+      - Hivestorm (2024) - Everything needed to play: dice, measuring tools, tokens, game board, plastic *Volkus* terrain, rulebook, mission book, equipment models, mission and equipment cards. The two teams (*Tempestus Aquilons*, *Vespid Stingwings*) are more complex for beginners.
+
+      - Tomb World (2025) - Expansion with a large set of terrain and two teams: *Deathwatch* and *Canoptek Circle*.
   - type: text_block
     style: normal
     content: >-

@@ -1,6 +1,8 @@
 ---
 title: Kill Team Suggested Boxes
 images:
+  - src: /uploads/60010199083_killteamarmageddon1.jpg
+    alt: Armageddon
   - src: /uploads/kill-team-starter.webp
     caption: Kill Team Starter Set
     alt: Kill Team Starter Set

@@ -176,7 +176,7 @@ collections:
           - {label: "Tough", value: "tough"}
           - {label: "High damage", value: "high-damage"}
           - {label: "Control", value: "control"}
-      - {label: "Tournament legal until (year)", name: "legal_until", widget: "number", value_type: "int", required: false, hint: "The team is tournament legal until 31 December of this year. Empty means not tournament legal (declassified)."}
+      - {label: "Tournament legal until (year)", name: "legal_until", widget: "number", value_type: "int", required: false, hint: "The team is tournament legal until December of this year. Empty means not tournament legal (declassified)."}
       - {label: "Image", name: "image", widget: "image", required: false}
       - {label: "Second image", name: "second_image", widget: "image", required: false, hint: "Shown next to the first image in the team details."}
       - {label: "Play style", name: "body", widget: "markdown", i18n: true}

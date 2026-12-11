@@ -211,13 +211,17 @@ test.describe('Kill Team chooser', () => {
   });
 
   test('card tooltip shows the store box names, or the boxes note without store boxes', async ({ page }) => {
-    const storeTeam = findKillTeam('legal with store boxes', (t) => isLegal(t) && !!t.store_boxes?.length);
+    const storeTeam = findKillTeam('with legal until and store boxes', (t) => t.legal_until !== undefined && !!t.store_boxes?.length);
+    const noteTeam = findKillTeam('with legal until, boxes note and without store boxes', (t) => t.legal_until !== undefined && !!t.boxes_note && !t.store_boxes?.length);
+    // A time when both teams are tournament legal
+    const now = new Date(`${Math.min(storeTeam.legal_until!, noteTeam.legal_until!)}-01-01T12:00:00`);
+    expect(isLegal(storeTeam, now) && isLegal(noteTeam, now)).toBe(true);
+    await page.clock.setFixedTime(now);
     await page.goto(PAGE_URL);
     const storeBoxes = page.getByTestId(`kt-card-${storeTeam.slug}`).getByTestId('kt-card-boxes');
     await storeBoxes.hover();
     await expect(storeBoxes.getByTestId('kt-card-boxes-info')).toHaveText(storeTeam.store_boxes!.map((box) => box.name).join(', '));
 
-    const noteTeam = findKillTeam('legal with boxes note and without store boxes', (t) => isLegal(t) && !!t.boxes_note && !t.store_boxes?.length);
     const noteBoxes = page.getByTestId(`kt-card-${noteTeam.slug}`).getByTestId('kt-card-boxes');
     await noteBoxes.hover();
     await expect(noteBoxes.getByTestId('kt-card-boxes-info')).toHaveText(noteTeam.boxes_note!);
@@ -508,7 +512,7 @@ test.describe('Kill Team chooser', () => {
   });
 
   test.describe('tournament legality', () => {
-    // Teams are tournament legal until 31 December of their legal until year
+    // Teams are tournament legal until the rotation on 9 December of their legal until year
     const legalUntil = Math.min(...killTeams().flatMap((t) => (t.legal_until === undefined ? [] : [t.legal_until])));
     const team = findKillTeam(`legal until ${legalUntil}`, (t) => t.legal_until === legalUntil);
     const laterTeam = findKillTeam(`legal after ${legalUntil}`, (t) => (t.legal_until ?? 0) > legalUntil);
@@ -530,14 +534,14 @@ test.describe('Kill Team chooser', () => {
       await expect(legal).toHaveAttribute('data-legality', 'rotates_soon');
       await expect(legal).toContainText(EN.rotates_soon_label);
 
-      await page.clock.setFixedTime(new Date(`${legalUntil + 1}-01-01T12:00:00`));
+      await page.clock.setFixedTime(new Date(`${legalUntil}-12-09T12:00:00`));
       await page.goto(teamUrl);
       await expect(legal).toHaveAttribute('data-legality', 'declassified');
       await expect(legal).toContainText(EN.not_legal_label);
     });
 
     test('declassified teams are hidden until the declassified checkbox is checked', async ({ page }) => {
-      await page.clock.setFixedTime(new Date(`${legalUntil + 1}-01-01T12:00:00`));
+      await page.clock.setFixedTime(new Date(`${legalUntil}-12-09T12:00:00`));
       await page.goto(PAGE_URL);
       await expect(page.getByTestId('kt-question-legal')).toContainText(EN.q_legal);
       const checkbox = page.getByTestId('kt-answer-legal-declassified');

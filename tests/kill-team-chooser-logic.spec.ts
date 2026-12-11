@@ -84,21 +84,21 @@ test.describe('Kill Team chooser filters', () => {
 });
 
 test.describe('Kill Team legality', () => {
-  // Teams are tournament legal until 31 December of their legal until year
+  // Teams are tournament legal until the rotation on 9 December of their legal until year
   const legalUntil = Math.min(...killTeams().flatMap((t) => (t.legal_until === undefined ? [] : [t.legal_until])));
 
-  test('is classified until 31 December a year before the legal until year', () => {
+  test('is classified until the rotation a year before the legal until year', () => {
     expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-03-01T12:00:00`))).toBe('classified');
-    expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-12-31T23:59:59`))).toBe('classified');
+    expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-12-08T23:59:59`))).toBe('classified');
   });
 
-  test('rotates soon from 1 January until 31 December of the legal until year', () => {
-    expect(getLegality(legalUntil, new Date(`${legalUntil}-01-01T00:00:00`))).toBe('rotates_soon');
-    expect(getLegality(legalUntil, new Date(`${legalUntil}-12-31T23:59:59`))).toBe('rotates_soon');
+  test('rotates soon from the rotation a year before until the rotation of the legal until year', () => {
+    expect(getLegality(legalUntil, new Date(`${legalUntil - 1}-12-09T00:00:00`))).toBe('rotates_soon');
+    expect(getLegality(legalUntil, new Date(`${legalUntil}-12-08T23:59:59`))).toBe('rotates_soon');
   });
 
-  test('is declassified from 1 January after the legal until year, or without a legal until year', () => {
-    expect(getLegality(legalUntil, new Date(`${legalUntil + 1}-01-01T00:00:00`))).toBe('declassified');
+  test('is declassified from the rotation of the legal until year, or without a legal until year', () => {
+    expect(getLegality(legalUntil, new Date(`${legalUntil}-12-09T00:00:00`))).toBe('declassified');
     expect(getLegality(undefined, NOW)).toBe('declassified');
   });
 
