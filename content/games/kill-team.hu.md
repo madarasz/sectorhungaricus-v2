@@ -1,6 +1,9 @@
 ---
 title: Kill Team
-description: Akciódús taktikai harc a háború sújtotta 41. évezredben
+description: Akciódús skirmish játék a Warhammer 40,000 univerzumában, ahol nagy
+  seregek helyett specialistákból álló osztagok csapnak össze. Minden játékos
+  egy 5–14 figurából álló csapatot irányít, és megpróbálja teljesíteni a
+  küldetési célokat, valamint kiiktatni az ellenfél egységeit.
 order: 1
 featuredImage: /uploads/killteam-budkvkd-.webp
 ---

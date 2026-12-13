@@ -40,19 +40,44 @@ content_blocks:
     content: >-
       ### Recommended Games Workshop products
 
-      - {kill-team-armageddon} (2026) - A big box for players who already have the basics: two teams, tokens, data cards, a game board, 17 pieces of open terrain and a book with missions. Dice, measuring tools and the *Core Book* are not included. The two teams are *Legion of the Damned* and *Nobz Mob*. Only available while stocks last.
+      - {kill-team-armageddon} (2026) - A big box for players who already have the basics: two teams, tokens, data cards, a game board, 17 pieces of **open terrain** and a book with missions. Dice, measuring tools and the *Core Book* are not included. The two teams are *Legion of the Damned* and *Nobz Mob*. Only available while stocks last.
 
-      - {kill-team-starter-set} (2024) - Includes all the essentials: two teams, dice, measuring tools, tokens, game board and MDF terrain (no vantage or light terrain). This is the most cost-effective option for two players entering the hobby. The two teams (*Angels of Death*, *Plague Marines*) are also ideal for newcomers.
-
-
-      Check out **Custom game elements** for unofficial, cheaper options.
+      - {kill-team-starter-set} (2024) - Includes all the essentials: two teams, dice, measuring tools, tokens, game board and MDF **open terrain** (no vantage or light terrain). This is the most cost-effective option for two players entering the hobby. The two teams (*Angels of Death*, *Plague Marines*) are also ideal for newcomers.
 
 
-      ### Out of print
+      Read [Custom game elements](/en/kill-team/custom-game-elements/) for unofficial and cheaper options.
 
-      - Hivestorm (2024) - Everything needed to play: dice, measuring tools, tokens, game board, plastic *Volkus* terrain, rulebook, mission book, equipment models, mission and equipment cards. The two teams (*Tempestus Aquilons*, *Vespid Stingwings*) are more complex for beginners.
 
-      - Tomb World (2025) - Expansion with a large set of terrain and two teams: *Deathwatch* and *Canoptek Circle*.
+      #### Out of print
+
+      These boxes are still worth buying if you find them:
+
+      - Hivestorm (2024) - Everything needed to play: dice, measuring tools, tokens, game board, plastic *Volkus* **open terrain**, rulebook, mission book, equipment models, mission and equipment cards. The two teams (*Tempestus Aquilons*, *Vespid Stingwings*) are more complex for beginners.
+
+      - Tomb World (2025) - Expansion with a large set of **closed terrain** and two teams: *Deathwatch* and *Canoptek Circle*.
+  - type: two_column_block
+    block_title: Open and closed terrain
+    left_content: >-
+      ### Open terrain
+
+      - Separate terrain pieces (ruins, barricades, buildings) on an open game board
+
+      - Operatives can climb over or onto terrain. From **Vantage** positions, operatives can shoot at enemies that hide behind lower **light** terrain.
+
+      - Examples: *Volkus*, *Kill Team Starter Set*, *Armageddon*
+    right_content: >-
+      ### Closed terrain
+
+      - Walls and doors divide the game board into rooms and corridors. Lines of sight are shorter.
+
+      - Operatives can open or close the **Hatchways** between rooms. **Breach points** are terrain parts that operatives can destroy to make an opening on the wall.
+
+      - The **Guard** action lets an operative wait for a later opportunity. Then the operative can interrupt an enemy action and attack that enemy.
+
+      - Some weapon abilities (*Blast*, *Torrent*, *X" Devastating*) gain *Lethal 5+* in the close environment, so they can cause more damage.
+
+      - Examples: *Tomb World*, *Gallowdark* (also known as *Into the Dark* or *ItD*)
+    hide_title: false
   - type: text_block
     style: normal
     content: >-

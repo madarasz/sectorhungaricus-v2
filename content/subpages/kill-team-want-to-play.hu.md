@@ -40,19 +40,44 @@ content_blocks:
     content: >
       ### Ajánlott Games Workshop termékek
 
-      - {kill-team-armageddon} (2026) - Nagy doboz azoknak, akiknek az alapok már megvannak: két csapat, tokenek, adatkártyák, játéktábla, 17 darabos nyílt terep és egy küldetéseket is tartalmazó könyv. Kockát, mérőeszközt és *Core Bookot* nem tartalmaz. A két csapat a *Legion of the Damned* és a *Nobz Mob*. Csak a készlet erejéig kapható.
+      - {kill-team-armageddon} (2026) - Nagy doboz azoknak, akiknek az alapok már megvannak: két csapat, tokenek, adatkártyák, játéktábla, 17 darabos **nyílt terep** és egy küldetéseket is tartalmazó könyv. Kockát, mérőeszközt és *Core Bookot* nem tartalmaz. A két csapat a *Legion of the Damned* és a *Nobz Mob*. Csak a készlet erejéig kapható.
 
-      - {kill-team-starter-set} (2024) - Tartalmazza az összes alapvető kelléket: két csapatot, kockákat, mérőeszközöket, tokeneket, játéktáblát és MDF terepet (magaslati és könnyű terep nélkül). Ez a legköltséghatékonyabb megoldás két játékos számára a hobbiba való belépéshez. A mellékelt csapatok (*Angels of Death*, *Plague Marines*) ideálisak kezdők számára.
-
-
-      További információt a **Saját kellékek készítése** részben találsz nem hivatalos, kedvezőbb árú lehetőségekről.
+      - {kill-team-starter-set} (2024) - Tartalmazza az összes alapvető kelléket: két csapatot, kockákat, mérőeszközöket, tokeneket, játéktáblát és MDF **nyílt terepet** (magaslati és könnyű terep nélkül). Ez a legköltséghatékonyabb megoldás két játékos számára a hobbiba való belépéshez. A mellékelt csapatok (*Angels of Death*, *Plague Marines*) ideálisak kezdők számára.
 
 
-      ### Már nem gyártott dobozok
+      Nem hivatalos, olcsóbb lehetőségekről a [Saját kellékek készítése](/hu/kill-team/custom-game-elements/) oldalon olvashatsz.
 
-      - Hivestorm (2024) - Minden, ami a játékhoz kell: kockák, mérőeszközök, tokenek, játéktábla, műanyag *Volkus* terep, szabálykönyv, küldetéskönyv, felszerelés modellek, küldetés- és felszereléskártyák. A két csapat (*Tempestus Aquilons*, *Vespid Stingwings*) kezdőknek bonyolultabb.
 
-      - Tomb World (2025) - Kiegészítő sok tereppel és két csapattal: *Deathwatch* és *Canoptek Circle*.
+      #### Már nem gyártott dobozok
+
+      Ha találsz egyet, ezeket továbbra is érdemes megvenni:
+
+      - Hivestorm (2024) - Minden, ami a játékhoz kell: kockák, mérőeszközök, tokenek, játéktábla, műanyag *Volkus* **nyílt terep**, szabálykönyv, küldetéskönyv, felszerelés modellek, küldetés- és felszereléskártyák. A két csapat (*Tempestus Aquilons*, *Vespid Stingwings*) kezdőknek bonyolultabb.
+
+      - Tomb World (2025) - Kiegészítő sok **zárt tereppel** és két csapattal: *Deathwatch* és *Canoptek Circle*.
+  - type: two_column_block
+    block_title: Nyílt és zárt terep
+    left_content: >-
+      ### Nyílt terep
+
+      - Különálló tereptárgyak (romok, barikádok, épületek) egy nyitott játéktáblán
+
+      - A figurák átmászhatnak a tereptárgyakon, vagy felmászhatnak rájuk. **Vantage** (magaslati) pozícióból a figurák rálőhetnek az alacsonyabb **light** (könnyű) terep mögött rejtőző ellenfelekre.
+
+      - Példák: *Volkus*, *Kill Team Starter Set*, *Armageddon*
+    right_content: >-
+      ### Zárt terep
+
+      - Falak és ajtók osztják a játéktáblát szobákra és folyosókra. Nehezebb rálátni figurákra.
+
+      - Az operatívok kinyithatják vagy bezárhatják a szobák közötti ajtókat (**Hatchways**). A **Breach point** olyan tereprész, amelyeket lerombolhatnak, hogy nyílás keletkezzen a falon.
+
+      - A **Guard** akcióval az operatív kivárhat egy későbbi alkalmat. Megszakíthatja az ellenfél egyik akcióját, és megtámadhatja azt az ellenséges figurát.
+
+      - Egyes fegyverképességek (*Blast*, *Torrent*, *X" Devastating*) a szűk környezet miatt nagyobb sebzést okozhatnak (*Lethal 5+*).
+
+      - Példák: *Tomb World*, *Gallowdark* (más néven *Into the Dark* vagy *ItD*)
+    hide_title: false
   - type: text_block
     style: normal
     content: >-

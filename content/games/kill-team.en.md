@@ -1,6 +1,9 @@
 ---
 title: Kill Team
-description: Action-packed tactical skirmish combat in the war-torn 41st Millennium
+description: Action-packed skirmish game in the Warhammer 40,000 universe, with
+  squads of specialists instead of large armies. Each player controls a team of
+  5–14 miniatures and tries to complete mission objectives and eliminate enemy
+  operatives.
 order: 1
 featuredImage: /uploads/killteam-budkvkd-.webp
 ---
