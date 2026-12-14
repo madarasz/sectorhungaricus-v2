@@ -1,0 +1,862 @@
+{
+    "rounds": {
+        "1": [
+            {
+                "id": "IrEgCc5A10F5",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T09:29:30.164Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 1,
+                "round": 1,
+                "published": true,
+                "isDone": true,
+                "player1Id": "XDGPo0nKwzRJ",
+                "player2Id": "KGcr8CRqmKvS",
+                "player1": {
+                    "id": "XDGPo0nKwzRJ",
+                    "user": {
+                        "id": "VYHC05G2Q9",
+                        "firstName": "Sándor",
+                        "lastName": "Ágota"
+                    },
+                    "team": "Dice and Beers",
+                    "parentFaction": "Murderwing",
+                    "faction": "Murderwing",
+                    "listId": "KhAJyUDN49Wr"
+                },
+                "player2": {
+                    "id": "KGcr8CRqmKvS",
+                    "user": {
+                        "id": "a6H1jIQx75Xl",
+                        "firstName": "Tamás",
+                        "lastName": "Balogh"
+                    },
+                    "parentFaction": "Wolf Scouts",
+                    "faction": "Wolf Scouts"
+                },
+                "player1GameId": "7LkLbkr78CVf",
+                "player2GameId": "Xo5aFvhOuWpG",
+                "player1Game": {
+                    "id": "7LkLbkr78CVf",
+                    "result": 2,
+                    "points": 12
+                },
+                "player2Game": {
+                    "id": "Xo5aFvhOuWpG",
+                    "result": 0,
+                    "points": 5
+                }
+            },
+            {
+                "id": "SyUcq3OY9WwT",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T09:29:30.164Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 2,
+                "round": 1,
+                "published": true,
+                "isDone": true,
+                "player1Id": "xAWhGKocmKhA",
+                "player2Id": "taLvj2xtIpWn",
+                "player1": {
+                    "id": "xAWhGKocmKhA",
+                    "user": {
+                        "id": "MJ9CVFF33X",
+                        "firstName": "Róbert",
+                        "lastName": "Károly"
+                    },
+                    "team": "Carlos & Son",
+                    "parentFaction": "Wrecka Krew",
+                    "faction": "Wrecka Krew"
+                },
+                "player2": {
+                    "id": "taLvj2xtIpWn",
+                    "user": {
+                        "id": "5311PUN37U",
+                        "firstName": "Omar",
+                        "lastName": "Bandar"
+                    },
+                    "team": "Contrast & Friends",
+                    "parentFaction": "Exodite Dragon Masters",
+                    "faction": "Exodite Dragon Masters"
+                },
+                "player1GameId": "4b8MQWxZg17f",
+                "player2GameId": "S44MyRkzLoj9",
+                "player1Game": {
+                    "id": "4b8MQWxZg17f",
+                    "result": 0,
+                    "points": 4
+                },
+                "player2Game": {
+                    "id": "S44MyRkzLoj9",
+                    "result": 2,
+                    "points": 19
+                }
+            },
+            {
+                "id": "NoiOBUNitEun",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T09:29:30.164Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 3,
+                "round": 1,
+                "published": true,
+                "isDone": true,
+                "player1Id": "LpzxBpcZ7Tcw",
+                "player2Id": "GB3sZecoaC69",
+                "player1": {
+                    "id": "LpzxBpcZ7Tcw",
+                    "user": {
+                        "id": "46EYFWQMYA",
+                        "firstName": "Dániel",
+                        "lastName": "Károly"
+                    },
+                    "team": "Carlos & Son",
+                    "parentFaction": "Hierotek Circle",
+                    "faction": "Hierotek Circle"
+                },
+                "player2": {
+                    "id": "GB3sZecoaC69",
+                    "user": {
+                        "id": "u8amPonIBSG5",
+                        "firstName": "Flóra",
+                        "lastName": "Farkas"
+                    },
+                    "team": "Sector Hungaricus",
+                    "parentFaction": "Goremongers",
+                    "faction": "Goremongers",
+                    "listId": "w8yYBW6v7yOp"
+                },
+                "player1GameId": "0fJQ27jyAaMU",
+                "player2GameId": "L3w4L3o3Elee",
+                "player1Game": {
+                    "id": "0fJQ27jyAaMU",
+                    "result": 2,
+                    "points": 21
+                },
+                "player2Game": {
+                    "id": "L3w4L3o3Elee",
+                    "result": 0,
+                    "points": 2
+                }
+            },
+            {
+                "id": "OxZbg2y5Ru8o",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T09:29:30.164Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 4,
+                "round": 1,
+                "published": true,
+                "isDone": true,
+                "player1Id": "MEKyFnQ6EfG2",
+                "player2Id": "XwpHUiwmdHEh",
+                "player1": {
+                    "id": "MEKyFnQ6EfG2",
+                    "user": {
+                        "id": "7BA37A23AG",
+                        "firstName": "Marton ",
+                        "lastName": "Mati"
+                    },
+                    "team": "Dice and Beers",
+                    "parentFaction": "Nemesis Claw",
+                    "faction": "Nemesis Claw",
+                    "listId": "OQN0Ws3pvyuP"
+                },
+                "player2": {
+                    "id": "XwpHUiwmdHEh",
+                    "user": {
+                        "id": "Z1jtDyM2tgib",
+                        "firstName": "Adam",
+                        "lastName": "Kriza"
+                    },
+                    "parentFaction": "Plague Marines",
+                    "faction": "Plague Marines",
+                    "listId": "OWIn8zMEQLHE"
+                },
+                "player1GameId": "S9Hj9oJRL1a4",
+                "player2GameId": "XDuModHu2tUx",
+                "player1Game": {
+                    "id": "S9Hj9oJRL1a4",
+                    "result": 2,
+                    "points": 18
+                },
+                "player2Game": {
+                    "id": "XDuModHu2tUx",
+                    "result": 0,
+                    "points": 12
+                }
+            },
+            {
+                "id": "pCBMtqbsjcVG",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T09:29:30.164Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 5,
+                "round": 1,
+                "published": true,
+                "isDone": true,
+                "player1Id": "3TB7rOL9OHdM",
+                "player2Id": "JucIbj7uBXG1",
+                "player1": {
+                    "id": "3TB7rOL9OHdM",
+                    "user": {
+                        "id": "8CNWfK1ydjAc",
+                        "firstName": "Lőrinc",
+                        "lastName": "Soós"
+                    },
+                    "team": "Command reroll always works!",
+                    "parentFaction": "Brood Brothers",
+                    "faction": "Brood Brothers",
+                    "listId": "Ycw96F7EVIE2"
+                },
+                "player2": {
+                    "id": "JucIbj7uBXG1",
+                    "user": {
+                        "id": "AqzkqzUGsYk8",
+                        "firstName": "Gaspar",
+                        "lastName": "Nemeth"
+                    },
+                    "parentFaction": "Nemesis Claw",
+                    "faction": "Nemesis Claw"
+                },
+                "player1GameId": "VVZG3bs0noN8",
+                "player2GameId": "XDEy5gUaxCdm",
+                "player1Game": {
+                    "id": "VVZG3bs0noN8",
+                    "result": 2,
+                    "points": 15
+                },
+                "player2Game": {
+                    "id": "XDEy5gUaxCdm",
+                    "result": 0,
+                    "points": 8
+                }
+            },
+            {
+                "id": "zGHUASGkV0QV",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T09:29:30.164Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 6,
+                "round": 1,
+                "published": true,
+                "isDone": true,
+                "player1Id": "lLJ9ImgWnf18",
+                "player2Id": "BR5J9MPRjeeM",
+                "player1": {
+                    "id": "lLJ9ImgWnf18",
+                    "user": {
+                        "id": "Y9THNTUYLK",
+                        "firstName": "Barnabás",
+                        "lastName": "László"
+                    },
+                    "parentFaction": "Farstalker Kinband",
+                    "faction": "Farstalker Kinband",
+                    "listId": "ZWNdPDdzWfyY"
+                },
+                "player2": {
+                    "id": "BR5J9MPRjeeM",
+                    "user": {
+                        "id": "cOHk4iYN1y4p",
+                        "firstName": "David",
+                        "lastName": "Viniczay"
+                    },
+                    "parentFaction": "Brood Brothers",
+                    "faction": "Brood Brothers",
+                    "listId": "h1TdfDtzI21v"
+                },
+                "player1GameId": "zQ5sptDpyPtX",
+                "player2GameId": "iTrvjCGzL11u",
+                "player1Game": {
+                    "id": "zQ5sptDpyPtX",
+                    "result": 2,
+                    "points": 19
+                },
+                "player2Game": {
+                    "id": "iTrvjCGzL11u",
+                    "result": 0,
+                    "points": 7
+                }
+            }
+        ],
+        "2": [
+            {
+                "id": "srNrAfs86E8A",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T12:22:35.213Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 1,
+                "round": 2,
+                "published": true,
+                "isDone": true,
+                "player1Id": "xAWhGKocmKhA",
+                "player2Id": "GB3sZecoaC69",
+                "player1": {
+                    "id": "xAWhGKocmKhA",
+                    "user": {
+                        "id": "MJ9CVFF33X",
+                        "firstName": "Róbert",
+                        "lastName": "Károly"
+                    },
+                    "team": "Carlos & Son",
+                    "parentFaction": "Wrecka Krew",
+                    "faction": "Wrecka Krew"
+                },
+                "player2": {
+                    "id": "GB3sZecoaC69",
+                    "user": {
+                        "id": "u8amPonIBSG5",
+                        "firstName": "Flóra",
+                        "lastName": "Farkas"
+                    },
+                    "team": "Sector Hungaricus",
+                    "parentFaction": "Goremongers",
+                    "faction": "Goremongers",
+                    "listId": "w8yYBW6v7yOp"
+                },
+                "player1GameId": "P7G4C0hFxLQy",
+                "player2GameId": "DxV0ZNbpR8YZ",
+                "player1Game": {
+                    "id": "P7G4C0hFxLQy",
+                    "result": 2,
+                    "points": 21
+                },
+                "player2Game": {
+                    "id": "DxV0ZNbpR8YZ",
+                    "result": 0,
+                    "points": 2
+                }
+            },
+            {
+                "id": "Y4KPGx3OUyck",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T12:22:35.213Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 2,
+                "round": 2,
+                "published": true,
+                "isDone": true,
+                "player1Id": "LpzxBpcZ7Tcw",
+                "player2Id": "taLvj2xtIpWn",
+                "player1": {
+                    "id": "LpzxBpcZ7Tcw",
+                    "user": {
+                        "id": "46EYFWQMYA",
+                        "firstName": "Dániel",
+                        "lastName": "Károly"
+                    },
+                    "team": "Carlos & Son",
+                    "parentFaction": "Hierotek Circle",
+                    "faction": "Hierotek Circle"
+                },
+                "player2": {
+                    "id": "taLvj2xtIpWn",
+                    "user": {
+                        "id": "5311PUN37U",
+                        "firstName": "Omar",
+                        "lastName": "Bandar"
+                    },
+                    "team": "Contrast & Friends",
+                    "parentFaction": "Exodite Dragon Masters",
+                    "faction": "Exodite Dragon Masters"
+                },
+                "player1GameId": "SKmU7krwQEu0",
+                "player2GameId": "EXISMmvXLW10",
+                "player1Game": {
+                    "id": "SKmU7krwQEu0",
+                    "result": 0,
+                    "points": 5
+                },
+                "player2Game": {
+                    "id": "EXISMmvXLW10",
+                    "result": 2,
+                    "points": 20
+                }
+            },
+            {
+                "id": "jjXRFsSEYr7T",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T12:22:35.213Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 3,
+                "round": 2,
+                "published": true,
+                "isDone": true,
+                "player1Id": "3TB7rOL9OHdM",
+                "player2Id": "XDGPo0nKwzRJ",
+                "player1": {
+                    "id": "3TB7rOL9OHdM",
+                    "user": {
+                        "id": "8CNWfK1ydjAc",
+                        "firstName": "Lőrinc",
+                        "lastName": "Soós"
+                    },
+                    "team": "Command reroll always works!",
+                    "parentFaction": "Brood Brothers",
+                    "faction": "Brood Brothers",
+                    "listId": "Ycw96F7EVIE2"
+                },
+                "player2": {
+                    "id": "XDGPo0nKwzRJ",
+                    "user": {
+                        "id": "VYHC05G2Q9",
+                        "firstName": "Sándor",
+                        "lastName": "Ágota"
+                    },
+                    "team": "Dice and Beers",
+                    "parentFaction": "Murderwing",
+                    "faction": "Murderwing",
+                    "listId": "KhAJyUDN49Wr"
+                },
+                "player1GameId": "9NXabPzauC4S",
+                "player2GameId": "Fygsxmqys98K",
+                "player1Game": {
+                    "id": "9NXabPzauC4S",
+                    "result": 0,
+                    "points": 12
+                },
+                "player2Game": {
+                    "id": "Fygsxmqys98K",
+                    "result": 2,
+                    "points": 14
+                }
+            },
+            {
+                "id": "mBbfH0xPk39R",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T12:22:35.213Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 4,
+                "round": 2,
+                "published": true,
+                "isDone": true,
+                "player1Id": "BR5J9MPRjeeM",
+                "player2Id": "KGcr8CRqmKvS",
+                "player1": {
+                    "id": "BR5J9MPRjeeM",
+                    "user": {
+                        "id": "cOHk4iYN1y4p",
+                        "firstName": "David",
+                        "lastName": "Viniczay"
+                    },
+                    "parentFaction": "Brood Brothers",
+                    "faction": "Brood Brothers",
+                    "listId": "h1TdfDtzI21v"
+                },
+                "player2": {
+                    "id": "KGcr8CRqmKvS",
+                    "user": {
+                        "id": "a6H1jIQx75Xl",
+                        "firstName": "Tamás",
+                        "lastName": "Balogh"
+                    },
+                    "parentFaction": "Wolf Scouts",
+                    "faction": "Wolf Scouts"
+                },
+                "player1GameId": "kW0gGGXPNt9h",
+                "player2GameId": "hpGLI3JYyYr3",
+                "player1Game": {
+                    "id": "kW0gGGXPNt9h",
+                    "result": 2,
+                    "points": 10
+                },
+                "player2Game": {
+                    "id": "hpGLI3JYyYr3",
+                    "result": 0,
+                    "points": 6
+                }
+            },
+            {
+                "id": "8iA5FXfVyPGF",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T12:22:35.213Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 5,
+                "round": 2,
+                "published": true,
+                "isDone": true,
+                "player1Id": "lLJ9ImgWnf18",
+                "player2Id": "MEKyFnQ6EfG2",
+                "player1": {
+                    "id": "lLJ9ImgWnf18",
+                    "user": {
+                        "id": "Y9THNTUYLK",
+                        "firstName": "Barnabás",
+                        "lastName": "László"
+                    },
+                    "parentFaction": "Farstalker Kinband",
+                    "faction": "Farstalker Kinband",
+                    "listId": "ZWNdPDdzWfyY"
+                },
+                "player2": {
+                    "id": "MEKyFnQ6EfG2",
+                    "user": {
+                        "id": "7BA37A23AG",
+                        "firstName": "Marton ",
+                        "lastName": "Mati"
+                    },
+                    "team": "Dice and Beers",
+                    "parentFaction": "Nemesis Claw",
+                    "faction": "Nemesis Claw",
+                    "listId": "OQN0Ws3pvyuP"
+                },
+                "player1GameId": "ycvGPnaWwXW7",
+                "player2GameId": "CZC4X2xbllB7",
+                "player1Game": {
+                    "id": "ycvGPnaWwXW7",
+                    "result": 0,
+                    "points": 12
+                },
+                "player2Game": {
+                    "id": "CZC4X2xbllB7",
+                    "result": 2,
+                    "points": 14
+                }
+            },
+            {
+                "id": "Tvu7COZKAlOD",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T12:22:35.213Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 6,
+                "round": 2,
+                "published": true,
+                "isDone": true,
+                "player1Id": "XwpHUiwmdHEh",
+                "player2Id": "JucIbj7uBXG1",
+                "player1": {
+                    "id": "XwpHUiwmdHEh",
+                    "user": {
+                        "id": "Z1jtDyM2tgib",
+                        "firstName": "Adam",
+                        "lastName": "Kriza"
+                    },
+                    "parentFaction": "Plague Marines",
+                    "faction": "Plague Marines",
+                    "listId": "OWIn8zMEQLHE"
+                },
+                "player2": {
+                    "id": "JucIbj7uBXG1",
+                    "user": {
+                        "id": "AqzkqzUGsYk8",
+                        "firstName": "Gaspar",
+                        "lastName": "Nemeth"
+                    },
+                    "parentFaction": "Nemesis Claw",
+                    "faction": "Nemesis Claw"
+                },
+                "player1GameId": "KLoN7IjCzbnp",
+                "player2GameId": "qgrijti9jabb",
+                "player1Game": {
+                    "id": "KLoN7IjCzbnp",
+                    "result": 2,
+                    "points": 20
+                },
+                "player2Game": {
+                    "id": "qgrijti9jabb",
+                    "result": 0,
+                    "points": 2
+                }
+            }
+        ],
+        "3": [
+            {
+                "id": "O5Je5lMRPDdC",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T15:47:23.771Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 1,
+                "round": 3,
+                "published": true,
+                "isDone": true,
+                "player1Id": "BR5J9MPRjeeM",
+                "player2Id": "JucIbj7uBXG1",
+                "player1": {
+                    "id": "BR5J9MPRjeeM",
+                    "user": {
+                        "id": "cOHk4iYN1y4p",
+                        "firstName": "David",
+                        "lastName": "Viniczay"
+                    },
+                    "parentFaction": "Brood Brothers",
+                    "faction": "Brood Brothers",
+                    "listId": "h1TdfDtzI21v"
+                },
+                "player2": {
+                    "id": "JucIbj7uBXG1",
+                    "user": {
+                        "id": "AqzkqzUGsYk8",
+                        "firstName": "Gaspar",
+                        "lastName": "Nemeth"
+                    },
+                    "parentFaction": "Nemesis Claw",
+                    "faction": "Nemesis Claw"
+                },
+                "player1GameId": "4dYHJCAXmaZD",
+                "player2GameId": "3XRWG2zGvKX6",
+                "player1Game": {
+                    "id": "4dYHJCAXmaZD",
+                    "result": 0,
+                    "points": 11
+                },
+                "player2Game": {
+                    "id": "3XRWG2zGvKX6",
+                    "result": 2,
+                    "points": 17
+                }
+            },
+            {
+                "id": "Eo4SdTthGF7b",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T15:47:23.771Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 2,
+                "round": 3,
+                "published": true,
+                "isDone": true,
+                "player1Id": "MEKyFnQ6EfG2",
+                "player2Id": "taLvj2xtIpWn",
+                "player1": {
+                    "id": "MEKyFnQ6EfG2",
+                    "user": {
+                        "id": "7BA37A23AG",
+                        "firstName": "Marton ",
+                        "lastName": "Mati"
+                    },
+                    "team": "Dice and Beers",
+                    "parentFaction": "Nemesis Claw",
+                    "faction": "Nemesis Claw",
+                    "listId": "OQN0Ws3pvyuP"
+                },
+                "player2": {
+                    "id": "taLvj2xtIpWn",
+                    "user": {
+                        "id": "5311PUN37U",
+                        "firstName": "Omar",
+                        "lastName": "Bandar"
+                    },
+                    "team": "Contrast & Friends",
+                    "parentFaction": "Exodite Dragon Masters",
+                    "faction": "Exodite Dragon Masters"
+                },
+                "player1GameId": "Z1kKsZ1aN8iT",
+                "player2GameId": "nYzhjQAXUbHE",
+                "player1Game": {
+                    "id": "Z1kKsZ1aN8iT",
+                    "result": 0,
+                    "points": 5
+                },
+                "player2Game": {
+                    "id": "nYzhjQAXUbHE",
+                    "result": 2,
+                    "points": 20
+                }
+            },
+            {
+                "id": "EqkVG6c6UO8v",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T15:47:23.771Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 3,
+                "round": 3,
+                "published": true,
+                "isDone": true,
+                "player1Id": "xAWhGKocmKhA",
+                "player2Id": "3TB7rOL9OHdM",
+                "player1": {
+                    "id": "xAWhGKocmKhA",
+                    "user": {
+                        "id": "MJ9CVFF33X",
+                        "firstName": "Róbert",
+                        "lastName": "Károly"
+                    },
+                    "team": "Carlos & Son",
+                    "parentFaction": "Wrecka Krew",
+                    "faction": "Wrecka Krew"
+                },
+                "player2": {
+                    "id": "3TB7rOL9OHdM",
+                    "user": {
+                        "id": "8CNWfK1ydjAc",
+                        "firstName": "Lőrinc",
+                        "lastName": "Soós"
+                    },
+                    "team": "Command reroll always works!",
+                    "parentFaction": "Brood Brothers",
+                    "faction": "Brood Brothers",
+                    "listId": "Ycw96F7EVIE2"
+                },
+                "player1GameId": "IQfZJDbdFyvI",
+                "player2GameId": "7QDtOQrYbLHA",
+                "player1Game": {
+                    "id": "IQfZJDbdFyvI",
+                    "result": 0,
+                    "points": 5
+                },
+                "player2Game": {
+                    "id": "7QDtOQrYbLHA",
+                    "result": 2,
+                    "points": 20
+                }
+            },
+            {
+                "id": "Hb3APXCFr0t8",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T15:47:23.771Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 4,
+                "round": 3,
+                "published": true,
+                "isDone": true,
+                "player1Id": "KGcr8CRqmKvS",
+                "player2Id": "GB3sZecoaC69",
+                "player1": {
+                    "id": "KGcr8CRqmKvS",
+                    "user": {
+                        "id": "a6H1jIQx75Xl",
+                        "firstName": "Tamás",
+                        "lastName": "Balogh"
+                    },
+                    "parentFaction": "Wolf Scouts",
+                    "faction": "Wolf Scouts"
+                },
+                "player2": {
+                    "id": "GB3sZecoaC69",
+                    "user": {
+                        "id": "u8amPonIBSG5",
+                        "firstName": "Flóra",
+                        "lastName": "Farkas"
+                    },
+                    "team": "Sector Hungaricus",
+                    "parentFaction": "Goremongers",
+                    "faction": "Goremongers",
+                    "listId": "w8yYBW6v7yOp"
+                },
+                "player1GameId": "xsjJn58qEQd0",
+                "player2GameId": "AGaKvI0loB5K",
+                "player1Game": {
+                    "id": "xsjJn58qEQd0",
+                    "result": 2,
+                    "points": 18
+                },
+                "player2Game": {
+                    "id": "AGaKvI0loB5K",
+                    "result": 0,
+                    "points": 3
+                }
+            },
+            {
+                "id": "owwfhn9vxE6P",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T15:47:23.771Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 5,
+                "round": 3,
+                "published": true,
+                "isDone": true,
+                "player1Id": "XDGPo0nKwzRJ",
+                "player2Id": "lLJ9ImgWnf18",
+                "player1": {
+                    "id": "XDGPo0nKwzRJ",
+                    "user": {
+                        "id": "VYHC05G2Q9",
+                        "firstName": "Sándor",
+                        "lastName": "Ágota"
+                    },
+                    "team": "Dice and Beers",
+                    "parentFaction": "Murderwing",
+                    "faction": "Murderwing",
+                    "listId": "KhAJyUDN49Wr"
+                },
+                "player2": {
+                    "id": "lLJ9ImgWnf18",
+                    "user": {
+                        "id": "Y9THNTUYLK",
+                        "firstName": "Barnabás",
+                        "lastName": "László"
+                    },
+                    "parentFaction": "Farstalker Kinband",
+                    "faction": "Farstalker Kinband",
+                    "listId": "ZWNdPDdzWfyY"
+                },
+                "player1GameId": "dGnQaQTfoCjy",
+                "player2GameId": "db0GOvf2oCcb",
+                "player1Game": {
+                    "id": "dGnQaQTfoCjy",
+                    "result": 2,
+                    "points": 21
+                },
+                "player2Game": {
+                    "id": "db0GOvf2oCcb",
+                    "result": 0,
+                    "points": 8
+                }
+            },
+            {
+                "id": "pXyipCUZJR1u",
+                "updated_at": "2026-12-12T19:04:29.172Z",
+                "created_at": "2026-12-12T15:47:23.771Z",
+                "pairingType": "Pairing",
+                "eventId": "08IuhEKsrM0T",
+                "table": 6,
+                "round": 3,
+                "published": true,
+                "isDone": true,
+                "player1Id": "XwpHUiwmdHEh",
+                "player2Id": "LpzxBpcZ7Tcw",
+                "player1": {
+                    "id": "XwpHUiwmdHEh",
+                    "user": {
+                        "id": "Z1jtDyM2tgib",
+                        "firstName": "Adam",
+                        "lastName": "Kriza"
+                    },
+                    "parentFaction": "Plague Marines",
+                    "faction": "Plague Marines",
+                    "listId": "OWIn8zMEQLHE"
+                },
+                "player2": {
+                    "id": "LpzxBpcZ7Tcw",
+                    "user": {
+                        "id": "46EYFWQMYA",
+                        "firstName": "Dániel",
+                        "lastName": "Károly"
+                    },
+                    "team": "Carlos & Son",
+                    "parentFaction": "Hierotek Circle",
+                    "faction": "Hierotek Circle"
+                },
+                "player1GameId": "V1WZ0XYNPB8k",
+                "player2GameId": "dp8SJTN6CYXu",
+                "player1Game": {
+                    "id": "V1WZ0XYNPB8k",
+                    "result": 1,
+                    "points": 13
+                },
+                "player2Game": {
+                    "id": "dp8SJTN6CYXu",
+                    "result": 1,
+                    "points": 13
+                }
+            }
+        ]
+    }
+}

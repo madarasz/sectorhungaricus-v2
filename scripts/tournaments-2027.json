@@ -3,6 +3,10 @@
     "min_tournaments": 1,
     "tournaments": [
         {
+            "name": "Contrast Clash - December 2026",
+            "bcp_id": "08IuhEKsrM0T"
+        },
+        {
             "name": "Contrast Clash - November 2026",
             "bcp_id": "OxNZXfrYQBNR"
         },
