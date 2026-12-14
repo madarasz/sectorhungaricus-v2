@@ -4,6 +4,7 @@ menu-title: VB 2026
 hide-title: false
 slug: world-championship-2026
 order: 6
+hide-from-menu: true
 metaTitle: Kill Team Világbajnokság 2026 — Sector Hungaricus
 metaDescription: Kövesd fordulóról fordulóra a Sector Hungaricus két játékosát a
   2026-os barcelonai Kill Team Világbajnokságon.

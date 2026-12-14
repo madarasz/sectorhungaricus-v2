@@ -8,7 +8,9 @@ interface SubpageNavProps {
   locale: string
 }
 
-export default function SubpageNav({ subpages, currentSlug, gameSlug, locale }: SubpageNavProps) {
+export default function SubpageNav({ subpages: allSubpages, currentSlug, gameSlug, locale }: SubpageNavProps) {
+  const subpages = allSubpages.filter((subpage) => !subpage.data['hide-from-menu'])
+
   if (subpages.length === 0) {
     return null
   }

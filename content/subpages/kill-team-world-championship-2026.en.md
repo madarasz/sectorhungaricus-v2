@@ -4,6 +4,7 @@ menu-title: Worlds 2026
 hide-title: false
 slug: world-championship-2026
 order: 6
+hide-from-menu: true
 metaTitle: Kill Team World Championship 2026 — Sector Hungaricus
 metaDescription: Follow the two Sector Hungaricus players at the Kill Team 2026
   World Championships in Barcelona, round by round.

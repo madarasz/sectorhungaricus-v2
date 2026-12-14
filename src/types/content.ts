@@ -237,6 +237,8 @@ export interface SubpageContent {
     // Shorter title in the subpage menu
     'menu-title'?: string
     'hide-title': boolean
+    // Hidden from the subpage menu, still available by URL
+    'hide-from-menu'?: boolean
     slug: string
     order: number
     game: string
