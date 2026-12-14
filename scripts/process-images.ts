@@ -120,6 +120,31 @@ async function getGalleryImages(): Promise<string[]> {
   }
 }
 
+// Local team images (image, second_image); remote URLs are not processed
+async function getKillTeamImages(): Promise<string[]> {
+  const contentDir = path.join(process.cwd(), 'content', 'killteams');
+  const publicDir = path.join(process.cwd(), 'public');
+
+  try {
+    const files = (await fs.readdir(contentDir)).filter(file => file.endsWith('.md'));
+    const allImages: string[] = [];
+
+    for (const file of files) {
+      const { data } = matter(await fs.readFile(path.join(contentDir, file), 'utf8'));
+      for (const src of [data.image, data.second_image]) {
+        if (typeof src === 'string' && src && !/^https?:\/\//.test(src)) {
+          allImages.push(path.join(publicDir, src));
+        }
+      }
+    }
+
+    return [...new Set(allImages)];
+  } catch (error) {
+    console.error('Error reading kill team files:', error);
+    return [];
+  }
+}
+
 async function processAllImages(): Promise<void> {
   const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
   
@@ -128,7 +153,7 @@ async function processAllImages(): Promise<void> {
     await ensureDirectoryExists(uploadsDir);
 
     // Get images referenced in gallery content
-    const galleryImages = await getGalleryImages();
+    const galleryImages = [...(await getGalleryImages()), ...(await getKillTeamImages())];
 
     if (galleryImages.length === 0) {
       console.log('No images found in gallery content');
