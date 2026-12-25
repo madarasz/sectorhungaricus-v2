@@ -4,6 +4,7 @@ reviewed: Madarász
 factions:
   - imperium
   - astra-militarum
+  - baseline-human
 operatives: 11
 boxes: 1
 box_type: kill-team
