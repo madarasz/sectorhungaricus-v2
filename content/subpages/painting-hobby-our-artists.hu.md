@@ -5,7 +5,8 @@ slug: our-artists
 order: 4
 game: painting-hobby
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: Itt közösségünk legjobb festőinek alkotásait mutatjuk be. Arra
       biztatunk, hogy oszd meg a saját műveidet a Discordunk
       [#showroom](https://discord.com/channels/1025385427273789550/1025387319873765397)

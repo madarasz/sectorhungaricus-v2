@@ -54,6 +54,7 @@ collections:
     i18n: true
     fields:
       - {label: "Menu label", name: "menu_label", widget: "string", i18n: true, hint: "Name of the main menu for screen readers and the menu button on phones."}
+      - {label: "Commission badge", name: "commission_label", widget: "string", i18n: true, hint: "Badge of the artists who do commissions."}
       - {label: "Footer note", name: "footer_note", widget: "string", i18n: true}
 
   - name: "galleries"
@@ -64,6 +65,7 @@ collections:
     fields:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Description", name: "description", widget: "text", required: false}
+      - {label: "Product photos", name: "product_photos", widget: "boolean", default: false, required: false, hint: "Show the whole photo on a white card with its caption. Use it for photos with a white background."}
       - label: "Images"
         name: "images"
         widget: "list"
@@ -241,21 +243,9 @@ collections:
               - label: "Style"
                 name: "style"
                 widget: "select"
-                options: ["normal", "bordered", "small-print"]
+                options: ["normal", "intro", "highlight", "columns", "small-print"]
                 default: "normal"
-          - label: "Hero Block"
-            name: "hero_block"
-            widget: "object"
-            fields:
-              - {label: "Content", name: "content", widget: "markdown"}
-          - label: "Two Column Layout"
-            name: "two_column_block"
-            widget: "object"
-            fields:
-              - {label: "Block Title", name: "block_title", widget: "string"}
-              - {label: "Hide title", name: "hide_title", widget: "boolean", default: false}
-              - {label: "Left Content", name: "left_content", widget: "markdown"}
-              - {label: "Right Content", name: "right_content", widget: "markdown"}
+                hint: "intro: larger text. highlight: dark panel. columns: each heading 3 starts a new column on desktop. small-print: small, pale text."
           - label: "Gallery Block"
             name: "gallery_block"
             widget: "object"
@@ -268,16 +258,17 @@ collections:
                 value_field: "{{slug}}"
                 display_fields: ["title"]
                 required: false
+          - label: "Map Block"
+            name: "map_block"
+            widget: "object"
+            fields:
+              - {label: "Title", name: "title", widget: "string", hint: "Name of the map for screen readers."}
+              - {label: "Google My Maps ID", name: "map_id", widget: "string", hint: "The text after mid= in the address of the map."}
           - label: "Page Reference Block"
             name: "page_reference_block"
             widget: "object"
             fields:
-              - label: "Component Path"
-                name: "page_reference"
-                widget: "string"
-                hint: "Enter the path to a .tsx component (e.g., 'pages/ContactForm' or 'custom/MyComponent'). Path should be relative to src/components/"
-                pattern: ["^[a-zA-Z0-9/_-]+$", "Must contain only letters, numbers, forward slashes, underscores, and hyphens"]
-                required: true
+              - {label: "Component Path", name: "page_reference", widget: "string", hint: "Only pages/TournamentResults"}
           - label: "Artist Block"
             name: "artist_block"
             widget: "object"

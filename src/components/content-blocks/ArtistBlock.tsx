@@ -1,40 +1,25 @@
-'use client'
-
 import { ContentBlock } from '@/types/content'
 import GalleryBlock from './GalleryBlock'
 
 interface ArtistBlockProps {
   block: ContentBlock & { type: 'artist_block' }
-  locale: string
 }
 
-const commissionLabels: Record<string, string> = {
-  en: 'does commissions',
-  hu: 'bérfestést vállal'
-}
-
-export default function ArtistBlock({ block, locale }: ArtistBlockProps) {
+export default function ArtistBlock({ block }: ArtistBlockProps) {
   if (!block.artistData) {
     return null
   }
 
-  const { name, portfolio, does_commission, gallery, galleryData } = block.artistData
-  const images = galleryData?.images || []
-  const commissionLabel = commissionLabels[locale] || commissionLabels.en
+  const { name, portfolio, does_commission, commission_label, gallery, galleryData } = block.artistData
 
   return (
-    <div data-testid="artist-block">
-      <div className="flex flex-wrap items-center gap-3 mb-4">
-        <span className="text-xl font-semibold" data-testid="artist-name">
-          @{name}
-        </span>
+    <section className="pt-5 border-t-3 border-charcoal" data-testid="artist-block">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
+        <h2 className="text-2xl md:text-3xl break-all" data-testid="artist-name">@{name}</h2>
 
         {does_commission && (
-          <span
-            className="text-sm px-2 py-1 bg-green-100 text-green-800 rounded"
-            data-testid="artist-commission-badge"
-          >
-            {commissionLabel}
+          <span className="text-sm font-semibold px-3 py-1 bg-gold" data-testid="artist-commission-badge">
+            {commission_label}
           </span>
         )}
 
@@ -43,17 +28,15 @@ export default function ArtistBlock({ block, locale }: ArtistBlockProps) {
             href={portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full md:w-auto break-all text-sm font-semibold underline underline-offset-3 hover:no-underline"
+            className="inline-flex items-center min-h-11 md:ml-auto font-semibold underline underline-offset-4 hover:no-underline"
             data-testid="artist-portfolio-link"
           >
-            {portfolio}
+            {new URL(portfolio).hostname.replace(/^www\./, '')}
           </a>
         )}
       </div>
 
-      {images.length > 0 && (
-        <GalleryBlock images={images} galleryId={gallery} />
-      )}
-    </div>
+      <GalleryBlock images={galleryData?.images} galleryId={gallery} />
+    </section>
   )
 }

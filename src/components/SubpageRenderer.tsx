@@ -10,10 +10,10 @@ export default function SubpageRenderer({ subpage, locale }: SubpageRendererProp
   return (
     <div className="min-w-0">
       {!subpage.data['hide-title'] && (
-        <h1 className="page-title mb-6 lg:mb-8">{subpage.data.title}</h1>
+        <h1 className="page-title mb-6">{subpage.data.title}</h1>
       )}
 
-      <div className="space-y-8">
+      <div className="space-y-10 lg:space-y-14">
         {subpage.data.content_blocks?.map((block, index) => (
           <ContentBlockRenderer key={index} block={block} locale={locale} />
         ))}

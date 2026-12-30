@@ -23,7 +23,7 @@ content_blocks:
 
       **Kolinsky nyestszőr (Sable)**: A hobbi „aranystandardjának” számítanak. Ezek a természetes szőrből készült ecsetek egyedülálló rugalmassággal rendelkeznek, így a szálak minden mozdulat után tökéletes hegybe ugranak vissza. Nagyobb „hassal” (az ecsetfej középső része) rendelkeznek, amely több festéket és nedvességet tárol, így hosszabb és egyenletesebb vonásokat tesz lehetővé. 
   - type: text_block
-    style: bordered
+    style: highlight
     content: "**FONTOS**: Soha ne használj drága ecseteket wash-okhoz, one-coat
       festékekhez vagy fém színekhez! Ezeknek a festékeknek a pigmentjei és
       vegyszerei maradandóan károsíthatják a természetes szőrt. Ilyenkor mindig

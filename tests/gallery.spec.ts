@@ -30,6 +30,8 @@ test.describe('Gallery Block Tests', () => {
     // Verify that overlay appeared
     const overlayBackground = page.getByTestId('gallery-overlay-background');
     await expect(overlayBackground).toBeVisible();
+    // The overlay covers the full window
+    expect((await overlayBackground.boundingBox())!.height).toBe(page.viewportSize()!.height);
 
     // Verify that the overlay image appeared
     const overlayImage = page.getByTestId('gallery-overlay-image');

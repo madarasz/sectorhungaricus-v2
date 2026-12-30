@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle } from '@/types/content';
+import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings } from '@/types/content';
 
 // Tests read the expected texts from the CMS content, so content and translation changes do not break them
 
@@ -41,8 +41,8 @@ export function gameData(slug: string, locale: Locale): Record<string, string> {
   return readContent('games', slug, locale).data as Record<string, string>;
 }
 
-export function siteSettings(locale: Locale): { menu_label: string; footer_note: string } {
-  return readContent('settings', 'site', locale).data as { menu_label: string; footer_note: string };
+export function siteSettings(locale: Locale): SiteSettings {
+  return readContent('settings', 'site', locale).data as unknown as SiteSettings;
 }
 
 // Topics of the main menu with their visible subpages, in the menu order
@@ -83,7 +83,7 @@ export function firstParagraphText(body: string): string {
 // Absolute http(s) link targets in the markdown fields of the subpage content blocks
 export function subpageExternalLinks(slug: string, locale: Locale): string[] {
   const blocks = (subpageData(slug, locale).content_blocks as Array<Record<string, unknown>>) ?? [];
-  const texts = blocks.flatMap((block) => [block.content, block.left_content, block.right_content]).filter((text): text is string => typeof text === 'string');
+  const texts = blocks.map((block) => block.content).filter((text): text is string => typeof text === 'string');
   return texts.flatMap((text) => [...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1]));
 }
 
@@ -92,7 +92,7 @@ export function subpageStoreBoxes(locale: Locale): Array<{ url: string; box: Kil
   const boxes = storeBoxes();
   return readCollection('subpages', locale).flatMap(({ data }) => {
     const blocks = (data.content_blocks as Array<Record<string, unknown>>) ?? [];
-    const texts = blocks.flatMap((block) => [block.content, block.left_content, block.right_content]).filter((text): text is string => typeof text === 'string');
+    const texts = blocks.map((block) => block.content).filter((text): text is string => typeof text === 'string');
     const slugs = texts.flatMap((text) => [...text.matchAll(/\{([a-z0-9]+(?:-[a-z0-9]+)*)\}/g)].map((match) => match[1]));
     return slugs.filter((slug) => boxes.has(slug)).map((slug) => ({ url: `/${locale}/${data.game}/${data.slug}/`, box: boxes.get(slug)! }));
   });

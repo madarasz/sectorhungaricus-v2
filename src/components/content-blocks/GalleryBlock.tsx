@@ -3,6 +3,8 @@
 import { ContentBlock, ImageVariants } from '@/types/content'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChevronLeft, faChevronRight, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { getBestImageVariant } from '@/lib/imageVariants'
 import { analyticsPage, trackEvent } from '@/lib/analytics/track'
 
@@ -30,6 +32,8 @@ interface ImageOverlayProps {
   onNext: () => void
   testIdPrefix: string
 }
+
+const OVERLAY_BUTTON = 'w-12 h-12 flex items-center justify-center bg-charcoal text-cream text-xl cursor-pointer hover:bg-cream hover:text-charcoal pointer-events-auto'
 
 function ImageOverlay({ images, currentIndex, isOpen, onClose, onPrevious, onNext, testIdPrefix }: ImageOverlayProps) {
   useEffect(() => {
@@ -66,7 +70,7 @@ function ImageOverlay({ images, currentIndex, isOpen, onClose, onPrevious, onNex
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Semi-transparent background overlay */}
       <div
-        className="absolute inset-0 bg-black bg-opacity-70"
+        className="absolute inset-0 bg-black/90"
         onClick={onClose}
         data-testid={`${testIdPrefix}-overlay-background`}
       />
@@ -74,11 +78,11 @@ function ImageOverlay({ images, currentIndex, isOpen, onClose, onPrevious, onNex
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 text-white text-2xl hover:text-gray-300 z-10 p-2 pointer-events-auto"
+        className={`absolute top-4 right-4 z-20 ${OVERLAY_BUTTON}`}
         aria-label="Close gallery"
         data-testid={`${testIdPrefix}-close-button`}
       >
-        ✕
+        <FontAwesomeIcon icon={faXmark} />
       </button>
 
       {/* Desktop navigation buttons - on sides */}
@@ -89,22 +93,22 @@ function ImageOverlay({ images, currentIndex, isOpen, onClose, onPrevious, onNex
               e.stopPropagation()
               onPrevious()
             }}
-            className="hidden md:block absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-3xl hover:text-gray-300 z-10 p-2 pointer-events-auto"
+            className={`hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 ${OVERLAY_BUTTON}`}
             aria-label="Previous image"
             data-testid={`${testIdPrefix}-prev-button`}
           >
-            ‹
+            <FontAwesomeIcon icon={faChevronLeft} />
           </button>
           <button
             onClick={(e) => {
               e.stopPropagation()
               onNext()
             }}
-            className="hidden md:block absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-3xl hover:text-gray-300 z-10 p-2 pointer-events-auto"
+            className={`hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 ${OVERLAY_BUTTON}`}
             aria-label="Next image"
             data-testid={`${testIdPrefix}-next-button`}
           >
-            ›
+            <FontAwesomeIcon icon={faChevronRight} />
           </button>
         </>
       )}
@@ -140,36 +144,36 @@ function ImageOverlay({ images, currentIndex, isOpen, onClose, onPrevious, onNex
                 e.stopPropagation()
                 onPrevious()
               }}
-              className="text-white text-4xl hover:text-gray-300 p-3 bg-black/50 rounded-full min-w-[52px] min-h-[52px] flex items-center justify-center"
+              className={OVERLAY_BUTTON}
               aria-label="Previous image"
               data-testid={`${testIdPrefix}-prev-button-mobile`}
             >
-              ‹
+              <FontAwesomeIcon icon={faChevronLeft} />
             </button>
             <button
               onClick={(e) => {
                 e.stopPropagation()
                 onNext()
               }}
-              className="text-white text-4xl hover:text-gray-300 p-3 bg-black/50 rounded-full min-w-[52px] min-h-[52px] flex items-center justify-center"
+              className={OVERLAY_BUTTON}
               aria-label="Next image"
               data-testid={`${testIdPrefix}-next-button-mobile`}
             >
-              ›
+              <FontAwesomeIcon icon={faChevronRight} />
             </button>
           </div>
         )}
 
         {/* Caption */}
         {currentImage.caption && (
-          <div className="text-center mt-4 px-4 py-2 flex-shrink-0" data-testid={`${testIdPrefix}-image-caption`}>
+          <div className="text-cream text-center font-semibold mt-4 px-4 py-2 flex-shrink-0" data-testid={`${testIdPrefix}-image-caption`}>
             {currentImage.caption}
           </div>
         )}
 
         {/* Image counter */}
         {images.length > 1 && (
-          <div className="text-white text-sm mt-2 pointer-events-auto" data-testid={`${testIdPrefix}-image-counter`}>
+          <div className="text-cream text-sm mt-2 pointer-events-auto" data-testid={`${testIdPrefix}-image-counter`}>
             {currentIndex + 1} / {images.length}
           </div>
         )}
@@ -183,6 +187,7 @@ export default function GalleryBlock({ block, images: imagesProp, galleryId, tes
 
   // Use images from props if provided, otherwise from block
   const images = imagesProp || block?.galleryData?.images
+  const productPhotos = !!block?.galleryData?.product_photos
 
   if (!images || images.length === 0) {
     return null
@@ -212,28 +217,34 @@ export default function GalleryBlock({ block, images: imagesProp, galleryId, tes
   }
 
   return (
-    <>
-      <div className="w-4/5 mx-auto" data-testid={`${testIdPrefix}-container`}>
-        <div className="flex flex-wrap gap-4 justify-center">
-          {images.map((image, index) => (
-            <div
-              key={index}
-              className="relative aspect-square overflow-hidden rounded-lg bg-gray-100 cursor-pointer w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.67rem)]"
+    // The wrapper keeps the space between the blocks away from the overlay
+    <div>
+      <ul className="grid grid-cols-2 md:grid-cols-3 gap-2.5 md:gap-4.5" data-testid={`${testIdPrefix}-container`}>
+        {images.map((image, index) => (
+          <li key={index}>
+            <button
+              type="button"
+              className={`block w-full h-full text-left cursor-pointer ${productPhotos ? 'bg-white p-2 md:p-4.5' : ''}`}
               onClick={() => openOverlay(index)}
               data-testid={`${testIdPrefix}-thumbnail-${index}`}
             >
-              {/* Always use thumbnail variant for grid display */}
-              <Image
-                src={getBestImageVariant(image.variants, 'thumbnail') || image.src}
-                alt={image.alt}
-                fill
-                className="object-cover hover:scale-105 transition-transform duration-200"
-                sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+              <span className="relative block aspect-square overflow-hidden">
+                {/* The mobile variant is cropped to 4:3, the desktop variant is not cropped */}
+                <Image
+                  src={getBestImageVariant(image.variants, productPhotos ? 'desktop' : 'mobile') || image.src}
+                  alt={image.alt}
+                  fill
+                  className={productPhotos ? 'object-contain' : 'object-cover hover:scale-105 motion-safe:transition-transform duration-200'}
+                  sizes="(max-width: 767px) 50vw, 340px"
+                />
+              </span>
+              {productPhotos && image.caption && (
+                <span className="block mt-3 text-[0.8125rem] md:text-[0.9375rem] leading-tight font-semibold">{image.caption}</span>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <ImageOverlay
         images={images}
@@ -244,6 +255,6 @@ export default function GalleryBlock({ block, images: imagesProp, galleryId, tes
         onNext={goToNext}
         testIdPrefix={testIdPrefix}
       />
-    </>
+    </div>
   )
 }

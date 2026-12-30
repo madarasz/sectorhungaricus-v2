@@ -5,7 +5,8 @@ slug: paints
 order: 1
 game: painting-hobby
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: >-
       ### Which paints should I buy?
 
@@ -28,7 +29,7 @@ content_blocks:
 
       - **Citadel**: They are pricey and the bottle design is horrible. They spill easily, dry out and are though to mix. The quality is usually good, but some colors are just bad. Only grab these if you want a specific color. (Their *Contrast* paints are awesome, just transfer them to a dropper bottle.)
   - type: text_block
-    style: bordered
+    style: highlight
     content: >-
       ### Types of paints
 

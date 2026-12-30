@@ -1,6 +1,6 @@
 # Redesign 2027
 
-Status: phase 1 (section 8) is implemented. The other phases are a proposal. Work branch: `redesign-2027`.
+Status: phases 1 and 2 (section 8) are implemented. The other phases are a proposal. Work branch: `redesign-2027`.
 
 - Mockups: [design canvas](https://claude.ai/artifact/GWVGQrYvno9wjrHkZcoPe2) (private), page "Chosen mix"
 - Logo, colours and font: [branding/README.md](../branding/README.md)
@@ -104,7 +104,7 @@ How Painting changes in the CMS:
 - The folder, the field names and the page addresses do not change. No redirects are necessary.
 - The Painting topic gets the titles "Painting" and "Festés". Now they are "Painting / Hobby" and "Festés / Hobbi".
 
-The texts that all pages show (menu label, footer note) are in the CMS collection "Settings" (`content/settings/site.{en,hu}.md`).
+The texts that all pages show (menu label, commission badge, footer note) are in the CMS collection "Settings" (`content/settings/site.{en,hu}.md`).
 
 ## 4. CMS and content blocks
 
@@ -127,6 +127,7 @@ All texts of a block come from the CMS. The code has no default texts and no loc
 | `kill_team_chooser` | 1 | Stays, new look |
 | `bcp_player_tracker` | 1 | Stays, new look |
 
+- A gallery has the new field "Product photos". It shows the whole photo on a white card with its caption.
 - The style `highlight` replaces `bordered`. It is a charcoal panel.
 - With the style `columns`, each `###` heading starts a new column on desktop. On a phone, the columns are below each other. One text field replaces two, and three columns are possible.
 - `page_reference_block` asks the editor for a file path of the code. It also loads the content only in the browser. The two new blocks remove both problems.
@@ -289,7 +290,7 @@ On cream and white, the site uses the charcoal drawing without the gold backgrou
 Each phase can go live alone. The first phase changes the look of all pages.
 
 1. **Base** (done): colours, fonts, logo, header, menu, footer. Remove the theme switch, `ThemeContext`, the dark colours and `tests/theme.spec.ts`. Change the CMS labels to "Topics".
-2. **Text blocks**: new `text_block` styles, new look of galleries and artists. Move the content from the three removed blocks, English and Hungarian.
+2. **Text blocks** (done): new `text_block` styles, new look of galleries and artists. Move the content from the removed blocks, English and Hungarian. Add `map_block`. `page_reference_block` stays until phase 4, because the results page uses it.
 3. **Choose a Kill Team**: new look only.
 4. **Tournament results**: `tournament_results` block, bar chart, winners bar.
 5. **Calendar**: `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. Add the key to Netlify.

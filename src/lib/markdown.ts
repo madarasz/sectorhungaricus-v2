@@ -57,12 +57,6 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     if (block.content) {
       processedBlock.content = insertStoreBoxes(await processMarkdownString(block.content), storeBoxes, usedStoreBoxes)
     }
-    if (block.left_content) {
-      processedBlock.left_content = insertStoreBoxes(await processMarkdownString(block.left_content), storeBoxes, usedStoreBoxes)
-    }
-    if (block.right_content) {
-      processedBlock.right_content = insertStoreBoxes(await processMarkdownString(block.right_content), storeBoxes, usedStoreBoxes)
-    }
     if (Object.keys(usedStoreBoxes).length) {
       processedBlock.storeBoxes = usedStoreBoxes
     }
@@ -74,6 +68,7 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
         processedBlock.galleryData = galleryData.data as {
           title: string
           description?: string
+          product_photos?: boolean
           images?: Array<{
             src: string
             variants?: import('@/types/content').ImageVariants
@@ -92,7 +87,7 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     }
 
     // Load artist data for artist blocks
-    if (block.type === 'artist_block' && block.artist) {
+    if (block.type === 'artist_block' && block.artist && locale) {
       const artistData = await getMarkdownContent('artists', block.artist)
       if (artistData) {
         const artistInfo = artistData.data as {
@@ -128,6 +123,7 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
 
         processedBlock.artistData = {
           ...artistInfo,
+          commission_label: (await getSiteSettings(locale)).commission_label,
           galleryData: galleryDataResolved
         }
       }
@@ -285,10 +281,10 @@ export async function getNavigationTopics(locale: string): Promise<NavigationTop
 
 export async function getSiteSettings(locale: string): Promise<SiteSettings> {
   const data = (await getMarkdownContent('settings', 'site', locale))?.data as SiteSettings | undefined
-  if (!data?.menu_label || !data.footer_note) {
-    throw new Error(`content/settings/site.${locale}.md must have menu_label and footer_note`)
+  if (!data?.menu_label || !data.commission_label || !data.footer_note) {
+    throw new Error(`content/settings/site.${locale}.md must have menu_label, commission_label and footer_note`)
   }
-  return { menu_label: data.menu_label, footer_note: data.footer_note }
+  return { menu_label: data.menu_label, commission_label: data.commission_label, footer_note: data.footer_note }
 }
 
 // Empty optional number fields from the CMS can be saved as an empty string

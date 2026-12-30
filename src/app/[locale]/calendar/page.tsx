@@ -141,15 +141,7 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
             </div>
             
             {/* Calendar Page Body Content */}
-            <div className="prose max-w-none">
-              <div 
-                className="text-base leading-relaxed"
-                style={{color: 'var(--text)'}}
-                dangerouslySetInnerHTML={{
-                  __html: calendarContent?.contentHtml || ''
-                }}
-              />
-            </div>
+            <div className="prose" dangerouslySetInnerHTML={{ __html: calendarContent?.contentHtml || '' }} />
           </div>
         </div>
       </section>

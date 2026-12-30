@@ -30,6 +30,7 @@ export interface NavigationTopic {
 // Texts that all pages show
 export interface SiteSettings {
   menu_label: string
+  commission_label: string
   footer_note: string
 }
 
@@ -82,19 +83,19 @@ export interface ArtistContent {
 }
 
 export interface ContentBlock {
-  type: 'text_block' | 'hero_block' | 'two_column_block' | 'gallery_block' | 'page_reference_block' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
+  type: 'text_block' | 'gallery_block' | 'map_block' | 'page_reference_block' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
   content?: string
-  style?: 'normal' | 'bordered' | 'small-print'
+  style?: 'normal' | 'intro' | 'highlight' | 'columns' | 'small-print'
   block_title?: string
   hide_title?: boolean
-  left_content?: string
-  right_content?: string
   // Store boxes that the text fields refer to, by slug
   storeBoxes?: Record<string, KillTeamStoreBox>
   gallery?: string
   galleryData?: {
     title: string
     description?: string
+    // White background photos, shown uncropped on a white card
+    product_photos?: boolean
     images?: Array<{
       src: string
       variants?: ImageVariants
@@ -102,6 +103,9 @@ export interface ContentBlock {
       alt: string
     }>
   }
+  // Google My Maps
+  title?: string
+  map_id?: string
   page_reference?: string
   artist?: string
   artistData?: {
@@ -109,6 +113,8 @@ export interface ContentBlock {
     portfolio?: string
     does_commission: boolean
     gallery: string
+    // Badge text of the artists who do commissions
+    commission_label: string
     galleryData?: {
       title: string
       description?: string

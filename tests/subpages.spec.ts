@@ -1,6 +1,10 @@
 import { test, expect, Page } from './fixtures';
 import { NAME_LINK_STORE, STORES, storeLinkUrl } from '@/lib/storeBoxes';
-import { Locale, subpageData, subpageStoreBoxes } from './helpers/content';
+import { Locale, markdownHeadings, readCollection, siteSettings, subpageData, subpageStoreBoxes } from './helpers/content';
+
+function textBlocks(data: Record<string, unknown>): Array<{ type: string; style: string; content: string }> {
+  return ((data.content_blocks ?? []) as Array<{ type: string; style: string; content: string }>).filter(({ type }) => type === 'text_block');
+}
 
 test.describe('Subpages Navigation Tests', () => {
   // Pages excluded from content length check
@@ -79,6 +83,11 @@ test.describe('Subpages Navigation Tests', () => {
     const subpageContent = page.locator('[data-testid="subpage-content"]');
     await expect(subpageContent).toBeVisible();
 
+    // The portfolio link shows the site name, the badge text comes from the CMS
+    const link = page.getByTestId('artist-portfolio-link').first();
+    await expect(link).toHaveText(new URL((await link.getAttribute('href'))!).hostname.replace(/^www\./, ''));
+    await expect(page.getByTestId('artist-commission-badge').first()).toHaveText(siteSettings('hu').commission_label);
+
     // Verify there are multiple artist blocks
     const artistBlocks = page.locator('[data-testid="artist-block"]');
     const artistCount = await artistBlocks.count();
@@ -106,6 +115,23 @@ test.describe('Subpages Navigation Tests', () => {
       await expect(title).toHaveText(subpageData('kill-team-choose-a-team', 'hu').title as string);
       expect((await title.boundingBox())?.height ?? 0).toBeGreaterThan(20);
     }
+  });
+
+  test('a text block with columns starts a column at each heading', async ({ page }) => {
+    const subpage = readCollection('subpages', 'en').find(({ data }) => textBlocks(data).some(({ style }) => style === 'columns'))!;
+    const block = textBlocks(subpage.data).find(({ style }) => style === 'columns')!;
+    const headings = markdownHeadings(block.content, 3);
+    expect(headings.length).toBeGreaterThan(1);
+
+    await page.goto(`/en/${subpage.data.game}/${subpage.data.slug}/`);
+    const columns = page.locator('[data-style="columns"]').first().getByTestId('text-column');
+    await expect(columns.locator('h3')).toHaveText(headings);
+
+    // Side by side on desktop, below each other on a phone
+    const top = async (index: number) => (await columns.nth(index).boundingBox())!.y;
+    expect(await top(1)).toBeCloseTo(await top(0), 0);
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(await top(1)).toBeGreaterThan(await top(0));
   });
 });
 

@@ -41,18 +41,7 @@ export default function PageReferenceBlock({ block }: PageReferenceBlockProps) {
       })
   }, [page_reference])
 
-  if (loading) {
-    return (
-      <div className="page-reference-block">
-        {!hide_title && block_title && (
-          <h2 className="text-xl lg:text-2xl font-bold mb-4">{block_title}</h2>
-        )}
-        <div className="p-4 border border-gray-300 bg-gray-50 text-gray-600 rounded animate-pulse">
-          <p>Loading component: {page_reference}</p>
-        </div>
-      </div>
-    )
-  }
+  if (loading) return null
 
   if (error || !PageComponent) {
     return (

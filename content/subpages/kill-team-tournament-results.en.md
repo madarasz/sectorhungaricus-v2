@@ -8,14 +8,15 @@ metaDescription: Results and ELO rankings from Sector Hungaricus Kill Team
   tournaments, including the season Invitational.
 game: kill-team
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: highlight
     content: |-
       #### 🏆 Winner of 2026 "Invitational": Omar
       #### 🏆 Winner of 2025 "Invitational": Clostry
   - type: page_reference_block
     page_reference: pages/TournamentResults
   - type: text_block
-    style: bordered
+    style: highlight
     content: 🌍 Two of our players, **Wojciech Ogrodowczyk** and **Márton Mati**,
       are competing at the 2026 Kill Team World Championship in Barcelona.
       [Follow their results round by

@@ -5,37 +5,25 @@ slug: custom-game-elements
 order: 3
 game: kill-team
 content_blocks:
-  - type: two_column_block
-    block_title: Saját kellékek készítése
-    left_content: >-
-      ### Egyedi figurák
-
-      Szeretjük az konvertált és a 3D nyomtatott alternatív modelleket, szóval engedd szabadjára a fantáziád! Még az sem számít, ha a fajok különbözőek. A fontos dolgok a következők:
-
-      - A talp mérete rendkívül fontos a Kill Teamben. Mindig ellenőrizd az adatkártyákat, hogy melyik méretet kell használnod.
-
-      - Az ellenfeled meg tudja különböztetni, hogy melyik csapattag melyik. (pl. a kommunikációs egység rádióval könnyen azonosítható)
-
-      - A figurán lévő fegyvereknek nem kell megegyezniük az aktuális felszereléseddel (WYSIWYG nem szükséges). Csak tájékoztasd az ellenfeledet róla a meccs előtt.
-
-      - Az konvertált modell mérete és sziluettje hasonló legyen az eredetihez. (pl. ne használj egy kicsi grotot egy hatalmas zászlóval rendelkező űrgárdista helyett) Hasonlítsd össze a figurák méreteit a [minicompare.info](https://minicompare.info/)-val!
-
-      - Versenyek előtt mindig kérd az szervező jóváhagyását. (általában rendben vagy, ha az általános méret és a talp mérete megfelelő)
-    right_content: >-
-      ### Jelölők és tokenek
-
-      A *Hivestorm* doboz tartalmazza a legújabb, harmadik kiadású általános tokeneket. Az új csapatdobozok csapatspecifikus tokeneket tartalmaznak. Amíg az ellenfeled megérti, mit jelentenek, bármilyen hasonló megoldást használhatsz:
-
-      - Hivatalos tokenek az előző, második kiadásból
-
-      - Érmék, karton, vagy karton érméhez ragasztva
-
-      - 3D nyomtatott parancs tokenek
-
-      - Egyedi lézervágott/préselt/fa tokenek Etsyről
-    hide_title: true
   - type: text_block
-    style: bordered
+    style: columns
+    content: |-
+      ### Egyedi figurák
+      Szeretjük az konvertált és a 3D nyomtatott alternatív modelleket, szóval engedd szabadjára a fantáziád! Még az sem számít, ha a fajok különbözőek. A fontos dolgok a következők:
+      - A talp mérete rendkívül fontos a Kill Teamben. Mindig ellenőrizd az adatkártyákat, hogy melyik méretet kell használnod.
+      - Az ellenfeled meg tudja különböztetni, hogy melyik csapattag melyik. (pl. a kommunikációs egység rádióval könnyen azonosítható)
+      - A figurán lévő fegyvereknek nem kell megegyezniük az aktuális felszereléseddel (WYSIWYG nem szükséges). Csak tájékoztasd az ellenfeledet róla a meccs előtt.
+      - Az konvertált modell mérete és sziluettje hasonló legyen az eredetihez. (pl. ne használj egy kicsi grotot egy hatalmas zászlóval rendelkező űrgárdista helyett) Hasonlítsd össze a figurák méreteit a [minicompare.info](https://minicompare.info/)-val!
+      - Versenyek előtt mindig kérd az szervező jóváhagyását. (általában rendben vagy, ha az általános méret és a talp mérete megfelelő)
+
+      ### Jelölők és tokenek
+      A *Hivestorm* doboz tartalmazza a legújabb, harmadik kiadású általános tokeneket. Az új csapatdobozok csapatspecifikus tokeneket tartalmaznak. Amíg az ellenfeled megérti, mit jelentenek, bármilyen hasonló megoldást használhatsz:
+      - Hivatalos tokenek az előző, második kiadásból
+      - Érmék, karton, vagy karton érméhez ragasztva
+      - 3D nyomtatott parancs tokenek
+      - Egyedi lézervágott/préselt/fa tokenek Etsyről
+  - type: text_block
+    style: highlight
     content: >-
       ### Terep
 

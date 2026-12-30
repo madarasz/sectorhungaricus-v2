@@ -5,37 +5,25 @@ slug: custom-game-elements
 order: 3
 game: kill-team
 content_blocks:
-  - type: two_column_block
-    block_title: Custom game elements
-    left_content: >-
-      ### Custom miniatures
-
-      We love conversions and 3D printed alternative models, so go wild! It doesn't even matter if the species are different. The important things are:
-
-      - Base size is super important in Kill Team. Always check the datacards to see which size to use.
-
-      - Opponents should be able to tell which operative is which. (i.e., Comms guy having a radio helps to identify him)
-
-      - The weapons on the figure don't have to match your current loadout (WYSIWYG not needed). Just tell your opponent about your choices before the match.
-
-      - The conversion's size and silhouette should be similar to the original model. (i.e., don't use a small grot for a space marine with a huge banner) Use [minicompare.info](https://minicompare.info/) to compare miniature sizes.
-
-      - Before tournaments, always ask for the approval of the organizer. (You should be fine if overall size and base size match)
-    right_content: >-
-      ### Markers and tokens
-
-      The *Hivestorm* box contains the latest, third edition, generic tokens. New team boxes contain team-specific tokens. As long as your opponent understands what they mean, you can use any similar solution:
-
-      - Official tokens from the previous, second edition
-
-      - Coins, cardboard, or cardboard glued to coins
-
-      - 3D printed order tokens
-
-      - Fancy, expensive, laser-cut/wooden/minted tokens from Etsy
-    hide_title: true
   - type: text_block
-    style: bordered
+    style: columns
+    content: |-
+      ### Custom miniatures
+      We love conversions and 3D printed alternative models, so go wild! It doesn't even matter if the species are different. The important things are:
+      - Base size is super important in Kill Team. Always check the datacards to see which size to use.
+      - Opponents should be able to tell which operative is which. (i.e., Comms guy having a radio helps to identify him)
+      - The weapons on the figure don't have to match your current loadout (WYSIWYG not needed). Just tell your opponent about your choices before the match.
+      - The conversion's size and silhouette should be similar to the original model. (i.e., don't use a small grot for a space marine with a huge banner) Use [minicompare.info](https://minicompare.info/) to compare miniature sizes.
+      - Before tournaments, always ask for the approval of the organizer. (You should be fine if overall size and base size match)
+
+      ### Markers and tokens
+      The *Hivestorm* box contains the latest, third edition, generic tokens. New team boxes contain team-specific tokens. As long as your opponent understands what they mean, you can use any similar solution:
+      - Official tokens from the previous, second edition
+      - Coins, cardboard, or cardboard glued to coins
+      - 3D printed order tokens
+      - Fancy, expensive, laser-cut/wooden/minted tokens from Etsy
+  - type: text_block
+    style: highlight
     content: >-
       ### Terrain
 

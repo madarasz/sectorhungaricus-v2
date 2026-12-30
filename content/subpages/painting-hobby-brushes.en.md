@@ -25,7 +25,7 @@ content_blocks:
 
       **Kolinsky Sable**: Considered the gold standard of the hobby, these brushes are made from natural hair that possesses a unique "snap," allowing the bristles to spring back to a perfect point every time. They feature a larger belly that holds more paint and moisture. With some care, you will be using them for a long time.
   - type: text_block
-    style: bordered
+    style: highlight
     content: "**IMPORTANT**: Do not use expensive brushes with washes, one-coat and
       metallic paints. They permanently damage the brush, switch to synthetic
       instead."

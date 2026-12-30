@@ -5,12 +5,13 @@ slug: tutorials
 order: 3
 game: painting-hobby
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: Kérdésed van? Tedd fel bátran a Discord szerverünk
       [#hobby-discussion](https://discord.com/channels/1025385427273789550/1125043547603734688)
       csatornáján! Örömmel segítünk.
   - type: text_block
-    style: bordered
+    style: highlight
     content: >-
       ### Kezdőknek
 
