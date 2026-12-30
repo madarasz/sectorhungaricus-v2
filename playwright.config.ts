@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // By default the tests run against a fresh static build, served like on Netlify. It is much faster than `next dev`.
 // Set E2E_DEV_SERVER=1 (npm run test:dev) to run against the dev server on port 3000.
 const DEV_SERVER = !!process.env.E2E_DEV_SERVER;
-// Separate port and build directory, so a running `next dev` keeps working
+// Separate port and export directory, so the tests do not change `out` or a running `next dev` (see next.config.ts)
 const STATIC_PORT = 3100;
 const STATIC_DIR = '.next-test';
 const baseURL = DEV_SERVER ? 'http://localhost:3000' : `http://localhost:${STATIC_PORT}`;

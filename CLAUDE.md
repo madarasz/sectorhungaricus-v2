@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run cms` - Start Decap CMS proxy server only (port 8081)
 - `npm run build` - Build static site for production (outputs to `out/`)
 - `npm run lint` - Run ESLint
+- `next dev` uses `.next-dev/`, builds use `.next/` (see `next.config.ts`). A build does not break a running dev server
 
 ### Testing
 - `npm run test` - Run Playwright e2e tests (headless, Chromium only). Builds the static site into `.next-test/` and serves it on port 3100 with `tests/static-server.mjs` (a running `next dev` is not affected)

@@ -227,22 +227,31 @@ test.describe('Kill Team chooser', () => {
     await expect(noteBoxes.getByTestId('kt-card-boxes-info')).toHaveText(noteTeam.boxes_note!);
   });
 
-  test('mobile shows details as a bottom sheet', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(PAGE_URL);
+  for (const { screen, width, height } of [{ screen: 'desktop', width: 1280, height: 900 }, { screen: 'phone', width: 375, height: 812 }]) {
+    test(`${screen}: the preview is between the questions and the grid, and closing it goes back to the card`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(PAGE_URL);
+      const detail = page.getByTestId('kt-detail');
+      const cards = page.getByTestId('kt-grid').locator('> [data-testid^="kt-card-"]');
+      await expect(detail).toHaveCount(0);
 
-    await page.getByTestId(`kt-card-${legalTeam.slug}`).click();
-    const detail = page.getByTestId('kt-detail');
-    await expect(detail).toBeVisible();
-    await expect(page.getByTestId('kt-detail-backdrop')).toBeVisible();
+      // The last card is far below the preview
+      const card = cards.last();
+      await card.click();
+      await expect(detail).toBeInViewport();
+      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      await expect(card).not.toBeInViewport();
 
-    const box = await detail.boundingBox();
-    expect(box).not.toBeNull();
-    expect(Math.round(box!.y + box!.height)).toBeGreaterThanOrEqual(811);
+      const order = await page.getByTestId('kt-chooser').locator('> *').evaluateAll((elements) =>
+        elements.map((e) => e.getAttribute('data-testid')).filter((id) => ['kt-filter-sheet', 'kt-detail', 'kt-result-bar', 'kt-grid'].includes(id!)));
+      expect(order).toEqual(['kt-filter-sheet', 'kt-detail', 'kt-result-bar', 'kt-grid']);
 
-    await page.getByTestId('kt-detail-backdrop').click({ position: { x: 20, y: 20 } });
-    await expect(detail).toHaveCount(0);
-  });
+      await page.getByTestId('kt-detail-close').click();
+      await expect(detail).toHaveCount(0);
+      await expect(card).toBeInViewport();
+      await expect(card).toBeFocused();
+    });
+  }
 
   test.describe('mobile filters', () => {
     test.beforeEach(async ({ page }) => {
@@ -297,9 +306,12 @@ test.describe('Kill Team chooser', () => {
       await page.getByTestId('kt-filters-close').click();
       await expect(sheet).toBeHidden();
 
+      // Escape closes only the sheet, the team preview stays open
+      await page.getByTestId(`kt-card-${legalTeam.slug}`).click();
       await page.getByTestId('kt-filters-open').click();
       await page.keyboard.press('Escape');
       await expect(sheet).toBeHidden();
+      await expect(page.getByTestId('kt-detail')).toBeVisible();
 
       await page.getByTestId('kt-filters-open').click();
       await page.getByTestId('kt-filters-backdrop').click({ position: { x: 20, y: 20 } });

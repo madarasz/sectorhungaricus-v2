@@ -1,6 +1,6 @@
 # Redesign 2027
 
-Status: phases 1 and 2 (section 8) are implemented. The other phases are a proposal. Work branch: `redesign-2027`.
+Status: phases 1 to 3 (section 8) are implemented. The other phases are a proposal. Work branch: `redesign-2027`.
 
 - Mockups: [design canvas](https://claude.ai/artifact/GWVGQrYvno9wjrHkZcoPe2) (private), page "Chosen mix"
 - Logo, colours and font: [branding/README.md](../branding/README.md)
@@ -291,7 +291,7 @@ Each phase can go live alone. The first phase changes the look of all pages.
 
 1. **Base** (done): colours, fonts, logo, header, menu, footer. Remove the theme switch, `ThemeContext`, the dark colours and `tests/theme.spec.ts`. Change the CMS labels to "Topics".
 2. **Text blocks** (done): new `text_block` styles, new look of galleries and artists. Move the content from the removed blocks, English and Hungarian. Add `map_block`. `page_reference_block` stays until phase 4, because the results page uses it.
-3. **Choose a Kill Team**: new look only.
+3. **Choose a Kill Team** (done): new look. The team preview is between the questions and the card grid on all screens.
 4. **Tournament results**: `tournament_results` block, bar chart, winners bar.
 5. **Calendar**: `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. Add the key to Netlify.
 6. **Home**: `banner_block`, `next_events`, `link_cards`. This phase needs phase 5.

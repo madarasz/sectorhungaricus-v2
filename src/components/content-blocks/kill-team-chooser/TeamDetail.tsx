@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBan, faBoxOpen, faHourglassHalf, faShieldHalved, faTrophy, faUsers, faXmark } from '@fortawesome/free-solid-svg-icons'
-import { KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamTier } from '@/types/content'
+import { KillTeam, KillTeamChooserLabels, KillTeamStoreBox } from '@/types/content'
 import { StylePills } from './StyleIcons'
 import TeamImage from './TeamImage'
 import { BOX_TYPE_STYLES, SkillTag, boxTypeTexts } from './TeamCard'
@@ -20,35 +20,25 @@ interface TeamDetailProps {
   onClose: () => void
 }
 
-// Strongest tiers have the hottest colors
-const TIER_COLORS: Record<KillTeamTier, string> = {
-  S: 'bg-red-300',
-  A: 'bg-orange-300',
-  B: 'bg-yellow-200',
-  C: 'bg-lime-200',
-  D: 'bg-[#DDD3BA]',
-  E: 'bg-[#EFE9DA]',
-}
-
 const LEGALITY_STYLES: Record<Legality, string> = {
-  classified: 'bg-[var(--hero-text)] text-[var(--card-text)] border border-[var(--hero-secondary-background)]',
-  rotates_soon: 'bg-amber-100 text-amber-900',
-  declassified: 'bg-[var(--hero-text)] text-[var(--card-text)] border border-dashed border-[var(--card-text)]',
+  classified: '',
+  rotates_soon: 'bg-gold px-3 py-2.5',
+  declassified: 'bg-charcoal text-cream px-3 py-2.5',
 }
 
-const DESKTOP_QUERY = '(min-width: 1280px)'
+export function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
 
+// Preview of the selected team, between the questions and the card grid on all screens
 export default function TeamDetail({ team, labels, factionLabels, locale, now, onClose }: TeamDetailProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
 
+  // The selected card can be far below the preview
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true })
-    // Desktop panel sits above the grid: bring it into view when a lower card is selected
-    if (window.matchMedia(DESKTOP_QUERY).matches) {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      panelRef.current?.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' })
-    }
+    panelRef.current?.scrollIntoView({ block: 'start', behavior: scrollBehavior() })
   }, [team.slug])
 
   useEffect(() => {
@@ -56,15 +46,7 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
       if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', handleKeyDown)
-
-    // Bottom sheet on mobile and tablet: lock background scroll
-    const isSheet = !window.matchMedia(DESKTOP_QUERY).matches
-    if (isSheet) document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      if (isSheet) document.body.style.overflow = 'unset'
-    }
+    return () => document.removeEventListener('keydown', handleKeyDown)
   }, [onClose])
 
   const operatives = operativesText(team)
@@ -76,119 +58,108 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
   ]
 
   return (
-    <>
-      <div className="fixed inset-0 z-40 bg-black/60 xl:hidden" onClick={onClose} data-testid="kt-detail-backdrop" />
-      <aside
-        ref={panelRef}
-        role="dialog"
-        aria-labelledby="kt-detail-title"
-        className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-[var(--card-background)] text-[var(--card-text)] shadow-[0_-4px_24px_var(--card-shadow)] motion-safe:animate-[kt-sheet-in_200ms_ease-out] xl:motion-safe:animate-none xl:static xl:z-auto xl:col-span-full xl:max-h-none xl:overflow-hidden xl:rounded-2xl xl:outline-3 xl:outline-offset-[0.375rem] xl:outline-[var(--hero-secondary-background)] xl:m-[0.5625rem] xl:scroll-mt-4 xl:shadow-[0_8px_24px_var(--card-shadow)]"
-        data-testid="kt-detail"
+    <section
+      ref={panelRef}
+      aria-labelledby="kt-detail-title"
+      className="relative mt-4 md:mt-6 scroll-mt-34 lg:scroll-mt-6 border-3 border-gold bg-white text-charcoal xl:grid xl:grid-cols-[2fr_3fr] xl:items-start"
+      data-testid="kt-detail"
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label={labels.close_label}
+        className="absolute z-10 top-0 right-0 w-11 h-11 bg-charcoal text-cream flex items-center justify-center cursor-pointer hover:bg-charcoal-light focus-visible:-outline-offset-5"
+        data-testid="kt-detail-close"
       >
-        <TeamImage team={team} context="mobile" sizes="(max-width: 1279px) 100vw, 75vw" className="aspect-[21/9] xl:aspect-[2/1]" imageClassName="object-top" catalogFrameClassName="top-0 bottom-0 -inset-x-[3.5%] -mt-[3.5%] xl:mt-0 xl:inset-x-0 xl:-inset-y-[3%] xl:bg-white xl:[&>img]:object-contain"
-          pair={{ className: 'aspect-[2/1]', sizes: '(max-width: 1279px) 50vw, 38vw', catalogFrameClassName: '-inset-[3%] bg-white [&>img]:object-contain' }}
+        <FontAwesomeIcon icon={faXmark} className="w-5 h-5" aria-hidden="true" />
+      </button>
+
+      <TeamImage
+        team={team}
+        context="mobile"
+        sizes="(max-width: 1279px) 100vw, 420px"
+        className="aspect-[6/5] max-w-md mx-auto w-full"
+        catalogFrameClassName="-inset-[3%] bg-white [&>img]:object-contain"
+        pair={{ className: 'grid-cols-2 xl:grid-cols-1 gap-3 p-3', sizes: '(max-width: 1279px) 50vw, 420px', catalogFrameClassName: '-inset-[3%] bg-white [&>img]:object-contain' }}
+      >
+        {team.skill !== 'normal' && (
+          <span className="absolute left-0 bottom-0 flex">
+            <SkillTag skill={team.skill} labels={labels} />
+          </span>
+        )}
+      </TeamImage>
+
+      <div className="p-4 md:p-8">
+        <h2 id="kt-detail-title" className="text-2xl md:text-4xl leading-tight xl:pr-8" data-testid="kt-detail-name">
+          {team.name}
+        </h2>
+        <ul className="flex flex-wrap mt-1.5 mb-4 text-charcoal/75" data-testid="kt-detail-factions">
+          {factionLabels(team.factions).map((label) => (
+            <li key={label} className="not-last:mr-1 not-last:after:content-[',']">{label}</li>
+          ))}
+        </ul>
+
+        <StylePills key={team.slug} style={team.style} styles={labels.styles} label={labels.styles_label} />
+
+        <div className="prose mt-4" dangerouslySetInnerHTML={{ __html: team.playstyleHtml }} />
+
+        <dl className="grid grid-cols-[1.25rem_1fr_auto] gap-x-2.5 gap-y-3 items-center mt-6 pt-5 border-t-3 border-charcoal">
+          {rows.map((row) => (
+            <div key={row.label} className="contents">
+              <FontAwesomeIcon icon={row.icon} className="w-4 h-4" aria-hidden="true" />
+              <dt className="font-semibold">{row.label}</dt>
+              <dd className="text-right">{row.value}</dd>
+              {row.note && <dd className="col-start-2 col-span-2 text-sm text-charcoal/75 -mt-2">{row.note}</dd>}
+              {row.storeBoxes && (
+                <dd className="col-start-2 col-span-2 -mt-1">
+                  <ul className="list-disc pl-4 text-sm space-y-3.5 xl:space-y-2" data-testid="kt-detail-store-boxes">
+                    {row.storeBoxes.map((box) => (
+                      <li key={box.slug}>
+                        <StoreBoxLinks box={box} variant="detail" team={team.slug} />
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              )}
+            </div>
+          ))}
+          {team.tier && (
+            <>
+              <FontAwesomeIcon icon={faTrophy} className="w-4 h-4" aria-hidden="true" />
+              <dt className="font-semibold">{labels.tier_label}</dt>
+              <dd className="text-right">
+                <span className="inline-flex items-center justify-center w-8 h-8 bg-charcoal text-cream font-display text-lg" data-testid="kt-detail-tier">
+                  {team.tier}
+                </span>
+              </dd>
+            </>
+          )}
+        </dl>
+
+        <div
+          className={`mt-3 grid grid-cols-[1.25rem_1fr] gap-x-2.5 items-center font-semibold ${LEGALITY_STYLES[legality]}`}
+          data-legality={legality}
+          data-testid="kt-detail-legal"
         >
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label={labels.close_label}
-            className="absolute top-2 right-2 w-11 h-11 rounded-full bg-black/60 text-white flex items-center justify-center focus-visible:outline-3 focus-visible:outline-white"
-            data-testid="kt-detail-close"
-          >
-            <FontAwesomeIcon icon={faXmark} className="w-4 h-4" aria-hidden="true" />
-          </button>
-          {team.skill !== 'normal' && (
-            <span className="absolute left-3 bottom-3">
-              <SkillTag skill={team.skill} labels={labels} />
+          <FontAwesomeIcon icon={legality === 'classified' ? faShieldHalved : legality === 'rotates_soon' ? faHourglassHalf : faBan} className="w-4 h-4" aria-hidden="true" />
+          {legality === 'declassified' || team.legal_until === undefined ? (
+            <span>{labels.not_legal_label}</span>
+          ) : (
+            <span>
+              {formatLegalUntil(labels.legal_until_label, team.legal_until, locale)}
+              {legality === 'rotates_soon' && <span className="block text-sm font-normal">{labels.rotates_soon_label}</span>}
             </span>
           )}
-        </TeamImage>
-
-        <div className="p-4 md:p-5 xl:p-6 xl:grid xl:grid-cols-2 xl:gap-x-8 xl:content-start">
-          <StylePills key={team.slug} style={team.style} styles={labels.styles} label={labels.styles_label}>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h2 id="kt-detail-title" className="font-display text-xl md:text-2xl font-semibold leading-tight" data-testid="kt-detail-name">
-                {team.name}
-              </h2>
-              <ul className="flex flex-wrap gap-1.5" data-testid="kt-detail-factions">
-                {factionLabels(team.factions).map((label) => (
-                  <li key={label} className="px-2.5 py-0.5 rounded-full border border-[var(--card-text)]/25 bg-[var(--hero-secondary-background)]/15 text-xs font-medium">
-                    {label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </StylePills>
-
-          {/* First column on desktop: play style and where to buy the team */}
-          <div>
-            <div className="prose prose-sm max-w-none mt-3 text-sm" dangerouslySetInnerHTML={{ __html: team.playstyleHtml }} />
-            {team.box_type !== 'kill-team' && boxTypeNote && (
-              <div
-                className={`mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${BOX_TYPE_STYLES[team.box_type].noteClassName}`}
-                data-box-type={team.box_type}
-                data-testid="kt-detail-box-type"
-              >
-                <FontAwesomeIcon icon={BOX_TYPE_STYLES[team.box_type].icon} className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{boxTypeNote}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Second column on desktop: team facts and tournament legality */}
-          <div className="xl:col-start-2 xl:row-start-2 xl:self-start">
-            <dl className="grid grid-cols-[1.25rem_1fr_auto] gap-x-2 gap-y-2 items-center text-sm mt-2 xl:mt-3">
-              {rows.map((row) => (
-                <div key={row.label} className="contents">
-                  <FontAwesomeIcon icon={row.icon} className="w-4 h-4" aria-hidden="true" />
-                  <dt className="opacity-80">{row.label}</dt>
-                  <dd className="text-right font-medium">{row.value}</dd>
-                  {row.note && <dd className="col-start-2 col-span-2 text-xs opacity-75 -mt-1">{row.note}</dd>}
-                  {row.storeBoxes && (
-                    <dd className="col-start-2 col-span-2 -mt-1">
-                      <ul className="list-disc pl-4 text-xs space-y-3.5 xl:space-y-1.5" data-testid="kt-detail-store-boxes">
-                        {row.storeBoxes.map((box) => (
-                          <li key={box.slug}>
-                            <StoreBoxLinks box={box} variant="detail" team={team.slug} />
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  )}
-                </div>
-              ))}
-              {team.tier && (
-                <>
-                  <FontAwesomeIcon icon={faTrophy} className="w-4 h-4" aria-hidden="true" />
-                  <dt className="opacity-80">{labels.tier_label}</dt>
-                  <dd className="text-right">
-                    <span className={`inline-flex items-center justify-center min-w-8 h-8 rounded-md font-display text-lg font-semibold text-[#211F1F] ${TIER_COLORS[team.tier]}`} data-testid="kt-detail-tier">
-                      {team.tier}
-                    </span>
-                  </dd>
-                </>
-              )}
-            </dl>
-
-            <div
-              className={`mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${LEGALITY_STYLES[legality]}`}
-              data-legality={legality}
-              data-testid="kt-detail-legal"
-            >
-              <FontAwesomeIcon icon={legality === 'classified' ? faShieldHalved : legality === 'rotates_soon' ? faHourglassHalf : faBan} className="w-4 h-4" aria-hidden="true" />
-              {legality === 'declassified' || team.legal_until === undefined ? (
-                <span>{labels.not_legal_label}</span>
-              ) : (
-                <span>
-                  {formatLegalUntil(labels.legal_until_label, team.legal_until, locale)}
-                  {legality === 'rotates_soon' && <span className="block text-xs">{labels.rotates_soon_label}</span>}
-                </span>
-              )}
-            </div>
-          </div>
         </div>
-      </aside>
-    </>
+
+        {team.box_type !== 'kill-team' && boxTypeNote && (
+          <div className="mt-4 grid grid-cols-[1.25rem_1fr] gap-x-2.5 bg-cream p-3 text-sm" data-box-type={team.box_type} data-testid="kt-detail-box-type">
+            <FontAwesomeIcon icon={BOX_TYPE_STYLES[team.box_type].icon} className="w-4 h-4 mt-0.5" aria-hidden="true" />
+            <span>{boxTypeNote}</span>
+          </div>
+        )}
+      </div>
+    </section>
   )
 }

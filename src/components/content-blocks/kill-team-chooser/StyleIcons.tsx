@@ -75,7 +75,7 @@ export default function StyleIcons({ style, styles }: StyleIconsProps) {
   const options = orderedStyles(style, styles)
 
   return (
-    <span className="ml-auto inline-flex items-center gap-1" role="img" aria-label={options.map((o) => o.label).join(', ')} data-testid="kt-style-icons">
+    <span className="w-full md:w-auto md:ml-auto inline-flex items-center gap-1.5" role="img" aria-label={options.map((o) => o.label).join(', ')} data-testid="kt-style-icons">
       {options.map((option) => (
         <span key={option.value} className="group/tip inline-flex" data-style={option.value}>
           {STYLE_ICONS[option.value]()}
@@ -86,8 +86,8 @@ export default function StyleIcons({ style, styles }: StyleIconsProps) {
   )
 }
 
-// children: the team header (name and faction tags) shown above the pills
-export function StylePills({ style, styles, label, children }: StyleIconsProps & { label: string; children: ReactNode }) {
+// Play styles of the team. A click or the mouse shows the description of a style
+export function StylePills({ style, styles, label }: StyleIconsProps & { label: string }) {
   const options = orderedStyles(style, styles)
   const [selected, setSelected] = useState<KillTeamStyle>()
   // Mouse hover previews a description without changing the selection
@@ -95,31 +95,27 @@ export function StylePills({ style, styles, label, children }: StyleIconsProps &
   const shown = options.find((o) => o.value === (hovered ?? selected))
 
   return (
-    // Tablet and desktop show the description next to the header and the pills, so the sections below do not move
-    <div className="xl:col-span-2 md:flex md:gap-x-6" data-testid="kt-detail-styles">
-      <div>
-        {children}
-        <ul className="flex flex-wrap gap-1.5 mt-2" aria-label={label}>
-          {options.map((option) => (
-            <li key={option.value}>
-              <button
-                type="button"
-                onClick={() => setSelected(selected === option.value ? undefined : option.value)}
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(option.value)}
-                onPointerLeave={() => setHovered(undefined)}
-                aria-pressed={selected === option.value}
-                aria-controls="kt-style-description"
-                className={`inline-flex items-center gap-1.5 min-h-11 xl:min-h-8 px-3 rounded-full text-xs font-medium border border-[var(--hero-secondary-background)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-secondary-background)] ${selected === option.value ? 'bg-[var(--hero-secondary-background)] text-[var(--hero-text)]' : 'hover:bg-[var(--hero-secondary-background)]/15'}`}
-                data-testid={`kt-style-${option.value}`}
-              >
-                <span className="text-sm leading-none">{STYLE_ICONS[option.value]()}</span>
-                {option.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p id="kt-style-description" aria-live="polite" className="text-sm empty:hidden mt-2 md:mt-0 md:flex-1 md:min-w-0 md:content-center rounded-lg px-3 py-2 bg-[var(--hero-secondary-background)]/10" data-testid="kt-style-description">
+    <div data-testid="kt-detail-styles">
+      <ul className="flex flex-wrap gap-2" aria-label={label}>
+        {options.map((option) => (
+          <li key={option.value}>
+            <button
+              type="button"
+              onClick={() => setSelected(selected === option.value ? undefined : option.value)}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(option.value)}
+              onPointerLeave={() => setHovered(undefined)}
+              aria-pressed={selected === option.value}
+              aria-controls="kt-style-description"
+              className={`inline-flex items-center gap-2 min-h-11 xl:min-h-9 px-3.5 rounded-full text-sm font-medium cursor-pointer ${selected === option.value ? 'bg-gold' : 'bg-cream hover:bg-gold'}`}
+              data-testid={`kt-style-${option.value}`}
+            >
+              <span className="leading-none">{STYLE_ICONS[option.value]()}</span>
+              {option.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p id="kt-style-description" aria-live="polite" className="empty:hidden mt-2.5 text-sm" data-testid="kt-style-description">
         {shown && (
           <>
             <span className="font-semibold">{shown.label}:</span> {shown.description}
