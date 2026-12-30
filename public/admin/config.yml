@@ -264,11 +264,39 @@ collections:
             fields:
               - {label: "Title", name: "title", widget: "string", hint: "Name of the map for screen readers."}
               - {label: "Google My Maps ID", name: "map_id", widget: "string", hint: "The text after mid= in the address of the map."}
-          - label: "Page Reference Block"
-            name: "page_reference_block"
+          - label: "Tournament Results"
+            name: "tournament_results"
             widget: "object"
             fields:
-              - {label: "Component Path", name: "page_reference", widget: "string", hint: "Only pages/TournamentResults"}
+              - label: "Invitational winners"
+                name: "winners"
+                widget: "list"
+                required: false
+                summary: "{{fields.season}} {{fields.name}}"
+                hint: "Newest season first."
+                fields:
+                  - {label: "Season", name: "season", widget: "string"}
+                  - {label: "Name", name: "name", widget: "string"}
+              - label: "Labels"
+                name: "results_labels"
+                widget: "object"
+                fields:
+                  - {label: "Winners title", name: "winners_title", widget: "string"}
+                  - {label: "Season switch", name: "season", widget: "string", hint: "Name of the switch for screen readers."}
+                  - {label: "All-time season", name: "all_time", widget: "string"}
+                  - {label: "List switch", name: "list", widget: "string", hint: "Name of the switch for screen readers."}
+                  - {label: "Short list", name: "list_top", widget: "string", hint: "Use {count}"}
+                  - {label: "Full list", name: "list_all", widget: "string"}
+                  - {label: "Players with fewer tournaments", name: "include_all", widget: "string", hint: "Use {min}"}
+                  - {label: "Column: position", name: "col_position", widget: "string"}
+                  - {label: "Column: player", name: "col_player", widget: "string"}
+                  - {label: "Column: ELO", name: "col_elo", widget: "string"}
+                  - {label: "Column: wins, draws, losses", name: "col_record", widget: "string"}
+                  - {label: "Column: tournaments", name: "col_tournaments", widget: "string"}
+                  - {label: "Number of players", name: "player_count", widget: "string", hint: "Use {shown} and {total}"}
+                  - {label: "Concluded tournaments title", name: "tournaments_title", widget: "string"}
+                  - {label: "Players of a tournament", name: "tournament_players", widget: "string", hint: "Use {count}"}
+                  - {label: "Most played teams title", name: "teams_title", widget: "string"}
           - label: "Artist Block"
             name: "artist_block"
             widget: "object"

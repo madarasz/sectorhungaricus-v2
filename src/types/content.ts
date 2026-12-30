@@ -82,8 +82,46 @@ export interface ArtistContent {
   contentHtml: string
 }
 
+export interface InvitationalWinner {
+  season: string
+  name: string
+}
+
+export interface TournamentResultsLabels {
+  winners_title: string
+  season: string
+  all_time: string
+  list: string
+  list_top: string
+  list_all: string
+  // Use {min}
+  include_all: string
+  col_position: string
+  col_player: string
+  col_elo: string
+  col_record: string
+  col_tournaments: string
+  // Use {shown} and {total}
+  player_count: string
+  tournaments_title: string
+  // Use {count}
+  tournament_players: string
+  teams_title: string
+}
+
+export interface TournamentSeason {
+  id: string
+  allTime: boolean
+  // Players with fewer tournaments are not in the ranking by default
+  minTournaments: number
+  // Highest ELO first
+  players: { id: string; name: string; elo: number; wins: number; draws: number; losses: number; tournaments: number }[]
+  tournaments: { name: string; bcp_id: string; players: number }[]
+  teams: { name: string; count: number }[]
+}
+
 export interface ContentBlock {
-  type: 'text_block' | 'gallery_block' | 'map_block' | 'page_reference_block' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
+  type: 'text_block' | 'gallery_block' | 'map_block' | 'tournament_results' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
   content?: string
   style?: 'normal' | 'intro' | 'highlight' | 'columns' | 'small-print'
   block_title?: string
@@ -106,7 +144,6 @@ export interface ContentBlock {
   // Google My Maps
   title?: string
   map_id?: string
-  page_reference?: string
   artist?: string
   artistData?: {
     name: string
@@ -128,6 +165,10 @@ export interface ContentBlock {
   }
   labels?: KillTeamChooserLabels
   killTeams?: KillTeam[]
+  // Tournament results
+  winners?: InvitationalWinner[]
+  results_labels?: TournamentResultsLabels
+  seasons?: TournamentSeason[]
   // BCP player tracker
   event_id?: string
   players?: BcpTrackerPlayer[]

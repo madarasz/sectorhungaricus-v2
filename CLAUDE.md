@@ -91,6 +91,9 @@ The `src/lib/markdown.ts` utilities handle:
 - **Tests**: `tests/kill-team-chooser.spec.ts`, content helpers in `tests/helpers/content.ts`
 - **Content updates**: `killteam-update` skill
 
+### Tournament Results (`tournament_results` block)
+- `src/lib/tournamentResults.ts` reads `scripts/results.json` (written by `npm run points`) at build time and gives the page only the data that it shows. Texts and invitational winners come from the block (CMS)
+
 ## Responsive Design Guidelines
 
 ### Screen Breakpoints

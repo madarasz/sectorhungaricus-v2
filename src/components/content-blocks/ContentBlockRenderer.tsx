@@ -2,7 +2,7 @@ import { ContentBlock } from '@/types/content'
 import TextBlock from './TextBlock'
 import GalleryBlock from './GalleryBlock'
 import MapBlock from './MapBlock'
-import PageReferenceBlock from './PageReferenceBlock'
+import TournamentResultsBlock from './TournamentResultsBlock'
 import ArtistBlock from './ArtistBlock'
 import KillTeamChooser from './kill-team-chooser/KillTeamChooser'
 import BcpPlayerTracker from './bcp-player-tracker/BcpPlayerTracker'
@@ -20,8 +20,8 @@ export default function ContentBlockRenderer({ block, locale }: ContentBlockRend
       return <GalleryBlock block={block as ContentBlock & { type: 'gallery_block' }} />
     case 'map_block':
       return <MapBlock block={block as ContentBlock & { type: 'map_block' }} />
-    case 'page_reference_block':
-      return <PageReferenceBlock block={block as ContentBlock & { type: 'page_reference_block' }} />
+    case 'tournament_results':
+      return <TournamentResultsBlock block={block as ContentBlock & { type: 'tournament_results' }} />
     case 'artist_block':
       return <ArtistBlock block={block as ContentBlock & { type: 'artist_block' }} />
     case 'kill_team_chooser':

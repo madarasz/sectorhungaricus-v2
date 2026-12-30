@@ -1,6 +1,6 @@
 # Redesign 2027
 
-Status: phases 1 to 3 (section 8) are implemented. The other phases are a proposal. Work branch: `redesign-2027`.
+Status: phases 1 to 4 (section 8) are implemented. The other phases are a proposal. Work branch: `redesign-2027`.
 
 - Mockups: [design canvas](https://claude.ai/artifact/GWVGQrYvno9wjrHkZcoPe2) (private), page "Chosen mix"
 - Logo, colours and font: [branding/README.md](../branding/README.md)
@@ -76,7 +76,7 @@ The cut-out images are ready: `public/uploads/cutout-<team>.webp`, 27 teams, tra
 - Order on all screens: invitational winners, filters, table, concluded tournaments, most played teams. This is the current order.
 - All blocks use the full width of the content column. Nothing is at the side of the table.
 - The winners are one red bar with the seasons side by side.
-- The filters stay: season, list and the checkbox for players with fewer tournaments.
+- The filters stay: season, list and the checkbox for players with fewer tournaments. If all players of a season are in the ranking (minimum 1 tournament), the checkbox is hidden.
 - The bar chart uses the faction data that the page already has. On a phone, the team name is above its bar.
 - On a phone, the table hides "W–D–L" and "Tournaments".
 
@@ -290,9 +290,9 @@ On cream and white, the site uses the charcoal drawing without the gold backgrou
 Each phase can go live alone. The first phase changes the look of all pages.
 
 1. **Base** (done): colours, fonts, logo, header, menu, footer. Remove the theme switch, `ThemeContext`, the dark colours and `tests/theme.spec.ts`. Change the CMS labels to "Topics".
-2. **Text blocks** (done): new `text_block` styles, new look of galleries and artists. Move the content from the removed blocks, English and Hungarian. Add `map_block`. `page_reference_block` stays until phase 4, because the results page uses it.
+2. **Text blocks** (done): new `text_block` styles, new look of galleries and artists. Move the content from the removed blocks, English and Hungarian. Add `map_block`.
 3. **Choose a Kill Team** (done): new look. The team preview is between the questions and the card grid on all screens.
-4. **Tournament results**: `tournament_results` block, bar chart, winners bar.
+4. **Tournament results** (done): `tournament_results` block, bar chart, winners bar.
 5. **Calendar**: `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. Add the key to Netlify.
 6. **Home**: `banner_block`, `next_events`, `link_cards`. This phase needs phase 5.
 

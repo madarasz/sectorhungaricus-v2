@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings } from '@/types/content';
+import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings, TournamentResultsLabels, InvitationalWinner } from '@/types/content';
 
 // Tests read the expected texts from the CMS content, so content and translation changes do not break them
 
@@ -216,6 +216,14 @@ export function findKillTeam(description: string, predicate: (team: TestKillTeam
   const team = killTeams().find(predicate);
   if (!team) throw new Error(`No reviewed kill team: ${description}`);
   return team;
+}
+
+// Tournament results block of the results page
+export function resultsBlock(locale: Locale): { winners: InvitationalWinner[]; results_labels: TournamentResultsLabels } {
+  const blocks = subpageData('kill-team-tournament-results', locale).content_blocks as Array<{ type: string }>;
+  const block = blocks.find(({ type }) => type === 'tournament_results');
+  if (!block) throw new Error(`No tournament_results block in ${locale}`);
+  return block as unknown as ReturnType<typeof resultsBlock>;
 }
 
 interface TestSeasonResult {

@@ -7,6 +7,7 @@ import { ContentBlock, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic,
 import { generateImageVariants } from './imageVariants'
 import { STORE_BOX_ATTRIBUTE } from './storeBoxes'
 import { TrackerSnapshot, fetchTrackerSnapshot } from './bcp'
+import { getTournamentSeasons } from './tournamentResults'
 
 const contentDirectory = path.join(process.cwd(), 'content')
 
@@ -143,6 +144,10 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     if (block.type === 'kill_team_chooser') {
       // Only reviewed teams are shown
       processedBlock.killTeams = (await getKillTeams(locale)).filter((team) => team.reviewed)
+    }
+
+    if (block.type === 'tournament_results') {
+      processedBlock.seasons = getTournamentSeasons()
     }
 
     processedBlocks.push(processedBlock)
