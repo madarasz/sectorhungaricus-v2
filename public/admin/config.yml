@@ -90,7 +90,7 @@ collections:
     fields:
       - {label: "Title", name: "title", widget: "string", hint: "Name without the city."}
       - {label: "Date", name: "date", widget: "datetime"}
-      - {label: "City", name: "city", widget: "string", hint: "The large text on the calendar page."}
+      - {label: "City", name: "city", widget: "string", hint: "The calendar page shows it below the date."}
       - {label: "Type", name: "type", widget: "select", options: ["tournament", "league", "beginner", "club-day"]}
       - {label: "Url", name: "url", widget: "string", hint: "If the event is also in Google Calendar with the same BCP address, the page shows it only once."}
 
@@ -203,7 +203,7 @@ collections:
       - {label: "Hide title", name: "hide-title", widget: "boolean", default: false, i18n: "duplicate"}
       - {label: "Slug", name: "slug", widget: "string", i18n: "duplicate"}
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
-      - {label: "Hide from menu", name: "hide-from-menu", widget: "boolean", default: false, required: false, i18n: "duplicate", hint: "Do not show the page in the subpage menu. The page stays available by its URL."}
+      - {label: "Hide from menu", name: "hide-from-menu", widget: "boolean", default: false, required: false, i18n: "duplicate", hint: "Do not show the page in the menus. The list in the footer still shows it."}
       - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
       - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
       - label: "Topic"
@@ -230,7 +230,7 @@ collections:
                 widget: "select"
                 options: ["normal", "intro", "highlight", "columns", "small-print"]
                 default: "normal"
-                hint: "intro: larger text. highlight: dark panel. columns: each heading 3 starts a new column on desktop. small-print: small, pale text."
+                hint: "intro: larger text. highlight: dark panel. columns: each heading 3 starts a new column on desktop. To put more headings in one column, separate the columns with a horizontal line (---). small-print: small, pale text."
           - label: "Gallery Block"
             name: "gallery_block"
             widget: "object"
@@ -414,11 +414,11 @@ collections:
                 widget: "object"
                 collapsed: true
                 fields:
-                  - {label: "Next event: today", name: "next_today", widget: "string"}
-                  - {label: "Next event: tomorrow", name: "next_tomorrow", widget: "string"}
-                  - {label: "Next event: later", name: "next_date", widget: "string", hint: "Can use {weekday}"}
-                  - {label: "Next event: time", name: "next_time", widget: "string", hint: "Use {time}. The page shows it after the text above."}
-                  - {label: "Next event: place", name: "next_place", widget: "string", hint: "Use {type} and {place}"}
+                  - {label: "Next event: text above the day", name: "date_above", widget: "string", required: false, hint: "Can use {month}, {weekday} and {time}"}
+                  - {label: "Next event: text below the day", name: "date_below", widget: "string", hint: "Can use {month}, {weekday} and {time}"}
+                  - {label: "Next event: today", name: "next_today", widget: "string", hint: "Can use {type}"}
+                  - {label: "Next event: tomorrow", name: "next_tomorrow", widget: "string", hint: "Can use {type}"}
+                  - {label: "Next event: later", name: "next_later", widget: "string", hint: "Can use {type}"}
                   - {label: "Open until", name: "open_until", widget: "string", hint: "Use {time}"}
                   - {label: "No events", name: "no_events", widget: "string"}
                   - {label: "Reserve a seat", name: "reserve", widget: "string"}
@@ -463,7 +463,7 @@ collections:
                 name: "images"
                 widget: "list"
                 required: false
-                hint: "Decoration, best with a transparent background (cutout-... in the media folder). Two images with the logo, about five without it."
+                hint: "Decoration, best with a transparent background (cutout-... in the media folder). Two images with the logo, about five without it. Small screens show only the first two to four."
                 fields:
                   - {label: "Image", name: "image", widget: "image"}
           - label: "Link Cards"

@@ -1,12 +1,10 @@
 import { LocaleProvider } from "@/contexts/LocaleContext";
-import { Locale, getLocalizedPath } from "@/lib/locale-utils";
+import { Locale } from "@/lib/locale-utils";
 import Navigation from "@/components/Navigation";
 import { getMarkdownContent, getNavigationTopics, getSiteSettings } from "@/lib/markdown";
 import { BASE_URL, SITE_NAME, DISCORD_INVITE_URL } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import Image from "next/image";
-import Link from "next/link";
-import KofiWidget from "@/components/KofiWidget";
+import Footer from "@/components/Footer";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -42,7 +40,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     supportData.status === 'fulfilled' && supportData.value?.data?.title as string
   ) || ''
 
-  const [topics, settings] = await Promise.all([getNavigationTopics(validLocale), getSiteSettings(validLocale)])
+  const [topics, sitemapTopics, settings] = await Promise.all([
+    getNavigationTopics(validLocale),
+    getNavigationTopics(validLocale, { includeHidden: true }),
+    getSiteSettings(validLocale),
+  ])
 
   const organizationLd = {
     '@context': 'https://schema.org',
@@ -79,17 +81,14 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <main className="min-h-screen">
         {children}
       </main>
-      <footer className="bg-charcoal text-cream py-11">
-        <div className="page-width flex flex-wrap items-center gap-x-12 gap-y-5">
-          <Image src="/images/logo/logo-gold.svg" alt="" width={84} height={74} className="w-21 h-auto" unoptimized />
-          <div className="flex flex-wrap gap-x-8 font-semibold">
-            <Link href={getLocalizedPath("/about", validLocale)} className="footer-link">{aboutTitle}</Link>
-            <KofiWidget buttonText={supportTitle} popoverDirection="up" className="footer-link" />
-            <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className="footer-link">Discord</a>
-          </div>
-          <p className="basis-80 grow text-[0.9375rem] text-cream/80">{settings.footer_note}</p>
-        </div>
-      </footer>
+      <Footer
+        locale={validLocale}
+        calendarTitle={calendarTitle}
+        aboutTitle={aboutTitle}
+        supportTitle={supportTitle}
+        note={settings.footer_note}
+        topics={sitemapTopics}
+      />
     </LocaleProvider>
   );
 }

@@ -46,10 +46,10 @@ export function siteSettings(locale: Locale): SiteSettings {
   return readContent('settings', 'site', locale).data as unknown as SiteSettings;
 }
 
-// Topics of the main menu with their visible subpages, in the menu order
-export function menuTopics(locale: Locale): Array<{ slug: string; title: string; items: Array<{ title: string; href: string }> }> {
+// Topics of the main menu with their visible subpages (or all subpages, as in the footer), in the menu order
+export function menuTopics(locale: Locale, { includeHidden = false } = {}): Array<{ slug: string; title: string; items: Array<{ title: string; href: string }> }> {
   const byOrder = (a: ContentFile, b: ContentFile) => (a.data.order as number) - (b.data.order as number);
-  const subpages = readCollection('subpages', locale).filter(({ data }) => !data['hide-from-menu']).sort(byOrder);
+  const subpages = readCollection('subpages', locale).filter(({ data }) => includeHidden || !data['hide-from-menu']).sort(byOrder);
   return readCollection('games', locale).sort(byOrder).map((game) => ({
     slug: game.slug,
     title: game.data.title as string,

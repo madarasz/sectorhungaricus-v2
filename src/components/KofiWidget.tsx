@@ -30,8 +30,8 @@ export default function KofiWidget({ buttonText, popoverDirection, className, on
 
       {isOpen && (
         <div
-          className={`fixed inset-x-4 bottom-4 max-h-[calc(100dvh-2rem)] overflow-y-auto sm:absolute sm:inset-x-auto sm:max-h-none sm:w-[25rem] z-[999999] bg-charcoal text-cream border border-charcoal-light p-4 ${
-            popoverDirection === 'down' ? 'sm:bottom-auto sm:top-full sm:right-0 sm:mt-2' : 'sm:bottom-full sm:left-0 sm:mb-2'
+          className={`fixed inset-x-4 bottom-4 max-h-[calc(100dvh-2rem)] overflow-y-auto sm:inset-x-auto sm:w-[25rem] z-[999999] bg-charcoal text-cream border border-charcoal-light p-4 ${
+            popoverDirection === 'down' ? 'sm:absolute sm:max-h-none sm:bottom-auto sm:top-full sm:right-0 sm:mt-2' : 'sm:right-(--page-padding)'
           }`}
         >
           <iframe

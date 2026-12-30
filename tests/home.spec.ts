@@ -42,6 +42,33 @@ test.describe('Home page', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 
+  test('the logo is not higher than the title, and only a phone has the buttons in two rows', async ({ page }) => {
+    await page.goto('/hu/');
+    const hero = page.getByTestId('banner').first();
+    for (const width of [360, 390, 600, 768, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const title = (await hero.locator('h1').boundingBox())!;
+      const logo = (await hero.locator('.banner-logo img').boundingBox())!;
+      expect(logo.height, `logo at ${width}`).toBeLessThanOrEqual(title.height + 1);
+      const [first, second] = await hero.locator('.banner-buttons a').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().toJSON()));
+      expect(second.top > first.bottom, `buttons at ${width}`).toBe(width < 768);
+    }
+  });
+
+  test('the image row has no image that the screen crops at the side', async ({ page }) => {
+    await page.goto('/hu/');
+    const images = page.locator('.banner-images').last().locator('img');
+    for (const width of [360, 390, 575, 600, 768, 1023, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const boxes = await images.evaluateAll((all) => all.map((image) => image.getBoundingClientRect().toJSON()).filter((box) => box.width > 0));
+      expect(boxes.length, `images at ${width}`).toBeGreaterThanOrEqual(2);
+      for (const box of boxes) {
+        expect(box.left, `left at ${width}`).toBeGreaterThanOrEqual(0);
+        expect(box.right, `right at ${width}`).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
   test('images and internal links of the blocks exist', async () => {
     for (const locale of ['en', 'hu'] as Locale[]) {
       const paths = [`/${locale}/calendar/`, ...readCollection('subpages', locale).map(({ data }) => `/${locale}/${data.game}/${data.slug}/`)];

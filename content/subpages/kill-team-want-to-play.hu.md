@@ -58,32 +58,6 @@ content_blocks:
 
       - Tomb World (2025) - Kiegészítő sok **zárt tereppel** és két csapattal: *Deathwatch* és *Canoptek Circle*.
   - type: text_block
-    style: columns
-    content: >-
-      ## Nyílt és zárt terep
-
-
-      ### Nyílt terep
-
-      - Különálló tereptárgyak (romok, barikádok, épületek) egy nyitott játéktáblán
-
-      - A figurák átmászhatnak a tereptárgyakon, vagy felmászhatnak rájuk. **Vantage** (magaslati) pozícióból a figurák rálőhetnek az alacsonyabb **light** (könnyű) terep mögött rejtőző ellenfelekre.
-
-      - Példák: *Volkus*, *Kill Team Starter Set*, *Armageddon*
-
-
-      ### Zárt terep
-
-      - Falak és ajtók osztják a játéktáblát szobákra és folyosókra. Nehezebb rálátni figurákra.
-
-      - Az operatívok kinyithatják vagy bezárhatják a szobák közötti ajtókat (**Hatchways**). A **Breach point** olyan tereprész, amelyeket lerombolhatnak, hogy nyílás keletkezzen a falon.
-
-      - A **Guard** akcióval az operatív kivárhat egy későbbi alkalmat. Megszakíthatja az ellenfél egyik akcióját, és megtámadhatja azt az ellenséges figurát.
-
-      - Egyes fegyverképességek (*Blast*, *Torrent*, *X" Devastating*) a szűk környezet miatt nagyobb sebzést okozhatnak (*Lethal 5+*).
-
-      - Példák: *Tomb World*, *Gallowdark* (más néven *Into the Dark* vagy *ItD*)
-  - type: text_block
     style: normal
     content: >-
       ### Ajánlott játékboltok

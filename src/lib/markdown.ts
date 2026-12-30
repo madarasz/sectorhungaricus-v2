@@ -266,8 +266,8 @@ export async function getGameWithSubpages(gameSlug: string, locale?: string) {
   return { game, subpages }
 }
 
-// Topics in the menu order, with the subpages that the menu shows
-export async function getNavigationTopics(locale: string): Promise<NavigationTopic[]> {
+// Topics in the menu order, with the subpages that the menu shows, or with all subpages
+export async function getNavigationTopics(locale: string, { includeHidden = false } = {}): Promise<NavigationTopic[]> {
   const games = (await getAllContent('games', locale)) as unknown as GameContent[]
   const topics = await Promise.all(games
     .sort((a, b) => a.data.order - b.data.order)
@@ -277,7 +277,7 @@ export async function getNavigationTopics(locale: string): Promise<NavigationTop
         slug: game.slug,
         title: game.data.title,
         items: subpages
-          .filter((subpage) => !subpage.data['hide-from-menu'])
+          .filter((subpage) => includeHidden || !subpage.data['hide-from-menu'])
           .map(({ data }) => ({ title: data['menu-title'] || data.title, href: `/${locale}/${game.slug}/${data.slug}/` })),
       }
     }))

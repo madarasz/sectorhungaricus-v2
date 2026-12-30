@@ -36,7 +36,7 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
   // Topic that is open in the desktop menu or in the phone menu
   const [openTopic, setOpenTopic] = useState<string | null>(null)
 
-  // The home page starts with a gold banner that has the large logo
+  // The home page starts with a gold banner
   const isHome = isSamePath(pathname, `/${locale}`)
   const calendarHref = getLocalizedPath('/calendar', locale)
   const currentTopic = topics.find((topic) => pathname.startsWith(`/${locale}/${topic.slug}/`))?.slug ?? null
@@ -103,17 +103,15 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
           href={getLocalizedPath('/', locale)}
           className="mr-auto flex items-center gap-2.5 lg:gap-3.5 min-h-11 font-display text-[1.125rem] lg:text-[1.375rem] whitespace-nowrap"
         >
-          {(isMenuOpen || !isHome) && (
-            <Image
-              src={isMenuOpen ? '/images/logo/logo-gold.svg' : '/images/logo/mark-charcoal.svg'}
-              alt=""
-              width={64}
-              height={56}
-              className="w-12 lg:w-16 h-auto"
-              priority
-              unoptimized
-            />
-          )}
+          <Image
+            src={isMenuOpen ? '/images/logo/logo-gold.svg' : '/images/logo/mark-charcoal.svg'}
+            alt=""
+            width={64}
+            height={56}
+            className="w-12 lg:w-16 h-auto"
+            priority
+            unoptimized
+          />
           {SITE_NAME}
         </Link>
 

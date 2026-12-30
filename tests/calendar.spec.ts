@@ -45,7 +45,8 @@ test.describe('Calendar Page Tests', () => {
     const nextEvent = page.getByTestId('next-event');
     await expect(page.getByTestId('next-event-reserve')).toHaveAttribute('href', next.url!);
     await expect(nextEvent.locator('time')).toHaveAttribute('datetime', next.date);
-    await expect(nextEvent.getByRole('heading', { level: 1 })).toHaveText(`${labels.next_tomorrow} ${fillTemplate(labels.next_time, { time: next.time! })}`);
+    await expect(nextEvent.locator('time')).toContainText(next.time!);
+    await expect(nextEvent.getByRole('heading', { level: 1 })).toHaveText(fillTemplate(labels.next_tomorrow, { type: next.type!.label }));
     await expect(nextEvent.getByRole('link', { name: labels.ask_discord })).toBeVisible();
 
     // Both kinds of reservation pages, and dates without one
@@ -103,8 +104,9 @@ test.describe('Calendar Page Tests', () => {
     const expected = highlightedEvents(today);
     await expect(highlights.locator('li')).toHaveCount(expected.length);
     for (const { title, city, url } of expected) {
-      await expect(highlights.getByRole('heading', { name: city, exact: true }).first()).toBeVisible();
-      await expect(highlights.getByRole('link', { name: title, exact: true })).toHaveAttribute('href', url);
+      const row = highlights.locator('li').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+      await expect(row.getByRole('link', { name: title, exact: true })).toHaveAttribute('href', url);
+      await expect(row).toContainText(city);
     }
 
     const text = pageContentBlocks('calendar', 'hu').filter(({ type }) => type === 'text_block').map(({ content }) => content).join('\n');
@@ -115,6 +117,29 @@ test.describe('Calendar Page Tests', () => {
       await expect(page.locator('strong').filter({ hasText: term }).first()).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test('text groups are three columns on desktop, two and a wide one on a tablet, and one column on a phone', async ({ page }) => {
+    await openCalendar(page, 'hu');
+    const text = pageContentBlocks('calendar', 'hu').find(({ style }) => style === 'columns')!.content!;
+    const groups = text.split(/^---$/m).map((group) => markdownHeadings(group, 3));
+    expect(groups).toHaveLength(3);
+    const columns = page.locator('[data-style="columns"]').getByTestId('text-column');
+    for (const [i, headings] of groups.entries()) await expect(columns.nth(i).locator('h3')).toHaveText(headings);
+
+    const boxes = async (width: number) => {
+      await page.setViewportSize({ width, height: 900 });
+      return columns.evaluateAll((all) => all.map((column) => column.getBoundingClientRect().toJSON()));
+    };
+    let [first, second, third] = await boxes(1440);
+    expect([second.top, third.top]).toEqual([first.top, first.top]);
+    [first, second, third] = await boxes(768);
+    expect(second.top).toBe(first.top);
+    expect(third.top).toBeGreaterThan(first.bottom);
+    expect(third.width).toBeGreaterThan(first.width + second.width);
+    [first, second, third] = await boxes(360);
+    expect(second.top).toBeGreaterThan(first.bottom);
+    expect(third.top).toBeGreaterThan(second.bottom);
   });
 
   test('page keeps its content when Google Calendar fails', async ({ page }) => {

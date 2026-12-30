@@ -86,6 +86,10 @@ export default function StyleIcons({ style, styles }: StyleIconsProps) {
   )
 }
 
+function StyleText({ option }: { option: KillTeamStyleOption }) {
+  return <><span className="font-semibold">{option.label}:</span> {option.description}</>
+}
+
 // Play styles of the team. A click or the mouse shows the description of a style
 export function StylePills({ style, styles, label }: StyleIconsProps & { label: string }) {
   const options = orderedStyles(style, styles)
@@ -115,13 +119,15 @@ export function StylePills({ style, styles, label }: StyleIconsProps & { label: 
           </li>
         ))}
       </ul>
-      <p id="kt-style-description" aria-live="polite" className="empty:hidden mt-2.5 text-sm" data-testid="kt-style-description">
-        {shown && (
-          <>
-            <span className="font-semibold">{shown.label}:</span> {shown.description}
-          </>
-        )}
-      </p>
+      {/* The invisible texts keep space for the longest description, so the content below does not move */}
+      <div className="grid *:[grid-area:1/1] mt-2.5 text-sm">
+        {options.map((option) => (
+          <p key={option.value} className="invisible" aria-hidden="true"><StyleText option={option} /></p>
+        ))}
+        <p id="kt-style-description" aria-live="polite" data-testid="kt-style-description">
+          {shown && <StyleText option={shown} />}
+        </p>
+      </div>
     </div>
   )
 }

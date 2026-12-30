@@ -70,8 +70,31 @@ test.describe('Navigation Tests', () => {
     await expect(next).toHaveCount(0);
   });
 
-  test('footer shows the note from the content files', async ({ page }) => {
+  test('footer shows the note and a list of all subpages for each topic, a phone only the note', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/hu/');
     await expect(page.locator('footer')).toContainText(siteSettings('hu').footer_note);
+    for (const { title, items } of menuTopics('hu', { includeHidden: true })) {
+      const links = page.locator('footer').getByRole('navigation', { name: title, exact: true }).getByRole('link');
+      await expect(links).toHaveText(items.map((item) => item.title));
+      expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute('href')))).toEqual(items.map(({ href }) => href));
+    }
+    await page.setViewportSize({ width: 360, height: 740 });
+    await expect(page.locator('footer')).toContainText(siteSettings('hu').footer_note);
+    for (const column of await page.getByTestId('footer-column').all()) await expect(column).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test('the support popup of the footer is fully on the screen', async ({ page }) => {
+    await page.route('https://ko-fi.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+    await page.goto('/hu/');
+    const button = page.locator('footer').getByRole('button', { name: pageData('support-us', 'hu').title });
+    for (const width of [768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await button.click();
+      await expect(page.locator('footer iframe')).toBeInViewport({ ratio: 0.99 });
+      await page.mouse.click(3, 3);
+      await expect(page.locator('footer iframe')).toHaveCount(0);
+    }
   });
 });

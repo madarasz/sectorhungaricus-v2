@@ -17,7 +17,7 @@ content_blocks:
         colour: red
         show_name: true
       - id: beginner
-        label: "Beginner evening"
+        label: "Beginner event"
         words: ["kezdő", "rookie"]
         colour: charcoal
         show_name: false
@@ -38,11 +38,10 @@ content_blocks:
         booking_source: bcp
         booking_search: "contrast"
     calendar_labels:
-      next_today: "Play Kill Team today"
-      next_tomorrow: "Play Kill Team tomorrow"
-      next_date: "Play Kill Team on {weekday}"
-      next_time: "at {time}"
-      next_place: "{type} at {place}."
+      date_below: "{month}, {weekday} {time}"
+      next_today: "{type}, Play Kill Team today"
+      next_tomorrow: "{type}, Play Kill Team tomorrow"
+      next_later: "{type}, Play Kill Team"
       open_until: "Open until {time}."
       no_events: "No dates at the moment"
       reserve: "Reserve a seat"
@@ -59,12 +58,15 @@ content_blocks:
   - type: text_block
     style: columns
     content: |-
-      ### Club Days, Beginner Events
+      ### Club Days
 
-      Our events are relaxed, welcoming, and open to players of all experience levels. These casual gatherings focus on fun games, learning, and building community connections without competitive pressure. Club days are open sessions where you can play Kill Team. Beginner events are for new players. If you need a team, we can lend you one. Please ask the organizers in advance. If you have any questions, contact us on the [\#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115) Discord channel.
+      Club days are open sessions where you can play Kill Team. They are relaxed, and players of all experience levels are welcome. The focus is on fun games and on the community, without competitive pressure.
 
-      - **Metagames**: We have an event every Monday. Club days and beginner events alternate, so each takes place every two weeks. Please reserve a seat in the [Metagames event calendar](https://www.metagames.hu/versenynaptar).
-      - **Contrast Phase**: Club days are every Thursday. Beginner events are every second Friday. Please reserve a seat on BCP. See the event description for details.
+      ### Beginner Events
+
+      Beginner events are for new players. You can learn the game in a relaxed group, without competitive pressure. If you need a team for a beginner event or a club day, we can lend you one. Please ask the organizers in advance.
+
+      ---
 
       ### Tournaments
 
@@ -73,4 +75,13 @@ content_blocks:
       ### Leagues
 
       Leagues feature the same competitive rules and structure as tournaments but you usually have 2-4 weeks to complete a match.
+
+      ---
+
+      ### Venues
+
+      - **Metagames**: We have an event every Monday. Club days and beginner events alternate, so each takes place every two weeks. Please reserve a seat in the [Metagames event calendar](https://www.metagames.hu/versenynaptar).
+      - **Contrast Phase**: Club days are every Thursday. Beginner events are every second Friday. Please reserve a seat on BCP. See the event description for details.
+
+      If you have any questions, contact us on the [\#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115) Discord channel.
 ---

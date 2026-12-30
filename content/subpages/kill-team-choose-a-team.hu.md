@@ -19,9 +19,9 @@ content_blocks:
       a_experience_pro: A legösszetettebb csapatokat kérem
       q_style: Milyen csapatot szeretnél?
       q_size: Hány figurával szeretnél játszani?
-      a_size_few: Néhány elit figurát
-      a_size_many: Sok figurát
-      a_size_horde: Egy egész hordát
+      a_size_few: Néhány elit figurával
+      a_size_many: Sok figurával
+      a_size_horde: Egy egész hordával
       q_boxes: Hány dobozt vagy hajlandó megvenni?
       a_boxes_one: Csak egy dobozt
       q_legal: Versenylegalitás

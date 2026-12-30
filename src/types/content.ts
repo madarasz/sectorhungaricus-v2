@@ -76,14 +76,13 @@ export interface CalendarVenue {
 }
 
 export interface EventCalendarLabels {
+  // Texts above and below the large day number. Can use {month}, {weekday} and {time}
+  date_above?: string
+  date_below: string
+  // Can use {type}
   next_today: string
   next_tomorrow: string
-  // Can use {weekday}
-  next_date: string
-  // Use {time}
-  next_time: string
-  // Use {type} and {place}
-  next_place: string
+  next_later: string
   // Use {time}
   open_until: string
   no_events: string

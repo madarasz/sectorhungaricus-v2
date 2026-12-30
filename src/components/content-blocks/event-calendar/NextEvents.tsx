@@ -29,18 +29,22 @@ export default function NextEvents({ data, title, linkLabel, count, locale }: Ne
             <li key={id} className="border-t-2 border-charcoal-light" data-testid="next-events-item" data-date={date} data-type={type?.id}>
               <Link
                 href={calendarHref}
-                className="group grid grid-cols-[6.5rem_minmax(0,1fr)] md:grid-cols-[10rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)_minmax(0,1.2fr)_11rem] items-baseline lg:items-center gap-x-4 lg:gap-x-6 gap-y-1 py-5 lg:py-6"
+                className="group grid grid-cols-[7.75rem_minmax(0,1fr)] md:grid-cols-[12rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center gap-x-4 lg:gap-x-6 py-5 lg:py-6"
               >
-                <time dateTime={date} className="font-display text-2xl lg:text-[clamp(1.75rem,2.6vw,2.5rem)] text-gold first-letter:uppercase whitespace-nowrap">
-                  {formatDate(date, locale, { month: 'short', day: 'numeric' })}
+                <time dateTime={date}>
+                  <span className="block font-display text-2xl leading-tight lg:text-[clamp(1.75rem,2.6vw,2.5rem)] text-gold first-letter:uppercase whitespace-nowrap">
+                    {formatDate(date, locale, { month: 'short', day: 'numeric' })}
+                  </span>
+                  <span className="block mt-1 text-[0.9375rem] md:text-base first-letter:uppercase">
+                    {[formatDate(date, locale, { weekday: 'long' }), time].filter(Boolean).join(' ')}
+                  </span>
                 </time>
-                <h3 className="text-xl lg:text-2xl leading-tight group-hover:underline underline-offset-4">
-                  {type ? (type.show_name ? `${type.label}: ${name}` : type.label) : name}
-                </h3>
-                <p className="col-start-2 lg:col-start-auto">{[place, address].filter(Boolean).join(', ')}</p>
-                <p className="col-start-2 lg:col-start-auto first-letter:uppercase">
-                  {[formatDate(date, locale, { weekday: 'long' }), time].filter(Boolean).join(', ')}
-                </p>
+                <div className="lg:contents">
+                  <h3 className="text-xl lg:text-2xl leading-tight group-hover:underline underline-offset-4">
+                    {type ? (type.show_name ? `${type.label}: ${name}` : type.label) : name}
+                  </h3>
+                  <p className="mt-1 lg:mt-0">{[place, address].filter(Boolean).join(', ')}</p>
+                </div>
               </Link>
             </li>
           ))}

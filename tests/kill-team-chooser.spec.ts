@@ -210,6 +210,27 @@ test.describe('Kill Team chooser', () => {
     await expect(detail.getByTestId('kt-detail-store-boxes')).toHaveCount(0);
   });
 
+  test('card tooltips are above the skill tag, and directly above the text without a tag', async ({ page }) => {
+    await page.goto(`${PAGE_URL}?legal=any`);
+    for (const tag of ['kt-beginner-tag', 'kt-pro-tag']) {
+      const card = page.locator('[data-testid^="kt-card-"][data-team]').filter({ has: page.getByTestId(tag) }).first();
+      const boxes = card.getByTestId('kt-card-boxes');
+      await boxes.hover();
+      const tooltip = (await boxes.getByTestId('kt-card-boxes-tooltip').boundingBox())!;
+      const tagBox = (await card.getByTestId(tag).boundingBox())!;
+      expect(tooltip.y + tooltip.height).toBeLessThanOrEqual(tagBox.y);
+    }
+
+    // The first visible card of a team with normal skill
+    const normalTeams = killTeams().filter((t) => t.skill === 'normal').map((t) => `[data-testid="kt-card-${t.slug}"]`);
+    const boxes = page.locator(normalTeams.join(', ')).first().getByTestId('kt-card-boxes');
+    await boxes.hover();
+    const gap = await boxes.getByTestId('kt-card-boxes-tooltip').evaluate((element) =>
+      (element as HTMLElement).offsetParent!.getBoundingClientRect().top - element.getBoundingClientRect().bottom);
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThan(10);
+  });
+
   test('card tooltip shows the store box names, or the boxes note without store boxes', async ({ page }) => {
     const storeTeam = findKillTeam('with legal until and store boxes', (t) => t.legal_until !== undefined && !!t.store_boxes?.length);
     const noteTeam = findKillTeam('with legal until, boxes note and without store boxes', (t) => t.legal_until !== undefined && !!t.boxes_note && !t.store_boxes?.length);
@@ -460,8 +481,9 @@ test.describe('Kill Team chooser', () => {
     const styles = page.getByTestId('kt-detail').getByTestId('kt-detail-styles');
     await expect(styles.getByRole('button')).toHaveText(chooserStyleLabels('en', styleTeam.style));
     const description = styles.getByTestId('kt-style-description');
-    await expect(description).toBeHidden();
+    await expect(description).toBeEmpty();
 
+    const height = (await styles.boundingBox())!.height;
     const first = styles.getByTestId(`kt-style-${firstStyle}`);
     await first.click();
     await expect(first).toHaveAttribute('aria-pressed', 'true');
@@ -476,7 +498,20 @@ test.describe('Kill Team chooser', () => {
     await first.click();
     await expect(first).toHaveAttribute('aria-pressed', 'false');
     await page.getByTestId('kt-detail-name').hover();
-    await expect(description).toBeHidden();
+    await expect(description).toBeEmpty();
+
+    // Each description fits in the reserved space, so the text below does not move
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await first.click();
+      const heights = new Set<number>();
+      for (const pill of await styles.getByRole('button').all()) {
+        await pill.click();
+        heights.add((await styles.boundingBox())!.height);
+      }
+      expect(heights.size, `width ${width}`).toBe(1);
+      if (width === 1280) expect([...heights]).toEqual([height]);
+    }
   });
 
   test('language switch keeps the answers and the selected team', async ({ page }) => {

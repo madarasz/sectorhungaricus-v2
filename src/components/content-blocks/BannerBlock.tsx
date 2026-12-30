@@ -49,7 +49,7 @@ export default function BannerBlock({ block }: BannerBlockProps) {
         <div className="page-width banner-hero">
           <h1>{title}</h1>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo/logo-cream.svg" alt={SITE_NAME} width={1334} height={1212} className="banner-logo" />
+          <div className="banner-logo"><img src="/images/logo/logo-cream.svg" alt={SITE_NAME} width={1334} height={1212} /></div>
           {text}
           {links}
           {pictures}

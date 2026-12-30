@@ -100,6 +100,12 @@
     min-height: 2.75rem;
   }
 
+  @media (min-width: 64rem) {
+    .footer-link {
+      min-height: 2.25rem;
+    }
+  }
+
   .footer-link:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -184,6 +190,23 @@ body {
   font-size: 1.5rem;
 }
 
+/* Two columns fit: the third group uses the full width, with its list items next to each other */
+@container (min-width: 35rem) and (max-width: 53.99rem) {
+  .text-columns-grouped > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .text-columns-grouped > :last-child ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+
+  .text-columns-grouped > :last-child li + li {
+    margin-top: 0;
+  }
+}
+
 .prose-intro {
   font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
 }
@@ -204,11 +227,18 @@ body {
 
 .banner-logo {
   grid-area: logo;
-  align-self: center;
-  width: 112%;
-  max-width: none;
-  height: auto;
-  margin-left: -6%;
+  position: relative;
+}
+
+/* The box is as high as the title. The logo stays inside it, also after the rotation. */
+.banner-logo img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  height: 90%;
+  object-fit: contain;
 }
 
 .banner-text {
@@ -229,7 +259,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
+  gap: 1rem;
 }
 
 .banner-button,
@@ -266,19 +296,37 @@ body {
   text-decoration: none;
 }
 
-/* Banner without the logo: a row of images that the lower edge crops, and the right edge on a phone */
+/* Banner without the logo: a row of images that the lower edge crops.
+   A narrow screen shows fewer images. An image that the right edge crops looks like a list that can scroll. */
 .banner-images {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.5rem;
-  min-width: 58rem;
-  margin: 1.5rem -1.5rem -2.5rem;
+  margin: 1.5rem 0 -2.5rem;
 }
 
 .banner-images img {
   flex: 1 1 0;
   min-width: 0;
+}
+
+@media (max-width: 35.99rem) {
+  .banner-images img:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .banner-images img:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .banner-images img:nth-child(n + 5) {
+    display: none;
+  }
 }
 
 .banner-hero .banner-images {
@@ -288,24 +336,22 @@ body {
   gap: 0;
 }
 
+@media (min-width: 48rem) {
+  .banner-buttons {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+}
+
 @media (min-width: 64rem) {
   .banner-hero {
-    grid-template: "title art" auto "text art" auto "buttons art" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template: "title logo" auto "text images" auto "buttons images" 1fr / minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.75rem 1.5rem;
-    padding-block: 1rem 0;
+    padding-block: 2.5rem 0;
   }
 
   .banner-hero h1 {
-    padding-top: 2.5rem;
     font-size: clamp(3rem, 5.4vw, 5.5rem);
-  }
-
-  .banner-logo {
-    grid-area: art;
-    align-self: start;
-    justify-self: center;
-    width: min(90%, 38rem);
-    margin: 1.25rem 0 3.5rem;
   }
 
   .banner-hero .banner-buttons {
@@ -313,12 +359,20 @@ body {
     padding-bottom: 4rem;
   }
 
-  .banner-buttons {
-    flex-flow: row wrap;
-    align-items: center;
-    gap: 1rem;
+  .banner-images {
+    margin: 3rem -1.5rem -2.5rem;
   }
 
+  .banner-hero .banner-images {
+    align-self: end;
+    justify-self: center;
+    width: 60%;
+    margin: 0;
+    gap: 8%;
+  }
+}
+
+@media (min-width: 80rem) {
   .banner-button,
   .banner-link {
     font-size: 1.25rem;
@@ -326,19 +380,6 @@ body {
 
   .banner-button {
     padding: 1.25rem 2.25rem;
-  }
-
-  .banner-images {
-    margin-top: 3rem;
-  }
-
-  .banner-hero .banner-images {
-    grid-area: art;
-    align-self: end;
-    justify-self: end;
-    width: 60%;
-    margin: 0;
-    gap: 8%;
   }
 }
 
@@ -355,7 +396,7 @@ body {
   clip-path: polygon(2% 0, 45% 4%, 80% 0, 100% 5%, 97% 55%, 100% 97%, 64% 95%, 30% 100%, 0 95%, 3% 40%);
 }
 
-.sticker-style .banner-logo,
+.sticker-style .banner-logo img,
 .sticker-style .sticker-tilt {
   rotate: -5deg;
 }

@@ -79,6 +79,7 @@ export default function TeamCard({ team, labels, factionNames, selected, onSelec
       aria-pressed={selected}
       className={`group flex flex-col min-w-0 text-left bg-white text-charcoal cursor-pointer ring-gold hover:ring-3 ${selected ? 'ring-3' : ''}`}
       data-team={team.slug}
+      data-skill-tag={team.skill !== 'normal' || undefined}
       data-testid={`kt-card-${team.slug}`}
     >
       <TeamImage team={team} context="thumbnail" sizes="(max-width: 767px) 50vw, 240px" className="aspect-[6/5]" catalogFrameClassName="-inset-y-[3%] inset-x-0 bg-white [&>img]:object-contain">

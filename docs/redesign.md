@@ -35,7 +35,11 @@ Sections, from top to bottom:
 3. "Which team are you?": link to Choose a Kill Team.
 4. "What is Kill Team?" and "Painting": two image links.
 
-On a phone, the logo is small and at the right of the title. The two miniatures are at the right of the two buttons. The gold area thus stays short.
+The logo is never higher than the title. On a phone, the logo is small and at the right of the title. The two miniatures are at the right of the two buttons. The gold area thus stays short.
+
+The red area shows two miniatures on a phone, up to four on a tablet and all of them on desktop. The side of the screen never crops a miniature.
+
+The footer of all pages lists all subpages of each topic, and the links to Calendar, About, Support and Discord. On a phone, the footer shows only the logo and the note, because the phone menu has the links.
 
 Only this page uses the jagged sticker style. The class `sticker-style` around the page switches it on, so the same blocks on another page have straight edges.
 
@@ -51,7 +55,7 @@ The cut-out images are ready: `public/uploads/cutout-<team>.webp`, 27 teams, tra
 - The strip shows the next 8 events after the event at the top. "Show more dates" adds the next 8. A tablet shows them in rows of 4. Gold is a club day, charcoal is a beginner event, red is a tournament. The type is also written on each day.
 - Each day has a "Reserve a seat" link. If the booking is not open yet, the day shows "Booking opens later" (see section 5).
 - The List/Month switch is visible from the `xl` breakpoint (1280 px). The URL keeps the state: `?view=month`. Smaller screens always show the list.
-- "Event highlights" shows the events from the CMS.
+- "Event highlights" shows the events from the CMS: the name of the event in large text, then the date and the city.
 
 ### Choose a Kill Team
 
@@ -129,7 +133,7 @@ All texts of a block come from the CMS. The code has no default texts and no loc
 
 - A gallery has the new field "Product photos". It shows the whole photo on a white card with its caption.
 - The style `highlight` replaces `bordered`. It is a charcoal panel.
-- With the style `columns`, each `###` heading starts a new column on desktop. On a phone, the columns are below each other. One text field replaces two, and three columns are possible.
+- With the style `columns`, each `###` heading starts a new column on desktop. On a phone, the columns are below each other. If three columns do not fit, the third one is below the second one. To put more than one heading in a column, separate the columns with horizontal lines (`---`). Then the third column uses the full width on a tablet. The Calendar page uses this: Club Days and Beginner Events, Tournaments and Leagues, Venues. One text field replaces two, and three columns are possible.
 - `page_reference_block` asks the editor for a file path of the code. It also loads the content only in the browser. The two new blocks remove both problems.
 
 ### New blocks
