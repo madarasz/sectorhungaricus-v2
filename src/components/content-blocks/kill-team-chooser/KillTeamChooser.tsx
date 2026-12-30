@@ -186,7 +186,7 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
         <QuestionFilters columns={questionColumns} answers={answers} onAnswer={toggleAnswer} onFaction={toggleFaction} onSub={toggleSub} onStyle={toggleStyle} />
       </FilterSheet>
 
-      <div className="flex justify-end my-4 font-poppins text-sm" data-testid="kt-result-bar">
+      <div className="flex justify-end my-4 text-sm" data-testid="kt-result-bar">
         {hasAnswers && (
           <button
             type="button"
@@ -206,7 +206,7 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
           {detail}
           {classifiedTeams.map(renderCard)}
           {declassifiedTeams.length > 0 && (
-            <div className="col-span-full flex items-center gap-4 mt-4 font-poppins text-sm" data-testid="kt-declassified-separator">
+            <div className="col-span-full flex items-center gap-4 mt-4 text-sm" data-testid="kt-declassified-separator">
               <hr className="flex-1 border-current opacity-30" />
               <span>{labels.declassified_separator}</span>
               <hr className="flex-1 border-current opacity-30" />
@@ -217,13 +217,13 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
       ) : (
         <div className="flex flex-col gap-4">
           {detail}
-          <p className="font-poppins rounded-xl border border-dashed p-6 text-center" data-testid="kt-empty">
+          <p className="rounded-xl border border-dashed p-6 text-center" data-testid="kt-empty">
             {labels.empty_state}
           </p>
         </div>
       )}
 
-      <p className="mt-4 font-poppins text-sm" aria-live="polite" data-testid="kt-result-count">{resultCount}</p>
+      <p className="mt-4 text-sm" aria-live="polite" data-testid="kt-result-count">{resultCount}</p>
     </div>
   )
 }

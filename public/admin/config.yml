@@ -19,7 +19,7 @@ i18n:
 
 collections:
   - name: "games"
-    label: "Games"
+    label: "Topics"
     folder: "content/games"
     create: true
     slug: "{{slug}}"
@@ -43,6 +43,18 @@ collections:
       - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
       - {label: "Hero", name: "hero", widget: "markdown", i18n: true, required: false}
       - {label: "Body", name: "body", widget: "markdown", i18n: true}
+
+  - name: "settings"
+    label: "Settings"
+    folder: "content/settings"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "menu_label"
+    i18n: true
+    fields:
+      - {label: "Menu label", name: "menu_label", widget: "string", i18n: true, hint: "Name of the main menu for screen readers and the menu button on phones."}
+      - {label: "Footer note", name: "footer_note", widget: "string", i18n: true}
 
   - name: "galleries"
     label: "Galleries"
@@ -209,7 +221,7 @@ collections:
       - {label: "Hide from menu", name: "hide-from-menu", widget: "boolean", default: false, required: false, i18n: "duplicate", hint: "Do not show the page in the subpage menu. The page stays available by its URL."}
       - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
       - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
-      - label: "Game"
+      - label: "Topic"
         name: "game"
         widget: "relation"
         collection: "games"

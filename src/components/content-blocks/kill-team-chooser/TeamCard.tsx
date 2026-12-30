@@ -40,7 +40,7 @@ export function SkillTag({ skill, labels }: { skill: KillTeam['skill']; labels: 
 type SpecialBoxType = Exclude<KillTeamBoxType, 'kill-team'>
 
 export const BOX_TYPE_STYLES: Record<SpecialBoxType, { icon: typeof faBan; badgeClassName: string; noteClassName: string }> = {
-  wh40k: { icon: faCubes, badgeClassName: 'bg-[#1A1251] text-[#EAE9E9]', noteClassName: 'bg-[#E2E0F0] text-[#1A1251]' },
+  wh40k: { icon: faCubes, badgeClassName: 'bg-[#211F1F] text-[#F4F1E9]', noteClassName: 'bg-[#EFE9DA] text-[#211F1F]' },
   discontinued: { icon: faBan, badgeClassName: 'bg-red-800 text-white', noteClassName: 'bg-red-100 text-red-900' },
 }
 
@@ -90,9 +90,9 @@ export default function TeamCard({ team, labels, factionNames, selected, onSelec
         )}
       </TeamImage>
 
-      <div className="relative flex-1 flex flex-col p-[0.75em] font-poppins">
+      <div className="relative flex-1 flex flex-col p-[0.75em]">
         <div className="flex items-start gap-2">
-          <h3 className="flex-1 min-w-0 font-namdhinggo text-base md:text-lg font-semibold leading-tight" data-testid="kt-card-name">
+          <h3 className="flex-1 min-w-0 font-display text-base md:text-lg font-semibold leading-tight" data-testid="kt-card-name">
             {team.name}
           </h3>
           {mainFactions.map((faction) => (

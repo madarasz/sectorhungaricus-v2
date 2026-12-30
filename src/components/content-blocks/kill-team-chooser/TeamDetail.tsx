@@ -25,9 +25,9 @@ const TIER_COLORS: Record<KillTeamTier, string> = {
   S: 'bg-red-300',
   A: 'bg-orange-300',
   B: 'bg-yellow-200',
-  C: 'bg-purple-300',
-  D: 'bg-[#B9B4DA]',
-  E: 'bg-[#E2E0F0]',
+  C: 'bg-lime-200',
+  D: 'bg-[#DDD3BA]',
+  E: 'bg-[#EFE9DA]',
 }
 
 const LEGALITY_STYLES: Record<Legality, string> = {
@@ -82,7 +82,7 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
         ref={panelRef}
         role="dialog"
         aria-labelledby="kt-detail-title"
-        className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-[var(--card-background)] text-[var(--card-text)] font-poppins shadow-[0_-4px_24px_var(--card-shadow)] motion-safe:animate-[kt-sheet-in_200ms_ease-out] xl:motion-safe:animate-none xl:static xl:z-auto xl:col-span-full xl:max-h-none xl:overflow-hidden xl:rounded-2xl xl:outline-3 xl:outline-offset-[0.375rem] xl:outline-[var(--hero-secondary-background)] xl:m-[0.5625rem] xl:scroll-mt-4 xl:shadow-[0_8px_24px_var(--card-shadow)]"
+        className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-[var(--card-background)] text-[var(--card-text)] shadow-[0_-4px_24px_var(--card-shadow)] motion-safe:animate-[kt-sheet-in_200ms_ease-out] xl:motion-safe:animate-none xl:static xl:z-auto xl:col-span-full xl:max-h-none xl:overflow-hidden xl:rounded-2xl xl:outline-3 xl:outline-offset-[0.375rem] xl:outline-[var(--hero-secondary-background)] xl:m-[0.5625rem] xl:scroll-mt-4 xl:shadow-[0_8px_24px_var(--card-shadow)]"
         data-testid="kt-detail"
       >
         <TeamImage team={team} context="mobile" sizes="(max-width: 1279px) 100vw, 75vw" className="aspect-[21/9] xl:aspect-[2/1]" imageClassName="object-top" catalogFrameClassName="top-0 bottom-0 -inset-x-[3.5%] -mt-[3.5%] xl:mt-0 xl:inset-x-0 xl:-inset-y-[3%] xl:bg-white xl:[&>img]:object-contain"
@@ -108,7 +108,7 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
         <div className="p-4 md:p-5 xl:p-6 xl:grid xl:grid-cols-2 xl:gap-x-8 xl:content-start">
           <StylePills key={team.slug} style={team.style} styles={labels.styles} label={labels.styles_label}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h2 id="kt-detail-title" className="font-namdhinggo text-xl md:text-2xl font-semibold leading-tight" data-testid="kt-detail-name">
+              <h2 id="kt-detail-title" className="font-display text-xl md:text-2xl font-semibold leading-tight" data-testid="kt-detail-name">
                 {team.name}
               </h2>
               <ul className="flex flex-wrap gap-1.5" data-testid="kt-detail-factions">
@@ -163,7 +163,7 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
                   <FontAwesomeIcon icon={faTrophy} className="w-4 h-4" aria-hidden="true" />
                   <dt className="opacity-80">{labels.tier_label}</dt>
                   <dd className="text-right">
-                    <span className={`inline-flex items-center justify-center min-w-8 h-8 rounded-md font-namdhinggo text-lg font-semibold text-[#1A1251] ${TIER_COLORS[team.tier]}`} data-testid="kt-detail-tier">
+                    <span className={`inline-flex items-center justify-center min-w-8 h-8 rounded-md font-display text-lg font-semibold text-[#211F1F] ${TIER_COLORS[team.tier]}`} data-testid="kt-detail-tier">
                       {team.tier}
                     </span>
                   </dd>

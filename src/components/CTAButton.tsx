@@ -15,7 +15,7 @@ export default function CTAButton({ href, icon, text, variant }: CTAButtonProps)
   return (
     <Link
       href={href}
-      className={`flex items-center mx-auto justify-center rounded-[10px] px-4 py-3 md:px-6 md:py-4 transition-all duration-300 hover:opacity-90 w-[13rem] ${
+      className={`flex items-center mx-auto justify-center px-4 py-3 md:px-6 md:py-4 transition-all duration-300 hover:opacity-90 w-[13rem] ${
         isSecondary ? 'border-3' : ''
       }`}
       style={{
@@ -32,7 +32,7 @@ export default function CTAButton({ href, icon, text, variant }: CTAButtonProps)
         }}
       />
       <span
-        className="font-poppins font-medium text-[16px] md:text-[20px] leading-[24px] md:leading-[30px]"
+        className="font-medium text-[16px] md:text-[20px] leading-[24px] md:leading-[30px]"
         style={{
           color: isSecondary ? 'var(--button-secondary-text)' : 'var(--button-primary-text)'
         }}

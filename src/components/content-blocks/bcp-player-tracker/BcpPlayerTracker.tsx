@@ -87,7 +87,7 @@ export default function BcpPlayerTracker({ block, locale }: BcpPlayerTrackerProp
     : null
 
   return (
-    <div className="my-6 font-poppins" data-testid="bcp-tracker">
+    <div className="my-6" data-testid="bcp-tracker">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
         <p className="text-sm opacity-75 min-h-5" data-testid="bcp-last-updated">
           {updatedAt && labels.last_updated.replace('{time}', updatedAt)}

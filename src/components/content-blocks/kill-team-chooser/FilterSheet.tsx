@@ -55,7 +55,7 @@ export default function FilterSheet({ buttonLabel, closeLabel, resetLabel, showR
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="kt-filter-sheet"
-        className="md:hidden flex items-center justify-center gap-2 w-full min-h-11 mb-4 px-4 rounded-xl hero-colors font-poppins text-sm font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-secondary-background)]"
+        className="md:hidden flex items-center justify-center gap-2 w-full min-h-11 mb-4 px-4 rounded-xl hero-colors text-sm font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-secondary-background)]"
         data-testid="kt-filters-open"
       >
         <FontAwesomeIcon icon={faSliders} className="w-4 h-4" aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function FilterSheet({ buttonLabel, closeLabel, resetLabel, showR
         className={`${open ? 'flex' : 'hidden'} fixed inset-x-0 bottom-0 z-50 max-h-[85vh] flex-col rounded-t-2xl hero-colors shadow-[0_-4px_24px_var(--card-shadow)] motion-safe:animate-[kt-sheet-in_200ms_ease-out] md:flex md:static md:z-auto md:max-h-none md:rounded-none md:bg-transparent md:shadow-none md:motion-safe:animate-none`}
         data-testid="kt-filter-sheet"
       >
-        <div className="md:hidden flex items-center justify-between gap-4 pl-4 pr-2 pt-2 font-poppins">
+        <div className="md:hidden flex items-center justify-between gap-4 pl-4 pr-2 pt-2">
           <h2 id="kt-filter-sheet-title" className="text-base font-semibold">{buttonLabel}</h2>
           <button
             ref={closeRef}
@@ -93,7 +93,7 @@ export default function FilterSheet({ buttonLabel, closeLabel, resetLabel, showR
 
         <div className="min-h-0 overflow-y-auto overscroll-contain md:overflow-visible">{children}</div>
 
-        <div className="md:hidden flex items-center gap-3 p-4 border-t border-[var(--hero-text)]/20 font-poppins text-sm">
+        <div className="md:hidden flex items-center gap-3 p-4 border-t border-[var(--hero-text)]/20 text-sm">
           {activeCount > 0 && (
             <button
               type="button"

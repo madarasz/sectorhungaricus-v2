@@ -27,8 +27,9 @@ This is a **static Next.js site** using **static export** (`output: 'export'`) w
 ### Content Architecture
 The site the following content collections managed through the CMS:
 
-1. **Games** (`content/games/`) - Gaming information with multilingual support
+1. **Topics** (`content/games/`) - Topics of the main menu (Kill Team, Painting) with multilingual support
 2. **Pages** (`content/pages/`) - General site pages
+3. **Settings** (`content/settings/`) - Texts that all pages show (menu label, footer note)
 
 ### Multilingual Content System
 - **Structure**: Multiple files approach (`game-name.en.md`, `game-name.hu.md`)

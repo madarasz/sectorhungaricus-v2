@@ -7,7 +7,7 @@ interface TextBlockProps {
 
 const STYLE_CLASSES: Record<NonNullable<ContentBlock['style']>, string> = {
   normal: 'prose max-w-none',
-  bordered: 'prose max-w-none p-6 border-10 border-indigo-950 rounded-lg',
+  bordered: 'prose max-w-none p-6 border-10 border-charcoal rounded-lg',
   'small-print': 'prose max-w-none text-sm italic text-gray-500',
 }
 

@@ -1,121 +1,137 @@
 @import "tailwindcss";
 
 :root {
-  /* Light theme (default) */
-  --background: #EAE9E9;
-  --foreground: #1A1A1A;
-  --navigation-background: #EAE9E9;
-  --navigation-text: #1A1A1A;
-  --hero-background: #1A1251;
-  --hero-secondary-background: #4D448E;
-  --hero-text: #EAE9E9;
-  --button-primary: #EAE9E9;
-  --button-primary-text: #1A1A1A;
-  --button-secondary: transparent;
-  --button-secondary-text: #EAE9E9;
-  --button-border: #EAE9E9;
-  --card-background: #DFDFDF;
-  --card-text: #1A1A1A;
-  --card-title: #EAE9E9;
-  --card-icon: #1A1A1A;
-  --card-shadow: rgba(0, 0, 0, 0.25);
-  --language-switch-background: #D1D5DB;
-  --language-switch-active: #FFFFFF;
-  --language-switch-active-text: #1A1A1A;
-  --language-switch-inactive: transparent;
-  --language-switch-inactive-text: #6B7280;
-  --text: #1A1A1A;
-  --font-namdhinggo-fallback: "Namdhinggo", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-poppins-fallback: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-}
+  /* Brand colours, see branding/README.md */
+  --gold: #E5A922;
+  --charcoal: #211F1F;
+  --charcoal-light: #4A4646;
+  --red: #C4161C;
+  --cream: #F4F1E9;
 
-:root.dark {
-  /* Dark theme */
-  --background: #1A1A1A;
-  --foreground: #EAE9E9;
-  --navigation-background: #1A1A1A;
-  --navigation-text: #EAE9E9;
-  --hero-background: #1A1251;
-  --hero-secondary-background: #4D448E;
-  --hero-text: #EAE9E9;
-  --button-primary: #EAE9E9;
-  --button-primary-text: #1A1A1A;
+  --background: var(--cream);
+  --foreground: var(--charcoal);
+  --text: var(--charcoal);
+  --hero-background: var(--charcoal);
+  --hero-secondary-background: var(--charcoal-light);
+  --hero-text: var(--cream);
+  --button-primary: var(--charcoal);
+  --button-primary-text: var(--cream);
   --button-secondary: transparent;
-  --button-secondary-text: #EAE9E9;
-  --button-border: #EAE9E9;
-  --card-background: #DFDFDF;
-  --card-text: #1A1251;
-  --card-title: #EAE9E9;
-  --card-icon: #1A1A1A;
-  --card-shadow: rgba(0, 0, 0, 0.5);
-  --language-switch-background: #374151;
-  --language-switch-active: #1F2937;
-  --language-switch-active-text: #EDEDED;
-  --language-switch-inactive: transparent;
-  --language-switch-inactive-text: #9CA3AF;
-  --text: #EAE9E9;
-  --font-namdhinggo-fallback: "Namdhinggo", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-poppins-fallback: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --button-secondary-text: var(--charcoal);
+  --button-border: var(--charcoal);
+  --card-background: #FFFFFF;
+  --card-text: var(--charcoal);
+  --card-title: var(--cream);
+  --card-icon: var(--charcoal);
+  --card-shadow: transparent;
+
+  /* Space at the sides of the page */
+  --page-padding: clamp(1.25rem, 5vw, 5rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
-  --font-poppins: var(--font-poppins);
-  --font-namdhinggo: var(--font-namdhinggo);
-  --font-montserrat-subrayada: var(--font-montserrat-subrayada);
+  --color-gold: var(--gold);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-red: var(--red);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-golos), Arial, sans-serif;
+  --font-display: var(--font-russo), "Arial Black", sans-serif;
+
+  /* Square corners. Chips use rounded-full */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
 }
 
-.font-poppins {
-  font-family: var(--font-poppins-fallback);
+@layer base {
+  html {
+    /* Russo One has one weight, Golos Text has 400 to 600 */
+    font-synthesis-weight: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-russo), "Arial Black", sans-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
 }
 
-.font-light {
-  font-weight: 300;
-}
+@layer components {
+  .page-width {
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: var(--page-padding);
+  }
 
-.font-normal {
-  font-weight: 400;
-}
+  .page-title {
+    font-size: clamp(2.375rem, 4.4vw, 3.875rem);
+    line-height: 1.02;
+  }
 
-.font-medium {
-  font-weight: 500;
-}
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
 
-.font-semibold {
-  font-weight: 600;
-}
+  .nav-item:hover,
+  .nav-item[aria-current],
+  .nav-item[aria-expanded="true"] {
+    box-shadow: inset 0 -4px 0 currentColor;
+  }
 
-.font-bold {
-  font-weight: 700;
-}
+  .menu-item {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 500;
+  }
 
-.font-montserrat-subrayada {
-  font-family: var(--font-montserrat-subrayada), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-}
+  .menu-item:hover {
+    background: var(--charcoal-light);
+  }
 
-.font-namdhinggo {
-  font-family: var(--font-namdhinggo-fallback);
+  .menu-item[aria-current] {
+    background: var(--gold);
+    color: var(--charcoal);
+    font-weight: 600;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .footer-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .hero-section {
-  background: var(--hero-background);
-  color: var(--hero-text);
+  background: var(--gold);
+  color: var(--charcoal);
   text-align: center;
   margin-inline: auto;
 }
 
 .hero-section h1 {
-  font-family: var(--font-namdhinggo-fallback);
-  font-weight: 600;
   margin-inline: auto;
 }
 
 .hero-section div {
-  font-family: var(--font-poppins-fallback);
-  font-weight: 300;
   margin-inline: auto;
 }
 
@@ -123,7 +139,7 @@
   font-weight: 600;
 }
 
-.hero-section a {
+.hero-section p a {
   text-decoration: underline;
   font-weight: 500;
 }
@@ -133,27 +149,9 @@
   color: var(--hero-text);
 }
 
-.hero-secondary-colors {
-  background: var(--hero-secondary-background);
-  color: var(--hero-secondary-text);
-}
-
-.responsive-padding {
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-@media (min-width: 380px) {
-  .responsive-padding {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Kill Team chooser bottom sheet */
@@ -162,20 +160,13 @@ body {
   to { transform: translateY(0); }
 }
 
-/* Theme transitions - only active after initial theme is set */
-.theme-transitions-enabled * {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease;
-}
-
 /* Calendar page markdown content styling */
 .prose h3 {
-  font-family: var(--font-poppins-fallback);
   font-size: 1.5rem;
   font-weight: 600;
   margin-top: 2rem;
   margin-bottom: 1rem;
   line-height: 1.3;
-  transition: color 0.3s ease;
 }
 
 .prose h3:first-child {
@@ -183,13 +174,11 @@ body {
 }
 
 .prose h4 {
-  font-family: var(--font-poppins-fallback);
   font-size: 1.25rem;
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
   line-height: 1.4;
-  transition: color 0.3s ease;
 }
 
 .prose h4:first-child {
@@ -197,13 +186,11 @@ body {
 }
 
 .prose h5 {
-  font-family: var(--font-poppins-fallback);
   font-size: 1rem;
   font-weight: 600;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
   line-height: 1.2;
-  transition: color 0.3s ease;
 }
 
 .prose h5:first-child {
@@ -211,33 +198,21 @@ body {
 }
 
 .prose a {
-  font-family: var(--font-poppins-fallback);
-  color: #3B82F6;
+  color: inherit;
   text-decoration: underline;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  text-underline-offset: 3px;
+  font-weight: 600;
 }
 
 .prose a:hover {
-  color: #2563EB;
   text-decoration: none;
 }
 
-:root.dark .prose a {
-  color: #60A5FA;
-}
-
-:root.dark .prose a:hover {
-  color: #93C5FD;
-}
-
 .prose ul {
-  font-family: var(--font-poppins-fallback);
   margin-top: 1rem;
   margin-bottom: 1rem;
   padding-left: 1.5rem;
   list-style-type: disc;
-  transition: color 0.3s ease;
 }
 
 .prose li {
@@ -250,17 +225,20 @@ body {
   color: inherit;
 }
 
+.prose p,
+.prose li {
+  max-width: 75ch;
+}
+
 .prose p {
-  font-family: var(--font-poppins-fallback);
   line-height: 1.6;
   margin-bottom: 1rem;
-  transition: color 0.3s ease;
 }
 
 .prose blockquote {
-  background: #f9f9f9;
-  color: #1A1A1A;
-  border-left: 10px solid #ccc;
+  background: #FFFFFF;
+  color: var(--charcoal);
+  border-left: 10px solid var(--gold);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
   font-size: 0.7rem;

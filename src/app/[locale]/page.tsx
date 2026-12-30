@@ -60,8 +60,8 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <div style={{backgroundColor: 'var(--background)', minHeight: '100vh'}} className="overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative" style={{backgroundColor: 'var(--hero-background)'}}>
-        <div className="w-full max-w-[1440px] relative responsive-padding min-h-[22rem] flex flex-col hero-section">
+      <section className="relative" style={{backgroundColor: 'var(--gold)'}}>
+        <div className="w-full max-w-[1440px] relative px-(--page-padding) min-h-[22rem] flex flex-col hero-section">
           <div>
             {/* Welcome Title */}
             <h1 className="max-w-[50rem] pt-[1rem] lg:pt-[3rem] text-[2rem] md:text-[2.5rem] xl:text-[3rem]">
@@ -77,7 +77,7 @@ export default async function HomePage({ params }: HomePageProps) {
           
           <div className="flex-1 flex items-center">
             {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 md:gap-[5rem] w-full max-w-[34rem] py-2 md:py-0">
+            <div className="flex flex-col sm:flex-row gap-4 md:gap-[5rem] w-full max-w-[34rem] py-6">
             <CTAButton 
               href={`/${locale}/calendar`}
               icon={faCalendarDays}
@@ -108,7 +108,7 @@ export default async function HomePage({ params }: HomePageProps) {
               const soonText = locale === 'hu' ? 'Nemsokára' : 'Soon'
               
               const CardContent = () => (
-                <div className={`w-full h-full rounded-[15px] relative overflow-hidden transition-transform ${hasSubpages ? 'hover:scale-105 cursor-pointer' : 'cursor-default'}`} 
+                <div className={`w-full h-full relative overflow-hidden transition-transform ${hasSubpages ? 'hover:scale-105 cursor-pointer' : 'cursor-default'}`} 
                      style={{
                        backgroundColor: 'var(--card-background)',
                        boxShadow: `4px 4px 5px 2px var(--card-shadow)`
@@ -116,11 +116,11 @@ export default async function HomePage({ params }: HomePageProps) {
                   {/* Background Image */}
                   {game.data.featuredImage ? (
                     <div 
-                      className={`w-full h-full md:h-[269px] rounded-t-[15px] bg-cover bg-center ${!hasSubpages ? 'grayscale opacity-60' : ''}`}
+                      className={`w-full h-full md:h-[269px] bg-cover bg-center ${!hasSubpages ? 'grayscale opacity-60' : ''}`}
                       style={{backgroundImage: `url(${game.data.featuredImage})`}}
                     />
                   ) : (
-                    <div className={`w-full h-[180px] md:h-[269px] rounded-t-[15px] bg-gradient-to-b from-gray-400 to-gray-600 ${!hasSubpages ? 'opacity-60' : ''}`} />
+                    <div className={`w-full h-[180px] md:h-[269px] bg-gradient-to-b from-gray-400 to-gray-600 ${!hasSubpages ? 'opacity-60' : ''}`} />
                   )}
                   
                   {/* Soon Banner for games without subpages */}
@@ -135,11 +135,11 @@ export default async function HomePage({ params }: HomePageProps) {
                   {/* Content - Mobile: centered title only, Desktop: positioned title + description */}
                   <div className="absolute inset-0 flex items-center justify-center md:block md:left-[19px] md:top-[225px]">
                     <div className="text-center md:text-left">
-                      <h3 className="font-poppins font-semibold text-[3.5rem] md:text-[2.25rem] drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] md:leading-[45px] mb-0 md:mb-2 px-4 md:px-0" 
+                      <h3 className="font-semibold text-[3.5rem] md:text-[2.25rem] drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] md:leading-[45px] mb-0 md:mb-2 px-4 md:px-0" 
                           style={{color: 'var(--card-title)'}}>
                         {game.data.title}
                       </h3>
-                      <p className="hidden md:block font-poppins font-normal text-[16px] leading-[24px] w-[312px]" 
+                      <p className="hidden md:block font-normal text-[16px] leading-[24px] w-[312px]" 
                          style={{color: 'var(--card-text)'}}>
                         {game.data.description}
                       </p>

@@ -21,13 +21,10 @@ test.describe('Responsive Design Tests', () => {
     await page.setViewportSize(breakpoints.mobile);
     await page.goto('/hu/');
 
-    const nav = page.locator('nav').first();
-    await expect(nav).toBeVisible();
+    await expect(page.getByTestId('mobile-menu-button')).toBeVisible();
 
-    // Mobile language switcher should show single active language
-    const mobileLanguageButton = page.locator('[data-testid="mobile-language-switch"]');
-    await expect(mobileLanguageButton).toBeVisible();
-    await expect(mobileLanguageButton).toHaveText('HU');
+    // One button that opens the other language
+    await expect(page.getByTestId('mobile-language-switch')).toHaveText('EN');
 
     await expectNoOverflow(page);
   });
@@ -36,18 +33,10 @@ test.describe('Responsive Design Tests', () => {
     await page.setViewportSize(breakpoints.tablet);
     await page.goto('/hu/');
 
-    // Calendar should show as icon + text on tablet (md+)
-    const navCalendarIcon = page.locator('nav [data-icon="calendar-days"]').first();
-    await expect(navCalendarIcon).toBeVisible();
-    const navCalendarText = page.locator('nav').getByText(pageData('calendar', 'hu').title).first();
-    await expect(navCalendarText).toBeVisible();
-
-    // Support Us should be hidden on tablet
-    const supportUs = page.locator('nav').getByText(pageData('support-us', 'hu').title);
-    await expect(supportUs).toBeHidden();
-
-    // Full language switcher should be visible
-    await expect(page.locator('[data-testid="desktop-language-switch"]')).toBeVisible();
+    // Tablets have the same menu button as phones
+    await expect(page.getByTestId('mobile-menu-button')).toBeVisible();
+    await expect(page.getByTestId('main-nav')).toBeHidden();
+    await expect(page.getByTestId('desktop-language-switch')).toBeHidden();
 
     await expectNoOverflow(page);
   });

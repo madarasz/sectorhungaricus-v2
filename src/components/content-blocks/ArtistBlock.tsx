@@ -43,7 +43,7 @@ export default function ArtistBlock({ block, locale }: ArtistBlockProps) {
             href={portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full md:w-auto text-sm text-blue-600 hover:underline"
+            className="w-full md:w-auto break-all text-sm font-semibold underline underline-offset-3 hover:no-underline"
             data-testid="artist-portfolio-link"
           >
             {portfolio}

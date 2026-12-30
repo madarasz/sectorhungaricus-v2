@@ -14,7 +14,7 @@ const ALL_TIME_SEASON_ID = 'all-time'
 type PlayerLimit = 'top' | 'all'
 
 const filterLabelClassName = 'text-xs font-semibold uppercase tracking-wide text-gray-600'
-const selectClassName = 'w-full md:w-auto md:min-w-[10rem] appearance-none min-h-[44px] md:min-h-0 rounded-md border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm font-medium text-gray-900 shadow-sm cursor-pointer transition-colors hover:border-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
+const selectClassName = 'w-full md:w-auto md:min-w-[10rem] appearance-none min-h-[44px] md:min-h-0 rounded-md border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm font-medium text-gray-900 shadow-sm cursor-pointer transition-colors hover:border-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/40'
 
 function SelectChevron() {
   return (
@@ -139,7 +139,7 @@ export default function TournamentResults() {
               checked={showAllPlayers}
               disabled={isMinTournamentsOne}
               onChange={(e) => setShowAllPlayersChecked(e.target.checked)}
-              className="h-5 w-5 shrink-0 rounded border-gray-300 accent-indigo-600 cursor-pointer disabled:cursor-not-allowed"
+              className="h-5 w-5 shrink-0 rounded border-gray-300 accent-charcoal cursor-pointer disabled:cursor-not-allowed"
             />
             {t.showAllPlayers}
           </label>
@@ -204,7 +204,7 @@ export default function TournamentResults() {
                   href={`https://www.bestcoastpairings.com/event/${tournament.bcp_id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline"
+                  className="font-semibold underline underline-offset-3 hover:no-underline"
                 >
                   {tournament.name}
                 </a>

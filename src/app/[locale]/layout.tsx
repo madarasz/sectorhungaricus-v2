@@ -1,9 +1,10 @@
 import { LocaleProvider } from "@/contexts/LocaleContext";
 import { Locale, getLocalizedPath } from "@/lib/locale-utils";
 import Navigation from "@/components/Navigation";
-import { getMarkdownContent } from "@/lib/markdown";
+import { getMarkdownContent, getNavigationTopics, getSiteSettings } from "@/lib/markdown";
 import { BASE_URL, SITE_NAME, DISCORD_INVITE_URL } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import Image from "next/image";
 import Link from "next/link";
 import KofiWidget from "@/components/KofiWidget";
 
@@ -41,12 +42,14 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     supportData.status === 'fulfilled' && supportData.value?.data?.title as string
   ) || ''
 
+  const [topics, settings] = await Promise.all([getNavigationTopics(validLocale), getSiteSettings(validLocale)])
+
   const organizationLd = {
     '@context': 'https://schema.org',
     '@type': 'SportsOrganization',
     name: SITE_NAME,
     url: `${BASE_URL}/${validLocale}/`,
-    logo: `${BASE_URL}/uploads/sh-logo.png`,
+    logo: `${BASE_URL}/images/logo/app-icon.png`,
     sameAs: [DISCORD_INVITE_URL],
     areaServed: [
       { '@type': 'Country', name: 'Hungary' },
@@ -66,35 +69,25 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <LocaleProvider initialLocale={validLocale}>
       <JsonLd data={[organizationLd, websiteLd]} />
-      <Navigation calendarTitle={calendarTitle} aboutTitle={aboutTitle} supportTitle={supportTitle} />
+      <Navigation
+        calendarTitle={calendarTitle}
+        aboutTitle={aboutTitle}
+        supportTitle={supportTitle}
+        menuLabel={settings.menu_label}
+        topics={topics}
+      />
       <main className="min-h-screen">
         {children}
       </main>
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="container mx-auto px-4 md:px-8 xl:px-16 text-center max-w-[64rem]">
-          <div className="flex items-center justify-center flex-wrap gap-2">
-            <span>
-              &copy; 2024 Sector Hungaricus. All rights reserved.
-            </span>
-            {aboutTitle && (
-              <>
-                <span>|</span>
-                <Link 
-                  href={getLocalizedPath("/about", validLocale)} 
-                  style={{color: '#ffffff'}}
-                >
-                  {aboutTitle}
-                </Link>
-              </>
-            )}
-            <span>|</span>
-            <KofiWidget 
-              buttonText={supportTitle} 
-              variant="button" 
-              buttonBackgroundColor="var(--hero-background)"
-              buttonBorderColor="#ffffff"
-            />
+      <footer className="bg-charcoal text-cream py-11">
+        <div className="page-width flex flex-wrap items-center gap-x-12 gap-y-5">
+          <Image src="/images/logo/logo-gold.svg" alt="" width={84} height={74} className="w-21 h-auto" unoptimized />
+          <div className="flex flex-wrap gap-x-8 font-semibold">
+            <Link href={getLocalizedPath("/about", validLocale)} className="footer-link">{aboutTitle}</Link>
+            <KofiWidget buttonText={supportTitle} popoverDirection="up" className="footer-link" />
+            <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className="footer-link">Discord</a>
           </div>
+          <p className="basis-80 grow text-[0.9375rem] text-cream/80">{settings.footer_note}</p>
         </div>
       </footer>
     </LocaleProvider>

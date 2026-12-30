@@ -178,7 +178,7 @@ export default function QuestionFilters({ columns, answers, onAnswer, onFaction,
     )
 
   return (
-    <div className="grid gap-x-6 gap-y-4 md:grid-cols-2 rounded-2xl p-4 md:p-5 hero-colors font-poppins" data-testid="kt-questions">
+    <div className="grid gap-x-6 gap-y-4 md:grid-cols-2 rounded-2xl p-4 md:p-5 hero-colors" data-testid="kt-questions">
       {columns.map((questions, index) => (
         <div key={index} className="flex flex-col gap-4" data-testid={`kt-question-column-${index + 1}`}>
           {questions.map((question) => (

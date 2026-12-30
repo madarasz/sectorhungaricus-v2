@@ -41,6 +41,23 @@ export function gameData(slug: string, locale: Locale): Record<string, string> {
   return readContent('games', slug, locale).data as Record<string, string>;
 }
 
+export function siteSettings(locale: Locale): { menu_label: string; footer_note: string } {
+  return readContent('settings', 'site', locale).data as { menu_label: string; footer_note: string };
+}
+
+// Topics of the main menu with their visible subpages, in the menu order
+export function menuTopics(locale: Locale): Array<{ slug: string; title: string; items: Array<{ title: string; href: string }> }> {
+  const byOrder = (a: ContentFile, b: ContentFile) => (a.data.order as number) - (b.data.order as number);
+  const subpages = readCollection('subpages', locale).filter(({ data }) => !data['hide-from-menu']).sort(byOrder);
+  return readCollection('games', locale).sort(byOrder).map((game) => ({
+    slug: game.slug,
+    title: game.data.title as string,
+    items: subpages
+      .filter(({ data }) => data.game === game.slug)
+      .map(({ data }) => ({ title: (data['menu-title'] || data.title) as string, href: `/${locale}/${game.slug}/${data.slug}/` })),
+  }));
+}
+
 // Texts of the markdown headings at the given level
 export function markdownHeadings(body: string, level: number): string[] {
   const pattern = new RegExp(`^#{${level}}\\s+(.+?)\\s*$`, 'gm');

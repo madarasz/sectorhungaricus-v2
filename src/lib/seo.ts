@@ -4,8 +4,9 @@ import { Locale } from './locale-utils'
 export const SITE_NAME = 'Sector Hungaricus'
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://sectorhungaricus.hu'
 export const DISCORD_INVITE_URL = 'https://discord.gg/EWetSArjEC'
+export const KOFI_URL = 'https://ko-fi.com/sectorhungaricus'
 
-const DEFAULT_OG_IMAGE = '/uploads/sh-logo.png'
+const DEFAULT_OG_IMAGE = '/images/logo/app-icon.png'
 const OG_LOCALE: Record<Locale, string> = { hu: 'hu_HU', en: 'en_US' }
 
 // path: clean route without locale prefix, leading+trailing slash (e.g. '/', '/about/', '/kill-team/what-is-kill-team/')

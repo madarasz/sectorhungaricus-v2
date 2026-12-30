@@ -88,8 +88,8 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
           {/* Upcoming Tournaments List */}
           {upcomingTournaments.length > 0 && (
             <div className="lg:max-w-4xl lg:mx-auto">
-              <div className="bg-blue-900 bg-opacity-80 lg:rounded-lg p-6 backdrop-blur-sm" style={{color: 'var(--hero-text)', backgroundColor: 'var(--hero-background)',}}>
-                <h1 className="text-center font-poppins font-semibold text-[22px] leading-[60px] mb-8" >
+              <div className="lg:rounded-lg p-6" style={{color: 'var(--hero-text)', backgroundColor: 'var(--hero-background)',}}>
+                <h1 className="text-center font-semibold text-[22px] leading-[60px] mb-8" >
                   {calendarContent?.data.hero || calendarContent?.data.title}
                 </h1>
                 {upcomingTournaments.map((tournament) => {
@@ -100,11 +100,11 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
                   
                   return (
                       <div key={tournament.slug} className="py-2">
-                        <div className="text-white font-poppins text-center">
+                        <div className="text-center">
                           {formattedDate} - {gameName} {tournamentTypeLabel}: {tournament.data.url ? (
                             <Link 
                               href={tournament.data.url}
-                              className="text-blue-200 hover:text-white underline"
+                              className="font-semibold underline underline-offset-3 hover:no-underline"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -143,7 +143,7 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
             {/* Calendar Page Body Content */}
             <div className="prose max-w-none">
               <div 
-                className="font-poppins text-base leading-relaxed"
+                className="text-base leading-relaxed"
                 style={{color: 'var(--text)'}}
                 dangerouslySetInnerHTML={{
                   __html: calendarContent?.contentHtml || ''

@@ -3,7 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
-import { ContentBlock, KillTeam, KillTeamStoreBox } from '@/types/content'
+import { ContentBlock, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic, SiteSettings, SubpageContent } from '@/types/content'
 import { generateImageVariants } from './imageVariants'
 import { STORE_BOX_ATTRIBUTE } from './storeBoxes'
 import { TrackerSnapshot, fetchTrackerSnapshot } from './bcp'
@@ -264,6 +264,33 @@ export async function getGameWithSubpages(gameSlug: string, locale?: string) {
   
   return { game, subpages }
 }
+
+// Topics in the menu order, with the subpages that the menu shows
+export async function getNavigationTopics(locale: string): Promise<NavigationTopic[]> {
+  const games = (await getAllContent('games', locale)) as unknown as GameContent[]
+  const topics = await Promise.all(games
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (game) => {
+      const subpages = (await getGameWithSubpages(game.slug, locale)).subpages as unknown as SubpageContent[]
+      return {
+        slug: game.slug,
+        title: game.data.title,
+        items: subpages
+          .filter((subpage) => !subpage.data['hide-from-menu'])
+          .map(({ data }) => ({ title: data['menu-title'] || data.title, href: `/${locale}/${game.slug}/${data.slug}/` })),
+      }
+    }))
+  return topics.filter((topic) => topic.items.length > 0)
+}
+
+export async function getSiteSettings(locale: string): Promise<SiteSettings> {
+  const data = (await getMarkdownContent('settings', 'site', locale))?.data as SiteSettings | undefined
+  if (!data?.menu_label || !data.footer_note) {
+    throw new Error(`content/settings/site.${locale}.md must have menu_label and footer_note`)
+  }
+  return { menu_label: data.menu_label, footer_note: data.footer_note }
+}
+
 // Empty optional number fields from the CMS can be saved as an empty string
 function optionalNumber(value: unknown): number | undefined {
   return typeof value === 'number' ? value : undefined

@@ -39,12 +39,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="max-w-[1440px] mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             {aboutContent && (
-              <div className="bg-blue-900 bg-opacity-80 lg:rounded-lg p-6 backdrop-blur-sm" style={{color: 'var(--hero-text)', backgroundColor: 'var(--hero-background)'}}>
-                <h1 className="text-center font-poppins font-semibold text-[22px] leading-[60px] mb-8">
+              <div className="lg:rounded-lg p-6" style={{color: 'var(--hero-text)', backgroundColor: 'var(--hero-background)'}}>
+                <h1 className="text-center font-semibold text-[22px] leading-[60px] mb-8">
                   {aboutContent.data.hero || aboutContent.data.title}
                 </h1>
                 <div 
-                  className="font-poppins text-base leading-relaxed prose max-w-none"
+                  className="text-base leading-relaxed prose max-w-none"
                   style={{color: 'var(--hero-text)'}}
                   dangerouslySetInnerHTML={{
                     __html: aboutContent.contentHtml || ''

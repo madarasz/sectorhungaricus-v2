@@ -37,12 +37,12 @@ export default function NotFound() {
       justifyContent: 'center', 
       alignItems: 'center', 
       height: '100vh',
-      backgroundColor: '#EAE9E9',
+      backgroundColor: '#F4F1E9',
       fontFamily: 'system-ui, sans-serif'
     }}>
       <div style={{ textAlign: 'center' }}>
-        <h1 style={{ color: '#1A1251', marginBottom: '1rem' }}>Átirányítás...</h1>
-        <p style={{ color: '#666' }}>Redirecting to Hungarian version...</p>
+        <h1 style={{ color: '#211F1F', marginBottom: '1rem' }}>Átirányítás...</h1>
+        <p style={{ color: '#211F1F' }}>Redirecting to Hungarian version...</p>
       </div>
     </div>
   )

@@ -20,6 +20,19 @@ export interface GameContent {
   contentHtml: string
 }
 
+// Topic of the main menu with its subpages
+export interface NavigationTopic {
+  slug: string
+  title: string
+  items: Array<{ title: string; href: string }>
+}
+
+// Texts that all pages show
+export interface SiteSettings {
+  menu_label: string
+  footer_note: string
+}
+
 export interface TournamentContent {
   slug: string
   data: {

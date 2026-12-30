@@ -162,7 +162,7 @@ function ImageOverlay({ images, currentIndex, isOpen, onClose, onPrevious, onNex
 
         {/* Caption */}
         {currentImage.caption && (
-          <div className="text-white text-center mt-4 px-4 py-2 flex-shrink-0" data-testid={`${testIdPrefix}-image-caption`}>
+          <div className="text-center mt-4 px-4 py-2 flex-shrink-0" data-testid={`${testIdPrefix}-image-caption`}>
             {currentImage.caption}
           </div>
         )}

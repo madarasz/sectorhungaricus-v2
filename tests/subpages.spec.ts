@@ -27,7 +27,7 @@ test.describe('Subpages Navigation Tests', () => {
     await checkContentLength(page);
     
     // Find the subpage navigation
-    const subpageNav = page.locator('nav').filter({ has: page.locator('a[href*="/' + gameSlug + '/"]') });
+    const subpageNav = page.getByTestId('subpage-nav');
     await expect(subpageNav).toBeVisible();
     
     // Get all subpage links
@@ -59,7 +59,7 @@ test.describe('Subpages Navigation Tests', () => {
       }
       
       // Verify the link is marked as active
-      await expect(link).toHaveClass(/hero-colors/);
+      await expect(link).toHaveAttribute('aria-current', 'page');
     }
     
     return linkCount;
@@ -97,17 +97,15 @@ test.describe('Subpages Navigation Tests', () => {
     }
   });
 
-  test('Subpage title is visually hidden on mobile and visible on desktop', async ({ page }) => {
+  test('Subpage title is visible on mobile and desktop', async ({ page }) => {
     const title = page.locator('[data-testid="subpage-content"] h1');
 
-    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/hu/kill-team/choose-a-team/');
-    await expect(title).toHaveCount(1);
-    await expect(title).toHaveClass(/sr-only/);
-    expect((await title.boundingBox())?.height ?? 0).toBeLessThanOrEqual(1);
-
-    await page.setViewportSize({ width: 1280, height: 720 });
-    expect((await title.boundingBox())?.height ?? 0).toBeGreaterThan(1);
+    for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 720 }]) {
+      await page.setViewportSize(viewport);
+      await expect(title).toHaveText(subpageData('kill-team-choose-a-team', 'hu').title as string);
+      expect((await title.boundingBox())?.height ?? 0).toBeGreaterThan(20);
+    }
   });
 });
 

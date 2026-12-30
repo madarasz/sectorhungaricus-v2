@@ -1,54 +1,50 @@
+'use client'
+
 import Link from 'next/link'
-import { SubpageContent } from '@/types/content'
+import { useEffect, useRef } from 'react'
+import { NavigationTopic } from '@/types/content'
 
 interface SubpageNavProps {
-  subpages: SubpageContent[]
-  currentSlug?: string
-  gameSlug: string
-  locale: string
+  topic: NavigationTopic
+  currentHref: string
 }
 
-export default function SubpageNav({ subpages: allSubpages, currentSlug, gameSlug, locale }: SubpageNavProps) {
-  const subpages = allSubpages.filter((subpage) => !subpage.data['hide-from-menu'])
+// Side menu on desktop, a row that scrolls horizontally on phone and tablet
+export default function SubpageNav({ topic, currentHref }: SubpageNavProps) {
+  const listRef = useRef<HTMLUListElement>(null)
 
-  if (subpages.length === 0) {
+  // Show the current page in the middle of the row
+  useEffect(() => {
+    const list = listRef.current
+    const current = list?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!list || !current) return
+    const offset = current.getBoundingClientRect().left - list.getBoundingClientRect().left
+    list.scrollLeft += offset - (list.clientWidth - current.offsetWidth) / 2
+  }, [currentHref])
+
+  if (topic.items.length === 0) {
     return null
   }
 
-  const rows: SubpageContent[][] = []
-  for (let i = 0; i < subpages.length; i += 2) {
-    rows.push(subpages.slice(i, i + 2))
-  }
-
   return (
-    <nav className="sticky top-[4rem] sm:top-[6rem] md:top-[7.5rem] z-10 lg:static w-full lg:w-[16rem] 2xl:w-[20rem] pl-4 pr-4 lg:pr-0">
-      <div className="hero-secondary-colors lg:w-[15.5rem] 2xl:ml-[4rem] rounded-md text-[0.9375rem] md:text-[1rem] font-poppins flex flex-col md:flex-row md:flex-wrap lg:flex-col lg:flex-nowrap overflow-hidden">
-        {/* On mobile the links go in rows of two; from md the row wrappers dissolve into the parent flex */}
-        {rows.map((row) => (
-          <div key={row[0].slug} className="flex md:contents">
-            {row.map((subpage, index) => {
-              const isActive = currentSlug === subpage.data.slug
-              const href = `/${locale}/${gameSlug}/${subpage.data.slug}`
-              const mobileAlign = row.length === 1 ? 'text-center' : index === 0 ? 'text-left pl-3.5' : 'text-right pr-3.5'
-
-              return (
-                <Link
-                  key={subpage.slug}
-                  href={href}
-                  className={`block px-2 md:px-3 py-2 text-md transition-colors whitespace-nowrap ${mobileAlign} md:text-center lg:text-left flex-auto md:flex-1 lg:flex-none ${
-                    isActive
-                      ? 'hero-colors font-medium'
-                      : 'text-white/80 hover:bg-white/10 hover:text-white'
-                  }`}
-                >
-                  {subpage.data['menu-title'] || subpage.data.title}
-                </Link>
-              )
-            })}
-          </div>
+    <nav
+      aria-label={topic.title}
+      className="sticky top-[4.75rem] z-10 lg:static lg:self-start bg-background -mx-(--page-padding) lg:mx-0 border-b-3 lg:border-b-0 border-charcoal"
+      data-testid="subpage-nav"
+    >
+      <ul ref={listRef} className="flex lg:flex-col overflow-x-auto px-(--page-padding) lg:px-0 [scrollbar-width:none]">
+        {topic.items.map((item) => (
+          <li key={item.href} className="shrink-0">
+            <Link
+              href={item.href}
+              aria-current={item.href === currentHref ? 'page' : undefined}
+              className="flex items-center min-h-12 px-4 font-medium whitespace-nowrap lg:whitespace-normal hover:underline underline-offset-4 aria-[current]:bg-charcoal aria-[current]:text-cream aria-[current]:font-semibold"
+            >
+              {item.title}
+            </Link>
+          </li>
         ))}
-      </div>
-      <div className="h-4 lg:hidden" style={{backgroundColor: 'var(--background)'}} />
+      </ul>
     </nav>
   )
 }
