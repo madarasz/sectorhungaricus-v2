@@ -24,8 +24,8 @@ export async function mockBcpSearch(page: Page, data: BcpSearchResult[]) {
 }
 
 export function calendarConfig(locale: Locale): CalendarConfig {
-  const { calendar_id, title_words, event_types, venues } = calendarBlock(locale);
-  return { calendarId: calendar_id!, titleWords: title_words!, eventTypes: event_types!, venues: venues! };
+  const { calendar_id, title_words, event_types, venues, calendar_labels } = calendarBlock(locale);
+  return { calendarId: calendar_id!, titleWords: title_words!, eventTypes: event_types!, venues: venues!, districtLabel: calendar_labels!.district };
 }
 
 export function venueWith(config: CalendarConfig, source: BookingSource): CalendarVenue {
@@ -44,7 +44,7 @@ export function googleEvent(config: CalendarConfig, type: CalendarEventTypeId, v
   return {
     id: `${date}-${type}`,
     summary: `${config.titleWords} - ${words[0]}`,
-    location: `${venue.location_words} Kft., Budapest, Test u 1, 1111 Magyarország`,
+    location: `${venue.location_words} Kft., Budapest, Test u 1, 1132 Magyarország`,
     start: { dateTime: `${date}T${time}:00${offset(date)}` },
     end: { dateTime: `${date}T22:00:00${offset(date)}` },
   };

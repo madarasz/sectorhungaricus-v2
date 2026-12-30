@@ -70,17 +70,6 @@ export function markdownListTerms(body: string): string[] {
   return [...body.matchAll(/^\s*[-*]\s+\*\*(.+?)\*\*/gm)].map((match) => match[1]);
 }
 
-// Plain text of the first paragraph, as the browser shows it
-export function firstParagraphText(body: string): string {
-  const paragraph = body.trim().split(/\n\s*\n/)[0];
-  return paragraph
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]/g, '')
-    .replace(/\\(.)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 // Absolute http(s) link targets in the markdown fields of the subpage content blocks
 export function subpageExternalLinks(slug: string, locale: Locale): string[] {
   const blocks = (subpageData(slug, locale).content_blocks as Array<Record<string, unknown>>) ?? [];

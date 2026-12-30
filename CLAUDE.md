@@ -100,6 +100,12 @@ The `src/lib/markdown.ts` utilities handle:
 - Event types (words in the title), venues, reservation links and all texts are in the block (CMS). Reservation links come from BCP (`searchEvents` in `src/lib/bcp.ts`, same start time) or Metagames (`src/lib/metagames.ts`, same day). Metagames has no CORS header: the browser uses the Netlify function `netlify/functions/metagames-events.mts`, which `next dev` does not have. A future highlighted event without `city` or `type` fails the build
 - **Code**: `src/components/content-blocks/event-calendar/`. **Tests**: `tests/calendar-logic.spec.ts` (no page), `tests/calendar.spec.ts`, helpers in `tests/helpers/calendar.ts`; `tests/fixtures.ts` mocks Google Calendar
 
+### Home page and other pages of `content/pages/`
+- `src/components/PageBlocks.tsx` renders the blocks of a page without a side menu. `banner_block`, `next_events` and `event_calendar` use the full width of the screen
+- `next_events` takes the calendar, event types and venues from the `event_calendar` block of the Calendar page
+- The jagged sticker edges are only on the home page: class `sticker-style` in `src/app/globals.css`
+- `npm run process-images` also makes the size variants for the images of `link_cards`
+
 ## Responsive Design Guidelines
 
 ### Screen Breakpoints

@@ -96,7 +96,7 @@ export default function BcpPlayerTracker({ block, locale }: BcpPlayerTrackerProp
           type="button"
           onClick={onRefreshClick}
           disabled={loading}
-          className="inline-flex items-center gap-2 min-h-11 px-4 rounded-lg bg-[var(--hero-secondary-background)] text-white text-sm font-medium disabled:opacity-60 disabled:cursor-wait focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-secondary-background)]"
+          className="inline-flex items-center gap-2 min-h-11 px-4 bg-charcoal-light text-white text-sm font-medium disabled:opacity-60 disabled:cursor-wait focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-charcoal-light"
           data-testid="bcp-refresh"
         >
           <FontAwesomeIcon icon={faRotateRight} className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />

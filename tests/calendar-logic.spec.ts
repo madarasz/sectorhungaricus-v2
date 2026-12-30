@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { BCP_EVENT_URL } from '@/lib/bcp';
-import { buildCalendarEvents, dateOf, findEventType, monthDays, monthStart, splitLocation, toGoogleEvent, type Booking, type GoogleApiEvent, type HighlightedEvent } from '@/lib/calendar';
+import { budapestDistrict, buildCalendarEvents, dateOf, findEventType, monthDays, monthStart, nextOfEachType, splitLocation, toGoogleEvent, toRoman, type Booking, type GoogleApiEvent, type HighlightedEvent } from '@/lib/calendar';
+import { fillTemplate } from './helpers/content';
 import { calendarConfig, googleEvent, venueWith } from './helpers/calendar';
 
 // Pure logic of the event calendar, tested without a page
@@ -43,7 +44,7 @@ test.describe('Event calendar logic', () => {
       { ...googleEvent(config, 'club-day', shopVenue, '2027-01-11'), summary: 'Age of Sigmar - Club' },
     ]);
     expect(events.map(({ date, type }) => [date, type?.id])).toEqual([['2027-01-10', 'beginner'], ['2027-01-12', 'club-day']]);
-    expect(events[0]).toMatchObject({ time: '18:00', endTime: '22:00', place: shopVenue.name, address: 'Budapest, Test u 1' });
+    expect(events[0]).toMatchObject({ time: '18:00', endTime: '22:00', place: shopVenue.name, address: `${fillTemplate(config.districtLabel, { city: 'Budapest', district: 'XIII' })}, Test u 1` });
   });
 
   test('uses the time zone of the club for dates', () => {
@@ -99,9 +100,32 @@ test.describe('Event calendar logic', () => {
     expect(build([], { highlights: [highlight] })).toMatchObject([{ place: 'Győr', address: undefined }]);
   });
 
-  test('reads the parts of a Google location', () => {
-    expect(splitLocation('Klub, Budapest, Kresz Géza u 36, 1132 Magyarország')).toEqual({ name: 'Klub', city: 'Budapest', address: 'Budapest, Kresz Géza u 36' });
-    expect(splitLocation('')).toEqual({ name: '', city: undefined, address: undefined });
+  test('reads the parts of a Google location, with the district only in Budapest', () => {
+    const label = '{city} {district}. district';
+    expect(splitLocation('Klub, Budapest, Kresz Géza u 36, 1132 Magyarország', label)).toEqual({ name: 'Klub', city: 'Budapest XIII. district', street: 'Kresz Géza u 36' });
+    expect(splitLocation('Shop, Győr, Kiss János u. 2, 9022 Magyarország', label)).toEqual({ name: 'Shop', city: 'Győr', street: 'Kiss János u. 2' });
+    expect(splitLocation('Klub, Budapest', label)).toEqual({ name: 'Klub', city: 'Budapest', street: undefined });
+    expect(splitLocation('', label)).toEqual({ name: '', city: undefined, street: undefined });
+  });
+
+  test('reads the district from the postal code', () => {
+    expect(['1011', '1086', '1115', '1239', '1007', '1999', '9022', undefined].map(budapestDistrict)).toEqual([1, 8, 11, 23, undefined, undefined, undefined, undefined]);
+    expect([1, 4, 8, 9, 13, 14, 19, 23].map(toRoman)).toEqual(['I', 'IV', 'VIII', 'IX', 'XIII', 'XIV', 'XIX', 'XXIII']);
+  });
+
+  test('finds the first event of each type, and fills the list with other events', () => {
+    const events = build([
+      googleEvent(config, 'club-day', shopVenue, '2027-01-11'),
+      googleEvent(config, 'club-day', shopVenue, '2027-01-12'),
+      googleEvent(config, 'beginner', shopVenue, '2027-01-13'),
+      googleEvent(config, 'club-day', shopVenue, '2027-01-14'),
+      googleEvent(config, 'tournament', shopVenue, '2027-01-15'),
+    ]);
+    const days = (count: number, list = events) => nextOfEachType(list, count).map(({ date }) => date.slice(-2));
+    expect(days(3)).toEqual(['11', '13', '15']);
+    expect(days(4)).toEqual(['11', '12', '13', '15']);
+    expect(days(3, events.slice(0, 2))).toEqual(['11', '12']);
+    expect(days(3, [])).toEqual([]);
   });
 
   test('builds full weeks of a month from Monday', () => {

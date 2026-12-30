@@ -3,6 +3,7 @@ import { PageContent } from '@/types/content'
 import { Locale } from '@/lib/locale-utils'
 import { buildPageMetadata, composeTitle } from '@/lib/seo'
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 
 interface AboutPageProps {
   params: Promise<{
@@ -33,28 +34,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
   
   const aboutContent = await getMarkdownContent('pages', 'about-us', validLocale) as PageContent | null
 
+  if (!aboutContent) notFound()
+
   return (
-    <div style={{backgroundColor: 'var(--background)', minHeight: '100vh'}}>
-      <section className="py-16">
-        <div className="max-w-[1440px] mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            {aboutContent && (
-              <div className="lg:rounded-lg p-6" style={{color: 'var(--hero-text)', backgroundColor: 'var(--hero-background)'}}>
-                <h1 className="text-center font-semibold text-[22px] leading-[60px] mb-8">
-                  {aboutContent.data.hero || aboutContent.data.title}
-                </h1>
-                <div 
-                  className="text-base leading-relaxed prose max-w-none"
-                  style={{color: 'var(--hero-text)'}}
-                  dangerouslySetInnerHTML={{
-                    __html: aboutContent.contentHtml || ''
-                  }}
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+    <div className="page-width pt-6 pb-14 lg:pb-20">
+      <h1 className="page-title mb-6">{aboutContent.data.title}</h1>
+      <div className="prose" dangerouslySetInnerHTML={{ __html: aboutContent.contentHtml }} />
     </div>
   )
 }

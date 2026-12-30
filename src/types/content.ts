@@ -11,7 +11,6 @@ export interface GameContent {
   slug: string
   data: {
     title: string
-    description: string
     order: number
     featuredImage?: string
     featuredImageVariants?: ImageVariants
@@ -95,6 +94,20 @@ export interface EventCalendarLabels {
   previous_month: string
   next_month: string
   highlights_title: string
+  // City name for addresses in Budapest. Use {city} and {district}
+  district: string
+}
+
+export interface BannerButton {
+  label: string
+  link: string
+}
+
+export interface LinkCard {
+  image: string
+  title: string
+  text: string
+  link: string
 }
 
 export interface GalleryContent {
@@ -116,7 +129,6 @@ export interface PageContent {
   slug: string
   data: {
     title: string
-    hero?: string
     metaTitle?: string
     metaDescription?: string
     content_blocks?: ContentBlock[]
@@ -174,7 +186,7 @@ export interface TournamentSeason {
 }
 
 export interface ContentBlock {
-  type: 'text_block' | 'gallery_block' | 'map_block' | 'tournament_results' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker' | 'event_calendar'
+  type: 'text_block' | 'gallery_block' | 'map_block' | 'tournament_results' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker' | 'event_calendar' | 'next_events' | 'banner_block' | 'link_cards'
   content?: string
   style?: 'normal' | 'intro' | 'highlight' | 'columns' | 'small-print'
   block_title?: string
@@ -194,8 +206,9 @@ export interface ContentBlock {
       alt: string
     }>
   }
-  // Google My Maps
+  // Map, banner and next events
   title?: string
+  // Google My Maps
   map_id?: string
   artist?: string
   artistData?: {
@@ -235,6 +248,16 @@ export interface ContentBlock {
   event_types?: CalendarEventType[]
   venues?: CalendarVenue[]
   calendar_labels?: EventCalendarLabels
+  // Next events
+  link_label?: string
+  count?: number
+  // Banner
+  colour?: 'gold' | 'red' | 'charcoal'
+  buttons?: BannerButton[]
+  show_logo?: boolean
+  images?: { image: string }[]
+  // Link cards
+  cards?: LinkCard[]
 }
 
 export interface BcpTrackerPlayer {

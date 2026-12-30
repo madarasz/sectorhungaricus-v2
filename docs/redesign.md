@@ -1,6 +1,6 @@
 # Redesign 2027
 
-Status: phases 1 to 5 (section 8) are implemented. Phase 6 is a proposal. Work branch: `redesign-2027`.
+Status: all 6 phases (section 8) are implemented. Work branch: `redesign-2027`.
 
 - Mockups: [design canvas](https://claude.ai/artifact/GWVGQrYvno9wjrHkZcoPe2) (private), page "Chosen mix"
 - Logo, colours and font: [branding/README.md](../branding/README.md)
@@ -37,7 +37,7 @@ Sections, from top to bottom:
 
 On a phone, the logo is small and at the right of the title. The two miniatures are at the right of the two buttons. The gold area thus stays short.
 
-Only this page uses the jagged sticker style.
+Only this page uses the jagged sticker style. The class `sticker-style` around the page switches it on, so the same blocks on another page have straight edges.
 
 The cut-out images are ready: `public/uploads/cutout-<team>.webp`, 27 teams, transparent background, about 945 px on the long side. Blades of Khaine has no cut-out, because the store shows only parts of the models. The photos are the Warhammer store photos that the team cards use.
 
@@ -274,6 +274,7 @@ Other rules:
 - Club days and beginner events show the type name from the CMS. The page can thus be English, although the Google titles are Hungarian.
 - Tournaments and leagues show the type name and the event name.
 - The venue is the first part of the Google location.
+- Addresses in Budapest show the district: "Budapest XIII. district". The second and the third digit of the postal code (1132) give the number. The text around it is a label in the CMS.
 
 ### Same event in both sources
 
@@ -302,7 +303,7 @@ Each phase can go live alone. The first phase changes the look of all pages.
 3. **Choose a Kill Team** (done): new look. The team preview is between the questions and the card grid on all screens.
 4. **Tournament results** (done): `tournament_results` block, bar chart, winners bar.
 5. **Calendar** (done): `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. The key is in Netlify.
-6. **Home**: `banner_block`, `next_events`, `link_cards`. This phase needs phase 5.
+6. **Home** (done): `banner_block`, `next_events`, `link_cards`. The About page has the same plain text look as the other pages.
 
 Tests:
 

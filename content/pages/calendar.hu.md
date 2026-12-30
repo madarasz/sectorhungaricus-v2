@@ -54,6 +54,7 @@ content_blocks:
       previous_month: "Előző hónap"
       next_month: "Következő hónap"
       highlights_title: "Kiemelt események"
+      district: "{city} {district}. kerület"
   - type: text_block
     style: columns
     content: |-

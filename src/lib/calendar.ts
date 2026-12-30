@@ -18,6 +18,8 @@ export interface CalendarConfig {
   titleWords: string
   eventTypes: CalendarEventType[]
   venues: CalendarVenue[]
+  // City name with the district of Budapest. Uses {city} and {district}
+  districtLabel: string
 }
 
 // Event of the Google Calendar API, only the fields that the site uses
@@ -115,11 +117,34 @@ export function findVenue(location: string, venues: CalendarVenue[]): CalendarVe
   return venues.find((venue) => containsText(location, venue.location_words))
 }
 
+const ROMAN_DIGITS = [['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]] as const
+
+export function toRoman(value: number): string {
+  let rest = value
+  return ROMAN_DIGITS.reduce((text, [digit, size]) => {
+    const count = Math.floor(rest / size)
+    rest -= count * size
+    return text + digit.repeat(count)
+  }, '')
+}
+
+// District in a postal code of Budapest: the second and the third digit of 1xxx
+export function budapestDistrict(postalCode: string | undefined): number | undefined {
+  const district = Number(postalCode?.match(/^1(\d\d)\d$/)?.[1])
+  return district >= 1 && district <= 23 ? district : undefined
+}
+
 // Google writes "Name, City, Street, Postal code Country"
-export function splitLocation(location: string): { name: string; city?: string; address?: string } {
-  const [name, ...rest] = location.split(',').map((part) => part.trim()).filter(Boolean)
-  const address = rest.filter((part) => !/^\d{4}\s/.test(part))
-  return { name: name ?? '', city: address[0], address: address.join(', ') || undefined }
+export function splitLocation(location: string, districtLabel: string): { name: string; city?: string; street?: string } {
+  const [name = '', ...rest] = location.split(',').map((part) => part.trim()).filter(Boolean)
+  const isPostalCode = (part: string) => /^\d{4}\s/.test(part)
+  const [city, ...street] = rest.filter((part) => !isPostalCode(part))
+  const district = budapestDistrict(rest.find(isPostalCode)?.slice(0, 4))
+  return {
+    name,
+    city: city && district ? districtLabel.replace('{city}', city).replace('{district}', toRoman(district)) : city,
+    street: street.join(', ') || undefined,
+  }
 }
 
 // Title without emojis, which do not fit the headline font
@@ -142,9 +167,9 @@ function findBooking(bookings: Booking[], venue: CalendarVenue | undefined, date
   return sameDay.find((booking) => booking.time === time) ?? (venue?.booking_source === 'metagames' ? sameDay[0] : undefined)
 }
 
-function fromGoogle(event: GoogleEvent, bookings: Booking[], { eventTypes, venues }: CalendarConfig): CalendarEvent & { bcpId?: string } {
+function fromGoogle(event: GoogleEvent, bookings: Booking[], { eventTypes, venues, districtLabel }: CalendarConfig): CalendarEvent & { bcpId?: string } {
   const venue = findVenue(event.location, venues)
-  const { name, city, address } = splitLocation(event.location)
+  const { name, city, street } = splitLocation(event.location, districtLabel)
   const date = dateOf(event.start)
   const time = timeOf(event.start)
   const booking = findBooking(bookings, venue, date, time)
@@ -156,7 +181,7 @@ function fromGoogle(event: GoogleEvent, bookings: Booking[], { eventTypes, venue
     time,
     endTime: timeOf(event.end),
     place: venue?.name ?? [name, city].filter(Boolean).join(', '),
-    address: venue ? address : address?.split(', ').slice(1).join(', ') || undefined,
+    address: venue ? [city, street].filter(Boolean).join(', ') || undefined : street,
     url: booking?.url ?? (event.bcpId ? `${BCP_EVENT_URL}/${event.bcpId}` : undefined),
     bcpId: bcpIdOf(booking?.url) ?? event.bcpId,
   }
@@ -192,6 +217,14 @@ export function buildCalendarEvents({ google, bookings }: CalendarSnapshot, high
     .filter(({ date }) => date >= today)
     .map(({ id, title, type, date, time, endTime, place, address, url }) => ({ id, title, type, date, time, endTime, place, address, url }))
     .sort((a, b) => `${a.date} ${a.time ?? ''}`.localeCompare(`${b.date} ${b.time ?? ''}`))
+}
+
+// The first event of each type, so a new player sees a beginner event even if two club days come first.
+// Other events fill the list when there are not enough types.
+export function nextOfEachType(events: CalendarEvent[], count: number): CalendarEvent[] {
+  const isFirst = (event: CalendarEvent) => !!event.type && events.find(({ type }) => type?.id === event.type?.id) === event
+  const chosen = [...events.filter(isFirst), ...events.filter((event) => !isFirst(event))].slice(0, count)
+  return events.filter((event) => chosen.includes(event))
 }
 
 async function fetchGoogleEvents(calendarId: string, now: Date, end: Date): Promise<GoogleEvent[]> {

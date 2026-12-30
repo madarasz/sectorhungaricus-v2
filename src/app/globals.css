@@ -10,20 +10,6 @@
 
   --background: var(--cream);
   --foreground: var(--charcoal);
-  --text: var(--charcoal);
-  --hero-background: var(--charcoal);
-  --hero-secondary-background: var(--charcoal-light);
-  --hero-text: var(--cream);
-  --button-primary: var(--charcoal);
-  --button-primary-text: var(--cream);
-  --button-secondary: transparent;
-  --button-secondary-text: var(--charcoal);
-  --button-border: var(--charcoal);
-  --card-background: #FFFFFF;
-  --card-text: var(--charcoal);
-  --card-title: var(--cream);
-  --card-icon: var(--charcoal);
-  --card-shadow: transparent;
 
   /* Space at the sides of the page */
   --page-padding: clamp(1.25rem, 5vw, 5rem);
@@ -120,35 +106,6 @@
   }
 }
 
-.hero-section {
-  background: var(--gold);
-  color: var(--charcoal);
-  text-align: center;
-  margin-inline: auto;
-}
-
-.hero-section h1 {
-  margin-inline: auto;
-}
-
-.hero-section div {
-  margin-inline: auto;
-}
-
-.hero-section strong {
-  font-weight: 600;
-}
-
-.hero-section p a {
-  text-decoration: underline;
-  font-weight: 500;
-}
-
-.hero-colors {
-  background: var(--hero-background);
-  color: var(--hero-text);
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
@@ -229,4 +186,191 @@ body {
 
 .prose-intro {
   font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+}
+
+/* Banner with the logo: phone and tablet have a small logo next to the title and the images next to the buttons */
+.banner-hero {
+  display: grid;
+  grid-template: "title title logo" auto "text text text" auto "buttons images images" auto / minmax(0, 1fr) 2rem 30%;
+  gap: 1.25rem 0;
+  padding-block: 0.5rem 2rem;
+}
+
+.banner-hero h1 {
+  grid-area: title;
+  font-size: clamp(1.75rem, 8.3vw, 4.5rem);
+  line-height: 1;
+}
+
+.banner-logo {
+  grid-area: logo;
+  align-self: center;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin-left: -6%;
+}
+
+.banner-text {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+}
+
+.banner-hero .banner-text {
+  grid-area: text;
+  max-width: 32em;
+}
+
+.banner-hero .banner-buttons {
+  grid-area: buttons;
+  align-self: center;
+}
+
+.banner-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.banner-button,
+.banner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  font-family: var(--font-russo), "Arial Black", sans-serif;
+  font-size: 1.125rem;
+}
+
+.banner-button {
+  padding: 1rem 1.25rem;
+}
+
+.banner-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.banner-button:focus-visible {
+  outline-offset: -9px;
+}
+
+.banner-link {
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.banner-link:hover {
+  text-decoration: none;
+}
+
+/* Banner without the logo: a row of images that the lower edge crops, and the right edge on a phone */
+.banner-images {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 58rem;
+  margin: 1.5rem -1.5rem -2.5rem;
+}
+
+.banner-images img {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.banner-hero .banner-images {
+  grid-area: images;
+  min-width: 0;
+  margin: 0 -0.375rem 0 0;
+  gap: 0;
+}
+
+@media (min-width: 64rem) {
+  .banner-hero {
+    grid-template: "title art" auto "text art" auto "buttons art" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.75rem 1.5rem;
+    padding-block: 1rem 0;
+  }
+
+  .banner-hero h1 {
+    padding-top: 2.5rem;
+    font-size: clamp(3rem, 5.4vw, 5.5rem);
+  }
+
+  .banner-logo {
+    grid-area: art;
+    align-self: start;
+    justify-self: center;
+    width: min(90%, 38rem);
+    margin: 1.25rem 0 3.5rem;
+  }
+
+  .banner-hero .banner-buttons {
+    align-self: start;
+    padding-bottom: 4rem;
+  }
+
+  .banner-buttons {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .banner-button,
+  .banner-link {
+    font-size: 1.25rem;
+  }
+
+  .banner-button {
+    padding: 1.25rem 2.25rem;
+  }
+
+  .banner-images {
+    margin-top: 3rem;
+  }
+
+  .banner-hero .banner-images {
+    grid-area: art;
+    align-self: end;
+    justify-self: end;
+    width: 60%;
+    margin: 0;
+    gap: 8%;
+  }
+}
+
+/* Jagged edges and rotation: only on the home page */
+.sticker-style .sticker-edge {
+  clip-path: polygon(1.5% 10%, 58% 0, 98.5% 6%, 100% 62%, 97% 100%, 40% 95%, 2% 100%, 0 46%);
+}
+
+.sticker-style li .sticker-photo {
+  clip-path: polygon(0 5%, 34% 1%, 71% 4%, 98% 0, 100% 47%, 97% 96%, 60% 100%, 22% 96%, 3% 99%, 1% 52%);
+}
+
+.sticker-style li:nth-child(even) .sticker-photo {
+  clip-path: polygon(2% 0, 45% 4%, 80% 0, 100% 5%, 97% 55%, 100% 97%, 64% 95%, 30% 100%, 0 95%, 3% 40%);
+}
+
+.sticker-style .banner-logo,
+.sticker-style .sticker-tilt {
+  rotate: -5deg;
+}
+
+.sticker-style .sticker-tilt:nth-child(even) {
+  rotate: 5deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-style .sticker-tilt {
+    transition: rotate 0.25s, scale 0.25s;
+  }
+}
+
+.sticker-style .sticker-tilt:hover {
+  rotate: 0deg;
+  scale: 1.05;
 }

@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import ContentBlockRenderer from '@/components/content-blocks/ContentBlockRenderer'
+import PageBlocks from '@/components/PageBlocks'
 import { Locale } from '@/lib/locale-utils'
 import { getMarkdownContent } from '@/lib/markdown'
 import { buildPageMetadata, composeTitle } from '@/lib/seo'
@@ -37,14 +37,5 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
   const calendar = await getPage(locale)
   if (!calendar) notFound()
 
-  return (
-    <div className="pb-14 lg:pb-20">
-      {calendar.data.content_blocks?.map((block, index) => (
-        // The calendar uses the full width of the screen
-        <div key={index} className={block.type === 'event_calendar' ? '' : 'page-width pt-12 lg:pt-16'}>
-          <ContentBlockRenderer block={block} locale={locale} />
-        </div>
-      ))}
-    </div>
-  )
+  return <PageBlocks blocks={calendar.data.content_blocks} locale={locale} />
 }

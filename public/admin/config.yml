@@ -26,9 +26,8 @@ collections:
     i18n: true
     fields:
       - {label: "Title", name: "title", widget: "string", i18n: true}
-      - {label: "Description", name: "description", widget: "text", i18n: true}
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
-      - {label: "Featured Image", name: "featuredImage", widget: "image", required: false}
+      - {label: "Featured Image", name: "featuredImage", widget: "image", required: false, hint: "Image that social media show for the pages of the topic."}
 
   - name: "settings"
     label: "Settings"
@@ -429,6 +428,54 @@ collections:
                   - {label: "Previous month", name: "previous_month", widget: "string"}
                   - {label: "Next month", name: "next_month", widget: "string"}
                   - {label: "Title of the highlights", name: "highlights_title", widget: "string"}
+                  - {label: "City with the district of Budapest", name: "district", widget: "string", hint: "Use {city} and {district}. The district comes from the postal code of the address."}
+          - label: "Next Events"
+            name: "next_events"
+            widget: "object"
+            hint: "Next events from the calendar. The first event of each type comes first."
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Calendar link", name: "link_label", widget: "string"}
+              - {label: "Number of events", name: "count", widget: "number", value_type: "int", min: 1, max: 8, default: 3}
+          - label: "Banner"
+            name: "banner_block"
+            widget: "object"
+            summary: "{{fields.title}}"
+            hint: "Large coloured area for a page without a side menu."
+            fields:
+              - {label: "Colour", name: "colour", widget: "select", options: ["gold", "red", "charcoal"]}
+              - {label: "Show logo", name: "show_logo", widget: "boolean", default: false, required: false, hint: "For the first banner of a page. Its title is then the title of the page."}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Text", name: "content", widget: "markdown", required: false}
+              - label: "Buttons"
+                name: "buttons"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                hint: "The first one is a large button, the others are links."
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Link", name: "link", widget: "string", hint: "For example /en/calendar/ or https://..."}
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                required: false
+                hint: "Decoration, best with a transparent background (cutout-... in the media folder). Two images with the logo, about five without it."
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+          - label: "Link Cards"
+            name: "link_cards"
+            widget: "object"
+            fields:
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Text", name: "text", widget: "string"}
+                  - {label: "Link", name: "link", widget: "string", hint: "For example /en/kill-team/what-is-kill-team/"}
 
   - name: "pages"
     label: "Pages"
@@ -441,7 +488,6 @@ collections:
       - {label: "Slug", name: "slug", widget: "string"}
       - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
       - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
-      - {label: "Hero", name: "hero", widget: "markdown", i18n: true, required: false}
       - {label: "Body", name: "body", widget: "markdown", i18n: true, required: false}
       # Same blocks as the subpages
       - *content_blocks

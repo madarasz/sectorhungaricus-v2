@@ -1,13 +1,15 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Switch from '@/components/Switch'
-import { CalendarConfig, CalendarSnapshot, HighlightedEvent, buildCalendarEvents, dateOf, fetchCalendar } from '@/lib/calendar'
+import { dateOf } from '@/lib/calendar'
 import { EventCalendarLabels } from '@/types/content'
 import EventDates from './EventDates'
 import EventHighlights from './EventHighlights'
+import type { CalendarData } from './loadCalendar'
 import MonthView from './MonthView'
 import NextEvent from './NextEvent'
+import { useCalendarEvents } from './useCalendarEvents'
 
 const DATES_STEP = 8
 const VIEW_PARAM = 'view'
@@ -15,44 +17,22 @@ const VIEW_PARAM = 'view'
 type View = 'list' | 'month'
 
 interface EventCalendarProps {
-  config: CalendarConfig
+  data: CalendarData
   labels: EventCalendarLabels
-  highlights: HighlightedEvent[]
-  buildSnapshot: CalendarSnapshot
-  buildTime: string
   locale: string
 }
 
-export default function EventCalendar({ config, labels, highlights, buildSnapshot, buildTime, locale }: EventCalendarProps) {
-  // The first render must be equal to the static page, so it uses the time and the events of the build
-  const [now, setNow] = useState(() => new Date(buildTime))
-  const [snapshot, setSnapshot] = useState(buildSnapshot)
+export default function EventCalendar({ data, labels, locale }: EventCalendarProps) {
+  const { events, today } = useCalendarEvents(data)
   const [view, setView] = useState<View>('list')
   const [shownDates, setShownDates] = useState(DATES_STEP)
 
   useEffect(() => {
-    const current = new Date()
-    setNow(current)
     if (new URLSearchParams(window.location.search).get(VIEW_PARAM) === 'month') setView('month')
-
-    let active = true
-    fetchCalendar(config, current, buildSnapshot.bookings)
-      .then((fresh) => {
-        if (active) setSnapshot(fresh)
-      })
-      // The page keeps the events of the build
-      .catch((error) => console.warn('Could not refresh the calendar events:', error))
-    return () => {
-      active = false
-    }
-    // The config and the build snapshot come from the static page and do not change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const events = useMemo(() => buildCalendarEvents(snapshot, highlights, config, now), [snapshot, highlights, config, now])
-  const today = dateOf(now.toISOString())
   const [next, ...later] = events
-  const upcomingHighlights = highlights.filter(({ start }) => dateOf(start) >= today)
+  const upcomingHighlights = data.highlights.filter(({ start }) => dateOf(start) >= today)
 
   function changeView(value: string) {
     setView(value as View)

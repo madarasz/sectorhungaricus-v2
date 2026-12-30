@@ -55,6 +55,7 @@ content_blocks:
       previous_month: "Previous month"
       next_month: "Next month"
       highlights_title: "Event highlights"
+      district: "{city} {district}. district"
   - type: text_block
     style: columns
     content: |-
