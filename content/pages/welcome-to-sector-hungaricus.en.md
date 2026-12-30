@@ -2,33 +2,37 @@
 title: Welcome to Sector Hungaricus
 slug: homepage
 metaTitle: Kill Team in Hungary & Budapest — Sector Hungaricus
-metaDescription: "Hungary’s biggest Kill Team community: tournaments and beginner-friendly club days in Budapest, plus an active Discord for players across Hungary."
+metaDescription: "Hungary’s biggest Kill Team community: tournaments and
+  beginner-friendly club days in Budapest, plus an active Discord for players
+  across Hungary."
 content_blocks:
   - type: banner_block
     colour: gold
     show_logo: true
-    title: "Hungary’s biggest Kill Team community"
-    content: "We run **tournaments** and **beginner-friendly club days** in Budapest. We are independent, with no ties to stores or clubs."
+    title: Hungary’s biggest Kill Team community
+    content: We run **tournaments** and **beginner-friendly club days** in Budapest.
+      Join our active Discord community that connects players across Hungary.
     buttons:
-      - label: "Join the Discord"
-        link: "https://discord.gg/EWetSArjEC"
-      - label: "See the calendar"
-        link: "/en/calendar/"
+      - label: Join the Discord
+        link: https://discord.gg/EWetSArjEC
+      - label: See the calendar
+        link: /en/calendar/
     images:
       - image: /uploads/cutout-ratlings.webp
       - image: /uploads/cutout-nobz-mob.webp
   - type: next_events
-    title: "Come and play"
-    link_label: "Full calendar"
+    title: Come and play
+    link_label: Full calendar
     count: 3
   - type: banner_block
     colour: red
     show_logo: false
-    title: "Which team are you?"
-    content: "Answer a few questions about how you like to play. We show the teams that fit you."
+    title: Which team are you?
+    content: Answer a few questions about how you like to play. We show the teams
+      that fit you.
     buttons:
-      - label: "Choose a Kill Team"
-        link: "/en/kill-team/choose-a-team/"
+      - label: Choose a Kill Team
+        link: /en/kill-team/choose-a-team/
     images:
       - image: /uploads/cutout-angels-of-death.webp
       - image: /uploads/cutout-hernkyn-yaegirs.webp
@@ -38,11 +42,12 @@ content_blocks:
   - type: link_cards
     cards:
       - image: /uploads/kt-orks-csrphgqe.jpg
-        title: "What is Kill Team?"
-        text: "A skirmish game in the Warhammer 40,000 universe. Each player controls a team of 5–14 miniatures."
-        link: "/en/kill-team/what-is-kill-team/"
+        title: What is Kill Team?
+        text: A skirmish game in the Warhammer 40,000 universe. Each player controls a
+          team of 5–14 miniatures.
+        link: /en/kill-team/what-is-kill-team/
       - image: /uploads/painting-hobby.jpg
-        title: "Painting"
-        text: "Transform your pile of grey plastic into cool looking teams."
-        link: "/en/painting-hobby/paints/"
+        title: Painting
+        text: Transform your pile of grey plastic into cool looking teams.
+        link: /en/painting-hobby/paints/
 ---

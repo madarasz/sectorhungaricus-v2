@@ -58,19 +58,29 @@ content_blocks:
       - Tomb World (2025) - Expansion with a large set of **closed terrain** and two teams: *Deathwatch* and *Canoptek Circle*.
   - type: text_block
     style: columns
-    content: |-
+    content: >-
       ## Open and closed terrain
 
+
       ### Open terrain
+
       - Separate terrain pieces (ruins, barricades, buildings) on an open game board
+
       - Operatives can climb over or onto terrain. From **Vantage** positions, operatives can shoot at enemies that hide behind lower **light** terrain.
+
       - Examples: *Volkus*, *Kill Team Starter Set*, *Armageddon*
 
+
       ### Closed terrain
+
       - Walls and doors divide the game board into rooms and corridors. Lines of sight are shorter.
+
       - Operatives can open or close the **Hatchways** between rooms. **Breach points** are terrain parts that operatives can destroy to make an opening on the wall.
+
       - The **Guard** action lets an operative wait for a later opportunity. Then the operative can interrupt an enemy action and attack that enemy.
+
       - Some weapon abilities (*Blast*, *Torrent*, *X" Devastating*) gain *Lethal 5+* in the close environment, so they can cause more damage.
+
       - Examples: *Tomb World*, *Gallowdark* (also known as *Into the Dark* or *ItD*)
   - type: text_block
     style: normal
@@ -87,7 +97,7 @@ content_blocks:
 
       - [Epicarium](https://epicarium.eu/) - Székesfehérvár
 
-      - [Taverna](https://www.tavern.hu/) - Debrecen
+      - [Taverna](https://www.tavern.hu/) - Debrecen, Miskolc
 
       - [Stork Gaming](https://storkgaming.hu/) - Győr
 

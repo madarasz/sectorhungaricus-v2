@@ -303,7 +303,7 @@ Each phase can go live alone. The first phase changes the look of all pages.
 3. **Choose a Kill Team** (done): new look. The team preview is between the questions and the card grid on all screens.
 4. **Tournament results** (done): `tournament_results` block, bar chart, winners bar.
 5. **Calendar** (done): `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. The key is in Netlify.
-6. **Home** (done): `banner_block`, `next_events`, `link_cards`. The About page has the same plain text look as the other pages.
+6. **Home** (done): `banner_block`, `next_events`, `link_cards`. The About page has the same plain text look as the other pages. The BCP player tracker has the new colours.
 
 Tests:
 
@@ -313,5 +313,4 @@ Tests:
 
 ## 9. Open points
 
-1. **31 December**: BCP had no event for this club day on 30 December 2026. The mockup shows the page with an open booking.
-2. **Logo**: the SVG files are a new drawing of the concept sheet. Use the original file if the designer has one.
+1. **Logo**: the SVG files are a new drawing of the concept sheet. Use the original file if the designer has one.

@@ -1,33 +1,37 @@
 ---
 title: Üdvözlünk a Sector Hungaricuson!
 metaTitle: Kill Team Magyarországon és Budapesten — Sector Hungaricus
-metaDescription: "Magyarország legnagyobb Kill Team közössége: versenyek és kezdőbarát klubnapok Budapesten, aktív Discord a magyarországi játékosoknak."
+metaDescription: "Magyarország legnagyobb Kill Team közössége: versenyek és
+  kezdőbarát klubnapok Budapesten, aktív Discord a magyarországi játékosoknak."
 content_blocks:
   - type: banner_block
     colour: gold
     show_logo: true
-    title: "Magyarország legnagyobb Kill Team közössége"
-    content: "**Versenyeket** és **kezdőbarát klubnapokat** szervezünk Budapesten. Függetlenek vagyunk, nem kötődünk boltokhoz vagy klubokhoz."
+    title: Magyarország legnagyobb Kill Team közössége
+    content: "**Versenyeket** és **kezdőbarát klubnapokat** szervezünk Budapesten.
+      Csatlakozz aktív Discord közösségünkhöz, ami összeköti az ország
+      játékosait!"
     buttons:
-      - label: "Gyere Discordra"
-        link: "https://discord.gg/EWetSArjEC"
-      - label: "Nézd meg a naptárt"
-        link: "/hu/calendar/"
+      - label: Gyere Discordra
+        link: https://discord.gg/EWetSArjEC
+      - label: Nézd meg a naptárt
+        link: /hu/calendar/
     images:
       - image: /uploads/cutout-ratlings.webp
       - image: /uploads/cutout-nobz-mob.webp
   - type: next_events
-    title: "Gyere játszani"
-    link_label: "Teljes naptár"
+    title: Gyere játszani
+    link_label: Teljes naptár
     count: 3
   - type: banner_block
     colour: red
     show_logo: false
-    title: "Melyik csapat illik hozzád?"
-    content: "Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik csapat illik hozzád."
+    title: Melyik csapat illik hozzád?
+    content: Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik
+      csapat illik hozzád.
     buttons:
-      - label: "Válassz Kill Teamet"
-        link: "/hu/kill-team/choose-a-team/"
+      - label: Válassz Kill Teamet
+        link: /hu/kill-team/choose-a-team/
     images:
       - image: /uploads/cutout-angels-of-death.webp
       - image: /uploads/cutout-hernkyn-yaegirs.webp
@@ -37,11 +41,12 @@ content_blocks:
   - type: link_cards
     cards:
       - image: /uploads/kt-orks-csrphgqe.jpg
-        title: "Mi az a Kill Team?"
-        text: "Skirmish játék a Warhammer 40,000 univerzumában. Minden játékos egy 5–14 figurából álló csapatot irányít."
-        link: "/hu/kill-team/what-is-kill-team/"
+        title: Mi az a Kill Team?
+        text: Skirmish játék a Warhammer 40,000 univerzumában. Minden játékos egy 5–14
+          figurából álló csapatot irányít.
+        link: /hu/kill-team/what-is-kill-team/
       - image: /uploads/painting-hobby.jpg
-        title: "Festés"
-        text: "Változtasd át a szürke műanyagkupacodat menő csapatokká!"
-        link: "/hu/painting-hobby/paints/"
+        title: Festés
+        text: Változtasd át a szürke műanyagkupacodat menő csapatokká!
+        link: /hu/painting-hobby/paints/
 ---
