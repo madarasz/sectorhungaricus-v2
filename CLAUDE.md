@@ -37,6 +37,11 @@ The site the following content collections managed through the CMS:
 - **Locales**: English (en) as default, Hungarian (hu)
 - **Processing**: Handled via `getMarkdownContent(collection, slug, locale)` in `src/lib/markdown.ts`
 
+### Locale Redirects
+- `public/_redirects` (Netlify) sends `/` and paths without a locale to `/en/` or `/hu/`: first the `nf_lang` cookie (set by the language switch in `src/contexts/LocaleContext.tsx`), then the first browser language. Hungarian is the default
+- Do not add `src/app/page.tsx`: the redirect replaces it. `next dev` always redirects `/` to `/hu/` (`next.config.ts`)
+- `tests/static-server.mjs` follows the rules of `_redirects`. `src/app/not-found.tsx` is the 404 page of both languages, texts from `content/settings/`
+
 ### Key Processing Flow
 1. **Content Creation**: CMS writes Markdown files to `content/` folders
 2. **Build-time Processing**: `src/lib/markdown.ts` processes Markdown with frontmatter using `gray-matter` and `remark`

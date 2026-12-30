@@ -28,7 +28,7 @@ function isSamePath(a: string, b: string): boolean {
 }
 
 export default function Navigation({ calendarTitle, aboutTitle, supportTitle, menuLabel, topics }: NavigationProps) {
-  const { locale, setLocale } = useLocale()
+  const { locale, saveLocale } = useLocale()
   const pathname = usePathname()
   const router = useRouter()
   const headerRef = useRef<HTMLElement>(null)
@@ -81,7 +81,7 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
 
   const switchLocale = (newLocale: Locale) => {
     if (newLocale === locale) return
-    setLocale(newLocale)
+    saveLocale(newLocale)
     // Keep the query, for example the Kill Team chooser answers and selected team
     router.push(`${getLocalizedPath(pathname, newLocale)}${window.location.search}`)
   }

@@ -41,6 +41,9 @@ collections:
       - {label: "Menu label", name: "menu_label", widget: "string", i18n: true, hint: "Name of the main menu for screen readers and the menu button on phones."}
       - {label: "Commission badge", name: "commission_label", widget: "string", i18n: true, hint: "Badge of the artists who do commissions."}
       - {label: "Footer note", name: "footer_note", widget: "string", i18n: true}
+      - {label: "Page not found: title", name: "not_found_title", widget: "string", i18n: true}
+      - {label: "Page not found: text", name: "not_found_text", widget: "string", i18n: true}
+      - {label: "Page not found: home page link", name: "not_found_link", widget: "string", i18n: true}
 
   - name: "galleries"
     label: "Galleries"

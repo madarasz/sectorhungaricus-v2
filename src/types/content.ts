@@ -31,6 +31,9 @@ export interface SiteSettings {
   menu_label: string
   commission_label: string
   footer_note: string
+  not_found_title: string
+  not_found_text: string
+  not_found_link: string
 }
 
 export interface TournamentContent {

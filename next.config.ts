@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   // Note: redirects() doesn't work with output: 'export'
   // Production redirects are handled by public/_redirects (Netlify)
-  // Development fallback is handled by not-found.tsx
+  // Development has only a redirect for the root (devConfig)
 };
 
 // `next dev` has its own directory. A build (npm run build, npm run test) overwrites .next,
@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
 const devConfig: NextConfig = {
   ...nextConfig,
   distDir: '.next-dev',
+  // `next dev` does not read public/_redirects
+  redirects: async () => [{ source: '/', destination: '/hu/', permanent: false }],
   // Next.js adds the types of distDir to this file. The build must not check the types of an old dev run
   typescript: { tsconfigPath: 'tsconfig.dev.json' },
 };

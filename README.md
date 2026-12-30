@@ -70,7 +70,7 @@ npm run test:ui
 ```
 
 The e2e tests cover:
-- ✅ **Redirects**: Root URL redirects to Hungarian locale (`/hu/`)
+- ✅ **Redirects**: Root URL redirects to the language of the visitor (saved choice, then browser language, Hungarian by default)
 - ✅ **Language**: Hungarian and English content displays correctly
 - ✅ **Rendering**: Pages load with HTTP 200 and no React errors
 - ✅ **Games**: Kill Team and Spearhead games appear on homepage

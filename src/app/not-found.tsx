@@ -1,49 +1,30 @@
-'use client'
+import Link from 'next/link'
+import { getSiteSettings } from '@/lib/markdown'
+import { Locale, getLocalizedPath } from '@/lib/locale-utils'
 
-import { useEffect } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+// Netlify serves one 404.html for all paths, so it has both languages.
+// The script of the root layout sets the language of <html> from the path, and CSS hides the other language.
+const LANGUAGES: Array<{ locale: Locale; visibility: string }> = [
+  { locale: 'hu', visibility: '[html[lang=en]_&]:hidden' },
+  { locale: 'en', visibility: '[html:not([lang=en])_&]:hidden' },
+]
 
-export default function NotFound() {
-  const pathname = usePathname()
-  const router = useRouter()
-
-  useEffect(() => {
-    // Don't redirect admin paths (preserve CMS functionality)
-    if (pathname.startsWith('/admin')) {
-      return
-    }
-
-    // Don't redirect if path already has locale
-    if (pathname.startsWith('/hu') || pathname.startsWith('/en')) {
-      return
-    }
-
-    // Don't redirect static assets
-    if (pathname.startsWith('/_next') || 
-        pathname.startsWith('/api') || 
-        pathname.startsWith('/uploads') ||
-        pathname === '/favicon.ico') {
-      return
-    }
-
-    // Redirect to Hungarian locale
-    const redirectPath = pathname === '/' ? '/hu' : `/hu${pathname}`
-    router.replace(redirectPath)
-  }, [pathname, router])
+export default async function NotFound() {
+  const pages = await Promise.all(
+    LANGUAGES.map(async (language) => ({ ...language, settings: await getSiteSettings(language.locale) }))
+  )
 
   return (
-    <div style={{ 
-      display: 'flex', 
-      justifyContent: 'center', 
-      alignItems: 'center', 
-      height: '100vh',
-      backgroundColor: '#F4F1E9',
-      fontFamily: 'system-ui, sans-serif'
-    }}>
-      <div style={{ textAlign: 'center' }}>
-        <h1 style={{ color: '#211F1F', marginBottom: '1rem' }}>Átirányítás...</h1>
-        <p style={{ color: '#211F1F' }}>Redirecting to Hungarian version...</p>
-      </div>
-    </div>
+    <main className="min-h-screen flex items-center">
+      {pages.map(({ locale, visibility, settings }) => (
+        <div key={locale} lang={locale} className={`page-width w-full py-12 ${visibility}`}>
+          <h1 className="page-title">{settings.not_found_title}</h1>
+          <p className="mt-5 text-lg">{settings.not_found_text}</p>
+          <Link href={getLocalizedPath('/', locale)} className="banner-button mt-8 bg-charcoal text-cream">
+            {settings.not_found_link}
+          </Link>
+        </div>
+      ))}
+    </main>
   )
 }

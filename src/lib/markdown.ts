@@ -284,12 +284,15 @@ export async function getNavigationTopics(locale: string): Promise<NavigationTop
   return topics.filter((topic) => topic.items.length > 0)
 }
 
+const SITE_SETTINGS_FIELDS = ['menu_label', 'commission_label', 'footer_note', 'not_found_title', 'not_found_text', 'not_found_link'] as const
+
 export async function getSiteSettings(locale: string): Promise<SiteSettings> {
-  const data = (await getMarkdownContent('settings', 'site', locale))?.data as SiteSettings | undefined
-  if (!data?.menu_label || !data.commission_label || !data.footer_note) {
-    throw new Error(`content/settings/site.${locale}.md must have menu_label, commission_label and footer_note`)
+  const data = (await getMarkdownContent('settings', 'site', locale))?.data as Partial<SiteSettings> | undefined
+  const missing = SITE_SETTINGS_FIELDS.filter((field) => !data?.[field])
+  if (missing.length) {
+    throw new Error(`content/settings/site.${locale}.md must have ${missing.join(', ')}`)
   }
-  return { menu_label: data.menu_label, commission_label: data.commission_label, footer_note: data.footer_note }
+  return Object.fromEntries(SITE_SETTINGS_FIELDS.map((field) => [field, data![field]])) as unknown as SiteSettings
 }
 
 // Highlighted events (CMS) from the given date (YYYY-MM-DD) on, the first one first

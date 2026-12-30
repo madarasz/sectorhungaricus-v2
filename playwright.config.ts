@@ -44,8 +44,6 @@ export default defineConfig({
           NEXT_DIST_DIR: STATIC_DIR,
           STATIC_DIR,
           PORT: String(STATIC_PORT),
-          // Root redirect of public/_redirects
-          ROOT_REDIRECT: '/hu/',
         },
       },
 });
