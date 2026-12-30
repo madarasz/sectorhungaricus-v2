@@ -39,10 +39,62 @@ export interface TournamentContent {
   data: {
     title: string
     date: string
-    game: string
     url: string
+    // Events before 2027 have no city and type
+    city?: string
+    type?: CalendarEventTypeId
   }
   contentHtml: string
+}
+
+export type CalendarEventTypeId = 'tournament' | 'league' | 'beginner' | 'club-day'
+
+export interface CalendarEventType {
+  id: CalendarEventTypeId
+  label: string
+  // An event has this type if its title contains one of the words. The first match in the list wins.
+  words: string[]
+  colour: 'gold' | 'charcoal' | 'red'
+  // The page also shows the name of the event
+  show_name: boolean
+  // Text about the event type, for the next event
+  note?: string
+}
+
+export type BookingSource = 'bcp' | 'metagames'
+
+export interface CalendarVenue {
+  name: string
+  // Text in the location of the calendar event
+  location_words: string
+  // Website that has the reservation pages of the venue
+  booking_source?: BookingSource
+  // Text that the reservation page has in its title
+  booking_search?: string
+}
+
+export interface EventCalendarLabels {
+  next_today: string
+  next_tomorrow: string
+  // Can use {weekday}
+  next_date: string
+  // Use {time}
+  next_time: string
+  // Use {type} and {place}
+  next_place: string
+  // Use {time}
+  open_until: string
+  no_events: string
+  reserve: string
+  booking_later: string
+  ask_discord: string
+  dates_title: string
+  view_list: string
+  view_month: string
+  show_more: string
+  previous_month: string
+  next_month: string
+  highlights_title: string
 }
 
 export interface GalleryContent {
@@ -67,6 +119,7 @@ export interface PageContent {
     hero?: string
     metaTitle?: string
     metaDescription?: string
+    content_blocks?: ContentBlock[]
   }
   contentHtml: string
 }
@@ -121,7 +174,7 @@ export interface TournamentSeason {
 }
 
 export interface ContentBlock {
-  type: 'text_block' | 'gallery_block' | 'map_block' | 'tournament_results' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
+  type: 'text_block' | 'gallery_block' | 'map_block' | 'tournament_results' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker' | 'event_calendar'
   content?: string
   style?: 'normal' | 'intro' | 'highlight' | 'columns' | 'small-print'
   block_title?: string
@@ -175,6 +228,13 @@ export interface ContentBlock {
   tracker_labels?: BcpTrackerLabels
   // Results fetched at build time. Missing when BCP was not available.
   trackerSnapshot?: TrackerSnapshot
+  // Event calendar
+  calendar_id?: string
+  // Only calendar events with this text in the title are shown
+  title_words?: string
+  event_types?: CalendarEventType[]
+  venues?: CalendarVenue[]
+  calendar_labels?: EventCalendarLabels
 }
 
 export interface BcpTrackerPlayer {

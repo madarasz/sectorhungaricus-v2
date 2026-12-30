@@ -61,7 +61,7 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
     <section
       ref={panelRef}
       aria-labelledby="kt-detail-title"
-      className="relative mt-4 md:mt-6 scroll-mt-34 lg:scroll-mt-6 border-3 border-gold bg-white text-charcoal xl:grid xl:grid-cols-[2fr_3fr] xl:items-start"
+      className="relative mt-4 md:mt-6 scroll-mt-24 lg:scroll-mt-6 border-3 border-gold bg-white text-charcoal xl:grid xl:grid-cols-[2fr_3fr] xl:items-start"
       data-testid="kt-detail"
     >
       <button

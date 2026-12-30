@@ -46,7 +46,7 @@ content_blocks:
   - type: text_block
     style: highlight
     content: 🌍 Two of our players, **Wojciech Ogrodowczyk** and **Márton Mati**,
-      are competing at the 2026 Kill Team World Championship in Barcelona.
-      [Follow their results round by
+      competed at the 2026 Kill Team World Championship in Barcelona.
+      [See their results round by
       round](/en/kill-team/world-championship-2026/).
 ---

@@ -1,6 +1,6 @@
 # Redesign 2027
 
-Status: phases 1 to 4 (section 8) are implemented. The other phases are a proposal. Work branch: `redesign-2027`.
+Status: phases 1 to 5 (section 8) are implemented. Phase 6 is a proposal. Work branch: `redesign-2027`.
 
 - Mockups: [design canvas](https://claude.ai/artifact/GWVGQrYvno9wjrHkZcoPe2) (private), page "Chosen mix"
 - Logo, colours and font: [branding/README.md](../branding/README.md)
@@ -48,7 +48,7 @@ The cut-out images are ready: `public/uploads/cutout-<team>.webp`, 27 teams, tra
 | <img src="redesign/calendar-desktop-v3.webp" width="360" alt="Calendar list view"> | <img src="redesign/calendar-month-desktop-v3.webp" width="360" alt="Calendar month view"> | <img src="redesign/calendar-phone-v3.webp" width="140" alt="Calendar on a phone"> |
 
 - The top shows the next event with a large date and two buttons: "Reserve a seat" and "Ask on Discord".
-- The strip shows the next 8 days that have an event. "Show more dates" adds the next 8. Gold is a club day, charcoal is a beginner event, red is a tournament. The type is also written on each day.
+- The strip shows the next 8 events after the event at the top. "Show more dates" adds the next 8. A tablet shows them in rows of 4. Gold is a club day, charcoal is a beginner event, red is a tournament. The type is also written on each day.
 - Each day has a "Reserve a seat" link. If the booking is not open yet, the day shows "Booking opens later" (see section 5).
 - The List/Month switch is visible from the `xl` breakpoint (1280 px). The URL keeps the state: `?view=month`. Smaller screens always show the list.
 - "Event highlights" shows the events from the CMS.
@@ -94,7 +94,7 @@ Main menu: **Calendar, Kill Team ▾, Painting ▾, Support us**, and the langua
 
 - Kill Team and Painting are topics. Each topic opens a list of its subpages.
 - The menu comes from the CMS: topics in their `order`, and subpages in their `order`. `hide-from-menu` and `menu-title` work as they do now.
-- In a topic, desktop shows a side menu with the subpages. Phone and tablet show a row that scrolls horizontally. The row scrolls to the current page when the page opens.
+- In a topic, desktop shows a side menu with the subpages. Phone and tablet show no second menu, because the main menu button has the same links. (Some phone mockups still show a row of subpages below the header.)
 - At the end of a subpage, a link opens the next subpage of the topic.
 - A third topic later needs only a new CMS entry.
 
@@ -205,7 +205,7 @@ Thus:
 
 - The build must send the header `Referer: https://sectorhungaricus.hu/`. With this header, a request outside a browser works.
 - `www.sectorhungaricus.hu` redirects to the main domain, so it needs no entry.
-- Still to do: add the key to the Netlify environment variables. Without it, the live site has no Google events.
+- The key is also in the Netlify environment variables. Without it, the live site has only the highlighted events.
 - Optional: add the Netlify preview address to the allowed websites of the key. Without it, a preview shows only the events from its build.
 
 The key is visible in the browser. This is normal for this type of key. The website restriction protects it. The key can read only public calendars.
@@ -218,15 +218,23 @@ Each venue has its own way to reserve. The CMS stores it in the `event_calendar`
 | --- | --- | --- |
 | Words in the Google location | Metagame | Contrast Phase |
 | Name on the page | Metagame Klub | Contrast Phase |
-| Fixed reservation link | https://www.metagames.hu/versenynaptar | (empty) |
-| BCP search text | (empty) | contrast |
+| Reservation website | Metagames calendar | Best Coast Pairings |
+| Text in the reservation title | Kill Team | contrast |
 
 The site finds the link in this order:
 
-1. The fixed reservation link of the venue.
-2. A BCP event with the same date and start time (only for a venue with a BCP search text).
-3. A BCP link in the description of the Google event. Tournaments at other places use this.
-4. No link: the page shows "Booking opens later". If this is the large event at the top, "Ask on Discord" becomes its red button.
+1. An event on the reservation website of the venue, on the same day and with the text in its title. On BCP, the start time must also be the same.
+2. A BCP link in the description of the Google event. Tournaments at other places use this.
+3. No link: the page shows "Booking opens later". If this is the large event at the top, "Ask on Discord" becomes its red button.
+
+**Metagames.** The calendar page of Metagames loads its events as JSON. Each event has an ID, a title and a start time, and `https://www.metagames.hu/versenynaptar?esemeny={id}` opens it:
+
+```
+GET https://www.metagames.hu/versenynaptar?-.1-calendar
+    &start={today}&end={end}&timezone=Europe%2FBudapest
+```
+
+The answer has no CORS header, so a browser on our site cannot read it. The Netlify function `netlify/functions/metagames-events.mts` reads it and gives it to the browser. All visitors share one answer for 5 minutes, so Metagames gets few requests. The build reads Metagames directly. `next dev` has no Netlify functions, so locally the links come from the server when the page loads.
 
 **BCP search.** BCP has a search in the API that the site already uses for the player tracker. It needs no login, and a browser on our site can call it. One request returns all Contrast Phase events:
 
@@ -293,7 +301,7 @@ Each phase can go live alone. The first phase changes the look of all pages.
 2. **Text blocks** (done): new `text_block` styles, new look of galleries and artists. Move the content from the removed blocks, English and Hungarian. Add `map_block`.
 3. **Choose a Kill Team** (done): new look. The team preview is between the questions and the card grid on all screens.
 4. **Tournament results** (done): `tournament_results` block, bar chart, winners bar.
-5. **Calendar**: `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. Add the key to Netlify.
+5. **Calendar** (done): `src/lib/calendar.ts`, BCP search in `src/lib/bcp.ts`, `event_calendar` block, highlighted events. The key is in Netlify.
 6. **Home**: `banner_block`, `next_events`, `link_cards`. This phase needs phase 5.
 
 Tests:

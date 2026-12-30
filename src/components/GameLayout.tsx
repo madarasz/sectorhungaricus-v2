@@ -18,7 +18,7 @@ export default function GameLayout({ topic, currentSubpage, locale }: GameLayout
   const next = currentIndex >= 0 ? topic.items[currentIndex + 1] : undefined
 
   return (
-    <div className="page-width grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13.75rem_minmax(0,1fr)] gap-6 lg:gap-12 lg:pt-6 pb-14 lg:pb-20">
+    <div className="page-width grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13.75rem_minmax(0,1fr)] gap-6 lg:gap-12 pt-6 pb-14 lg:pb-20">
       <SubpageNav topic={topic} currentHref={currentHref} />
       <div className="max-w-5xl" data-testid="subpage-content">
         <SubpageRenderer subpage={currentSubpage} locale={locale} />

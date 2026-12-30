@@ -1,16 +1,72 @@
 ---
 title: Naptár
-hero: Kiemelt események
+content_blocks:
+  - type: event_calendar
+    calendar_id: "8f4686588b375a4e84aa7e05f4ab6a464ed10eedd866aa58bd7f2164f1916121@group.calendar.google.com"
+    title_words: "Kill Team"
+    event_types:
+      - id: tournament
+        label: "Verseny"
+        words: ["verseny"]
+        colour: red
+        show_name: true
+      - id: league
+        label: "Liga"
+        words: ["liga"]
+        colour: red
+        show_name: true
+      - id: beginner
+        label: "Kezdő este"
+        words: ["kezdő", "rookie"]
+        colour: charcoal
+        show_name: false
+        note: "Ha nincs saját csapatod, tudunk kölcsönadni egyet."
+      - id: club-day
+        label: "Klubnap"
+        words: ["klub", "club", "gameday"]
+        colour: gold
+        show_name: false
+        note: "Ha nincs saját csapatod, tudunk kölcsönadni egyet."
+    venues:
+      - name: "Metagame Klub"
+        location_words: "Metagame"
+        booking_source: metagames
+        booking_search: "Kill Team"
+      - name: "Contrast Phase"
+        location_words: "Contrast Phase"
+        booking_source: bcp
+        booking_search: "contrast"
+    calendar_labels:
+      next_today: "Játssz velünk Kill Teamet ma"
+      next_tomorrow: "Játssz velünk Kill Teamet holnap"
+      next_date: "Játssz velünk Kill Teamet"
+      next_time: "{time}-kor"
+      next_place: "{type}, {place}."
+      open_until: "Zárás: {time}."
+      no_events: "Jelenleg nincs meghirdetett időpont"
+      reserve: "Foglalj helyet"
+      booking_later: "Foglalás később"
+      ask_discord: "Kérdezz Discordon"
+      dates_title: "Következő időpontok"
+      view_list: "Lista"
+      view_month: "Hónap"
+      show_more: "További időpontok"
+      previous_month: "Előző hónap"
+      next_month: "Következő hónap"
+      highlights_title: "Kiemelt események"
+  - type: text_block
+    style: columns
+    content: |-
+      ### Klubnapok, kezdő események
+
+      Közvetlen, barátságos események minden tapasztalati szintű játékos számára. Ezeken a könnyed összejöveteleken a szórakoztató játékokon, a tanuláson és a közösségi kapcsolatok építésén van a hangsúly, versenynyomás nélkül. A klubnapok kötetlen alkalmak, ahol Kill Teamet játszhatsz. A kezdő események új játékosoknak szólnak. Ha nincs saját csapatod, tudunk kölcsönadni egyet. Kérjük, ezt előre egyeztesd a szervezőkkel. Kérdés esetén keress minket a [\#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115) Discord-csatornán.
+
+      - **Metagames**: Minden hétfőn tartunk eseményt. A klubnapok és a kezdő események váltják egymást, így mindkettőre kéthetente kerül sor. Kérjük, foglalj helyet a [Metagames versenynaptárában](https://www.metagames.hu/versenynaptar).
+      - **Contrast Phase**: Klubnap minden csütörtökön, kezdő esemény minden második pénteken van. Kérjük, foglalj helyet a BCP-n. A részleteket az esemény leírásában találod.
+
+      ### Versenyek
+      Kompetitív megmérettetések, díjakkal a legjobban teljesítők számára. Általában három meccset játszunk egy hétvégi nap alatt.
+
+      ### Ligák
+      A versenyekhez hasonlító események, de egy meccs lejátszására általában 2-4 heted van.
 ---
-### Klubnapok, kezdő események
-
-Közvetlen, barátságos események minden tapasztalati szintű játékos számára. Ezeken a könnyed összejöveteleken a szórakoztató játékokon, a tanuláson és a közösségi kapcsolatok építésén van a hangsúly, versenynyomás nélkül. A klubnapok kötetlen alkalmak, ahol Kill Teamet játszhatsz. A kezdő események új játékosoknak szólnak. Ha nincs saját csapatod, tudunk kölcsönadni egyet. Kérjük, ezt előre egyeztesd a szervezőkkel. Kérdés esetén keress minket a [\#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115) Discord-csatornán.
-
-- **Metagames**: Minden hétfőn tartunk eseményt. A klubnapok és a kezdő események váltják egymást, így mindkettőre kéthetente kerül sor. Kérjük, foglalj helyet a [Metagames versenynaptárában](https://www.metagames.hu/versenynaptar).
-- **Contrast Phase**: Klubnap minden csütörtökön, kezdő esemény minden második pénteken van. Kérjük, foglalj helyet a BCP-n. A részleteket az esemény leírásában találod.
-
-### Versenyek
-Kompetitív megmérettetések, díjakkal a legjobban teljesítők számára. Általában három meccset játszunk egy hétvégi nap alatt.
-
-### Ligák
-A versenyekhez hasonlító események, de egy meccs lejátszására általában 2-4 heted van.

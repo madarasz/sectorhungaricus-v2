@@ -5,6 +5,7 @@ import MapBlock from './MapBlock'
 import TournamentResultsBlock from './TournamentResultsBlock'
 import ArtistBlock from './ArtistBlock'
 import KillTeamChooser from './kill-team-chooser/KillTeamChooser'
+import EventCalendarBlock from './event-calendar/EventCalendarBlock'
 import BcpPlayerTracker from './bcp-player-tracker/BcpPlayerTracker'
 
 interface ContentBlockRendererProps {
@@ -28,6 +29,8 @@ export default function ContentBlockRenderer({ block, locale }: ContentBlockRend
       return <KillTeamChooser block={block as ContentBlock & { type: 'kill_team_chooser' }} locale={locale} />
     case 'bcp_player_tracker':
       return <BcpPlayerTracker block={block as ContentBlock & { type: 'bcp_player_tracker' }} locale={locale} />
+    case 'event_calendar':
+      return <EventCalendarBlock block={block as ContentBlock & { type: 'event_calendar' }} locale={locale} />
     default:
       return null
   }

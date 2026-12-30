@@ -3,10 +3,11 @@ import path from 'path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
-import { ContentBlock, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic, SiteSettings, SubpageContent } from '@/types/content'
+import { ContentBlock, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic, SiteSettings, SubpageContent, TournamentContent } from '@/types/content'
 import { generateImageVariants } from './imageVariants'
 import { STORE_BOX_ATTRIBUTE } from './storeBoxes'
 import { TrackerSnapshot, fetchTrackerSnapshot } from './bcp'
+import { HighlightedEvent, dateOf } from './calendar'
 import { getTournamentSeasons } from './tournamentResults'
 
 const contentDirectory = path.join(process.cwd(), 'content')
@@ -176,8 +177,7 @@ export async function getMarkdownContent(collection: string, slug: string, local
     .process(content)
   const contentHtml = processedContent.toString()
 
-  // Process content blocks for subpages
-  if (collection === 'subpages' && data.content_blocks) {
+  if ((collection === 'subpages' || collection === 'pages') && data.content_blocks) {
     data.content_blocks = await processContentBlocks(data.content_blocks as ContentBlock[], locale)
   }
 
@@ -290,6 +290,19 @@ export async function getSiteSettings(locale: string): Promise<SiteSettings> {
     throw new Error(`content/settings/site.${locale}.md must have menu_label, commission_label and footer_note`)
   }
   return { menu_label: data.menu_label, commission_label: data.commission_label, footer_note: data.footer_note }
+}
+
+// Highlighted events (CMS) from the given date (YYYY-MM-DD) on, the first one first
+export async function getHighlightedEvents(from: string): Promise<HighlightedEvent[]> {
+  const events = (await getAllContent('tournaments')) as unknown as TournamentContent[]
+  return events
+    .map(({ slug, data }) => ({ slug, ...data, start: new Date(data.date).toISOString() }))
+    .filter(({ start }) => dateOf(start) >= from)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map(({ slug, title, start, url, city, type }) => {
+      if (!city || !type) throw new Error(`Highlighted event "${slug}" must have a city and a type`)
+      return { slug, title, start, url, city, type }
+    })
 }
 
 // Empty optional number fields from the CMS can be saved as an empty string

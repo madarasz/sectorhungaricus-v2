@@ -29,7 +29,7 @@ This is a **static Next.js site** using **static export** (`output: 'export'`) w
 The site the following content collections managed through the CMS:
 
 1. **Topics** (`content/games/`) - Topics of the main menu (Kill Team, Painting) with multilingual support
-2. **Pages** (`content/pages/`) - General site pages
+2. **Pages** (`content/pages/`) - General site pages. They can use the same content blocks as the subpages
 3. **Settings** (`content/settings/`) - Texts that all pages show (menu label, commission badge, footer note)
 
 ### Multilingual Content System
@@ -93,6 +93,12 @@ The `src/lib/markdown.ts` utilities handle:
 
 ### Tournament Results (`tournament_results` block)
 - `src/lib/tournamentResults.ts` reads `scripts/results.json` (written by `npm run points`) at build time and gives the page only the data that it shows. Texts and invitational winners come from the block (CMS)
+
+### Calendar (`event_calendar` block)
+- `src/lib/calendar.ts` reads Google Calendar (regular events) and merges it with the highlighted events of the CMS (`content/tournaments/`, label "Highlighted events"). The build puts the events in the HTML, the browser loads them again on each visit. If a request fails, the page keeps the earlier events
+- Env variable `NEXT_PUBLIC_GOOGLE_CALENDAR_API_KEY` (`.env.local`, Netlify). The key works only from `http://localhost:3000` and the live site; other ports show the events of the build
+- Event types (words in the title), venues, reservation links and all texts are in the block (CMS). Reservation links come from BCP (`searchEvents` in `src/lib/bcp.ts`, same start time) or Metagames (`src/lib/metagames.ts`, same day). Metagames has no CORS header: the browser uses the Netlify function `netlify/functions/metagames-events.mts`, which `next dev` does not have. A future highlighted event without `city` or `type` fails the build
+- **Code**: `src/components/content-blocks/event-calendar/`. **Tests**: `tests/calendar-logic.spec.ts` (no page), `tests/calendar.spec.ts`, helpers in `tests/helpers/calendar.ts`; `tests/fixtures.ts` mocks Google Calendar
 
 ## Responsive Design Guidelines
 

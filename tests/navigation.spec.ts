@@ -38,9 +38,8 @@ test.describe('Navigation Tests', () => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(lastItem.href);
 
-    // The subpage row scrolls to the current page
-    const current = page.getByTestId('subpage-nav').getByText(lastItem.title, { exact: true });
-    await expect(current).toBeInViewport({ ratio: 1 });
+    // The menu button is the only menu on a phone
+    await expect(page.getByTestId('subpage-nav')).toBeHidden();
 
     const menuButton = page.getByTestId('mobile-menu-button');
     const menu = page.getByTestId('mobile-menu');

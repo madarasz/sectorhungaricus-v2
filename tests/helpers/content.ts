@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings, TournamentResultsLabels, InvitationalWinner } from '@/types/content';
+import { dateOf, type HighlightedEvent } from '@/lib/calendar';
+import type { BcpTrackerLabels, BcpTrackerPlayer, ContentBlock, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings, TournamentResultsLabels, InvitationalWinner } from '@/types/content';
 
 // Tests read the expected texts from the CMS content, so content and translation changes do not break them
 
@@ -104,11 +105,22 @@ export function galleryImageCount(slug: string): number {
 }
 
 // Tournaments on or after the given date, earliest first
-export function upcomingTournaments(now: Date): Array<{ title: string; date: Date }> {
+// Block of the calendar page
+export function calendarBlock(locale: Locale): ContentBlock {
+  const blocks = pageContentBlocks('calendar', locale);
+  return blocks.find(({ type }) => type === 'event_calendar')!;
+}
+
+export function pageContentBlocks(slug: string, locale: Locale): ContentBlock[] {
+  return readContent('pages', slug, locale).data.content_blocks as ContentBlock[];
+}
+
+// Highlighted events (CMS) from the date (YYYY-MM-DD) on
+export function highlightedEvents(from: string): HighlightedEvent[] {
   return readCollection('tournaments')
-    .map(({ data }) => ({ title: data.title as string, date: new Date(data.date as string) }))
-    .filter(({ date }) => date >= now)
-    .sort((a, b) => a.date.getTime() - b.date.getTime());
+    .map(({ slug, data }) => ({ ...data, slug, start: new Date(data.date as string).toISOString() }) as unknown as HighlightedEvent)
+    .filter(({ start }) => dateOf(start) >= from)
+    .sort((a, b) => a.start.localeCompare(b.start));
 }
 
 // Replaces {name} placeholders of a CMS label

@@ -30,20 +30,6 @@ collections:
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
       - {label: "Featured Image", name: "featuredImage", widget: "image", required: false}
 
-  - name: "pages"
-    label: "Pages"
-    folder: "content/pages"
-    create: true
-    slug: "{{slug}}"
-    i18n: true
-    fields:
-      - {label: "Title", name: "title", widget: "string", i18n: true}
-      - {label: "Slug", name: "slug", widget: "string"}
-      - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
-      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
-      - {label: "Hero", name: "hero", widget: "markdown", i18n: true, required: false}
-      - {label: "Body", name: "body", widget: "markdown", i18n: true}
-
   - name: "settings"
     label: "Settings"
     folder: "content/settings"
@@ -93,23 +79,18 @@ collections:
         required: true
 
   - name: "tournaments"
-    label: "Tournaments"
+    label: "Highlighted events"
+    label_singular: "Highlighted event"
     folder: "content/tournaments"
     create: true
     slug: "{{slug}}"
     i18n: false
     fields:
-      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Title", name: "title", widget: "string", hint: "Name without the city."}
       - {label: "Date", name: "date", widget: "datetime"}
-      - label: "Game"
-        name: "game"
-        widget: "relation"
-        collection: "games"
-        search_fields: ["title"]
-        value_field: "{{slug}}"
-        display_fields: ["title"]
-        required: true
-      - {label: "Url", name: "url", widget: "string"}
+      - {label: "City", name: "city", widget: "string", hint: "The large text on the calendar page."}
+      - {label: "Type", name: "type", widget: "select", options: ["tournament", "league", "beginner", "club-day"]}
+      - {label: "Url", name: "url", widget: "string", hint: "If the event is also in Google Calendar with the same BCP address, the page shows it only once."}
 
   - name: "killteams"
     label: "Kill Teams"
@@ -230,10 +211,12 @@ collections:
         search_fields: ["title"]
         value_field: "{{slug}}"
         display_fields: ["title"]
-      - label: "Content Blocks"
+      - &content_blocks
+        label: "Content Blocks"
         name: "content_blocks"
         widget: "list"
         i18n: true
+        required: false
         types:
           - label: "Text Block"
             name: "text_block"
@@ -396,3 +379,69 @@ collections:
                   - {label: "No rounds yet", name: "no_rounds", widget: "string"}
                   - {label: "Load error", name: "error", widget: "string"}
                   - {label: "BCP event link", name: "event_link", widget: "string"}
+          - label: "Event Calendar"
+            name: "event_calendar"
+            widget: "object"
+            hint: "For the Calendar page. The regular events come from Google Calendar, the highlighted events from the collection Highlighted events."
+            fields:
+              - {label: "Google Calendar ID", name: "calendar_id", widget: "string", hint: "In Google Calendar: Settings of the calendar, Integrate calendar, Calendar ID."}
+              - {label: "Required text in the title", name: "title_words", widget: "string", hint: "The page shows only the calendar events with this text in the title."}
+              - label: "Event types"
+                name: "event_types"
+                widget: "list"
+                summary: "{{fields.label}}"
+                hint: "The first type with a matching word wins."
+                fields:
+                  - {label: "Type", name: "id", widget: "select", options: ["tournament", "league", "beginner", "club-day"]}
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Words in the title", name: "words", widget: "list", hint: "Separate the words with a comma. One matching word is sufficient."}
+                  - {label: "Colour", name: "colour", widget: "select", options: ["gold", "charcoal", "red"]}
+                  - {label: "Show the name of the event", name: "show_name", widget: "boolean", default: false, required: false}
+                  - {label: "Note", name: "note", widget: "string", required: false, hint: "Text about this type for the next event at the top of the page."}
+              - label: "Venues"
+                name: "venues"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - {label: "Name", name: "name", widget: "string"}
+                  - {label: "Text in the Google location", name: "location_words", widget: "string"}
+                  - {label: "Reservation website", name: "booking_source", widget: "select", options: [{label: "Best Coast Pairings", value: "bcp"}, {label: "Metagames calendar", value: "metagames"}], required: false}
+                  - {label: "Text in the reservation title", name: "booking_search", widget: "string", required: false, hint: "The page looks for an event with this text on the reservation website, on the same day (BCP: also the same start time). If there is none, the page shows Booking opens later."}
+              - label: "Labels"
+                name: "calendar_labels"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Next event: today", name: "next_today", widget: "string"}
+                  - {label: "Next event: tomorrow", name: "next_tomorrow", widget: "string"}
+                  - {label: "Next event: later", name: "next_date", widget: "string", hint: "Can use {weekday}"}
+                  - {label: "Next event: time", name: "next_time", widget: "string", hint: "Use {time}. The page shows it after the text above."}
+                  - {label: "Next event: place", name: "next_place", widget: "string", hint: "Use {type} and {place}"}
+                  - {label: "Open until", name: "open_until", widget: "string", hint: "Use {time}"}
+                  - {label: "No events", name: "no_events", widget: "string"}
+                  - {label: "Reserve a seat", name: "reserve", widget: "string"}
+                  - {label: "Booking opens later", name: "booking_later", widget: "string"}
+                  - {label: "Ask on Discord", name: "ask_discord", widget: "string"}
+                  - {label: "Title of the dates", name: "dates_title", widget: "string"}
+                  - {label: "List view", name: "view_list", widget: "string"}
+                  - {label: "Month view", name: "view_month", widget: "string"}
+                  - {label: "Show more dates", name: "show_more", widget: "string"}
+                  - {label: "Previous month", name: "previous_month", widget: "string"}
+                  - {label: "Next month", name: "next_month", widget: "string"}
+                  - {label: "Title of the highlights", name: "highlights_title", widget: "string"}
+
+  - name: "pages"
+    label: "Pages"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    i18n: true
+    fields:
+      - {label: "Title", name: "title", widget: "string", i18n: true}
+      - {label: "Slug", name: "slug", widget: "string"}
+      - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
+      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
+      - {label: "Hero", name: "hero", widget: "markdown", i18n: true, required: false}
+      - {label: "Body", name: "body", widget: "markdown", i18n: true, required: false}
+      # Same blocks as the subpages
+      - *content_blocks
