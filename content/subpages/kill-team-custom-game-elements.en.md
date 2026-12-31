@@ -33,6 +33,8 @@ content_blocks:
       Official terrain is expensive (~30k Ft), but very nice and detailed. The community also makes map packs for these sets, so you will have "balanced and fair" layouts. The most popular ones are:
 
 
+      - {kill-team-armageddon}
+
       - {killzone-tomb-world} - Very similar to Gallowdark, but with teleporters and scatter terrain
 
       - {killzone-volkus} (also in the *Hivestorm* box)

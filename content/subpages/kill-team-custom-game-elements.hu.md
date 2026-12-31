@@ -33,6 +33,8 @@ content_blocks:
       A hivatalos terep drága (~30e Ft), de nagyon szép és részletes. A közösség térképcsomagokat is készít ezekhez, így "kiegyensúlyozott és fair" elrendezéseket kapsz. A legnépszerűbbek:
 
 
+      - {kill-team-armageddon}
+
       - {killzone-tomb-world} - A Gallowdark-hoz nagyon hasonló, de teleportálókkal és elszórt terep elemekkel
 
       - {killzone-volkus} (a *Hivestorm* dobozban is benne van)

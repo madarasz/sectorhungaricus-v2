@@ -69,6 +69,17 @@ test.describe('Home page', () => {
     }
   });
 
+  test('each link card ends with its link label', async ({ page }) => {
+    await page.goto('/hu/');
+    const { cards } = pageContentBlocks(HOME, 'hu').find(({ type }) => type === 'link_cards')!;
+    const links = page.getByTestId('link-cards').getByRole('link');
+    await expect(links).toHaveCount(cards!.length);
+    for (const [index, { link, link_label }] of cards!.entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', link);
+      await expect(links.nth(index).getByTestId('link-card-label')).toHaveText(link_label);
+    }
+  });
+
   test('images and internal links of the blocks exist', async () => {
     for (const locale of ['en', 'hu'] as Locale[]) {
       const paths = [`/${locale}/calendar/`, ...readCollection('subpages', locale).map(({ data }) => `/${locale}/${data.game}/${data.slug}/`)];

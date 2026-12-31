@@ -142,7 +142,7 @@ All texts of a block come from the CMS. The code has no default texts and no loc
 | --- | --- | --- |
 | `banner_block` | Home | Colour, title, text, buttons (label, link), show logo, cut-out images |
 | `next_events` | Home | Title, number of events, link label |
-| `link_cards` | Home, subpages | List of image, title, text, link |
+| `link_cards` | Home, subpages | List of image, title, text, link, link label |
 | `event_calendar` | Calendar | Labels, event types, venues (see section 5) |
 | `tournament_results` | Results | Labels, winners (season, name) |
 | `map_block` | I want to play | Title, Google My Maps ID |

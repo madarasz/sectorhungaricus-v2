@@ -110,6 +110,7 @@ export interface LinkCard {
   title: string
   text: string
   link: string
+  link_label: string
 }
 
 export interface GalleryContent {

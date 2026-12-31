@@ -63,6 +63,25 @@
     line-height: 1.02;
   }
 
+  /* Full-width link with an arrow to the next page. Can also be the last line of a larger link. */
+  .next-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+    border-block: 3px solid currentColor;
+    font-family: var(--font-russo), "Arial Black", sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .next-link:hover,
+  a:hover > .next-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .nav-item {
     display: inline-flex;
     align-items: center;

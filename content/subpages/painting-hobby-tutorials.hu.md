@@ -2,7 +2,7 @@
 title: Oktatóanyagok
 hide-title: false
 slug: tutorials
-order: 3
+order: 4
 game: painting-hobby
 content_blocks:
   - type: text_block

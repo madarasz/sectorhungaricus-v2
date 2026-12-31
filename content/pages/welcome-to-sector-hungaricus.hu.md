@@ -45,8 +45,10 @@ content_blocks:
         text: Skirmish játék a Warhammer 40,000 univerzumában. Minden játékos egy 5–14
           figurából álló csapatot irányít.
         link: /hu/kill-team/what-is-kill-team/
+        link_label: Tovább az ismertetőhöz
       - image: /uploads/painting-hobby.jpg
         title: Festés
         text: Változtasd át a szürke műanyagkupacodat menő csapatokká!
         link: /hu/painting-hobby/paints/
+        link_label: Tovább a festéshez
 ---

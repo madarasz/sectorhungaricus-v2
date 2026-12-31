@@ -2,7 +2,7 @@
 title: Our Artists
 hide-title: false
 slug: our-artists
-order: 4
+order: 5
 game: painting-hobby
 content_blocks:
   - type: text_block

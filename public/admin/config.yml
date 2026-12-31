@@ -479,6 +479,7 @@ collections:
                   - {label: "Title", name: "title", widget: "string"}
                   - {label: "Text", name: "text", widget: "string"}
                   - {label: "Link", name: "link", widget: "string", hint: "For example /en/kill-team/what-is-kill-team/"}
+                  - {label: "Link Label", name: "link_label", widget: "string", hint: "Text with an arrow at the bottom of the card"}
 
   - name: "pages"
     label: "Pages"

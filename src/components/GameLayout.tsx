@@ -25,7 +25,7 @@ export default function GameLayout({ topic, currentSubpage, locale }: GameLayout
         {next && (
           <Link
             href={next.href}
-            className="mt-12 flex items-center justify-between min-h-16 border-y-3 border-charcoal font-display text-xl hover:underline underline-offset-4"
+            className="next-link mt-12"
             data-testid="next-subpage"
           >
             {next.title}

@@ -46,8 +46,10 @@ content_blocks:
         text: A skirmish game in the Warhammer 40,000 universe. Each player controls a
           team of 5–14 miniatures.
         link: /en/kill-team/what-is-kill-team/
+        link_label: Continue to the introduction
       - image: /uploads/painting-hobby.jpg
         title: Painting
         text: Transform your pile of grey plastic into cool looking teams.
         link: /en/painting-hobby/paints/
+        link_label: Continue to painting
 ---
