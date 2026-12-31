@@ -60,11 +60,11 @@ content_blocks:
     content: |-
       ### Club Days
 
-      Club days are open sessions where you can play Kill Team. They are relaxed, and players of all experience levels are welcome. The focus is on fun games and on the community, without competitive pressure.
+      Club days are open sessions where you can play Kill Team. They are relaxed, and players of all experience levels are welcome. The focus is on fun and on the community, not on the result.
 
       ### Beginner Events
 
-      Beginner events are for new players. You can learn the game in a relaxed group, without competitive pressure. If you need a team for a beginner event or a club day, we can lend you one. Please ask the organizers in advance.
+      We organize beginner events for new players. Here you can learn the game in a friendly group. If you do not have your own team, we can lend you one for a beginner event or a club day. Please ask the organizers in advance.
 
       ---
 

@@ -60,11 +60,11 @@ content_blocks:
     content: |-
       ### Klubnapok
 
-      A klubnapok kötetlen alkalmak, ahol Kill Teamet játszhatsz. Közvetlen, barátságos események, minden tapasztalati szintű játékost szívesen látunk. A szórakoztató játékokon és a közösségen van a hangsúly, versenynyomás nélkül.
+      A klubnapok kötetlen alkalmak, ahol Kill Teamet játszhatsz. Közvetlen, barátságos események, minden tapasztalati szintű játékost szívesen látunk. A szórakozáson és a közösségen van a hangsúly, nem az eredményen.
 
       ### Kezdőnapok
 
-      A kezdőnapok új játékosoknak szólnak. Barátságos társaságban, versenynyomás nélkül tanulhatod meg a játékot. Ha a kezdőnapra vagy a klubnapra nincs saját csapatod, tudunk kölcsönadni egyet. Kérjük, ezt előre egyeztesd a szervezőkkel.
+      A kezdőnapokat új játékosoknak szervezzük, itt barátságos társaságban tanulhatod meg a játékot. Ha nincs saját csapatod, a kezdőnapra és a klubnapra is tudunk kölcsönadni egyet. Kérjük, ezt előre egyeztesd a szervezőkkel.
 
       ---
 
