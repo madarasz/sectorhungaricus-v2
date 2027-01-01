@@ -24,11 +24,11 @@ interface EventCalendarProps {
 
 export default function EventCalendar({ data, labels, locale }: EventCalendarProps) {
   const { events, today } = useCalendarEvents(data)
-  const [view, setView] = useState<View>('list')
+  const [view, setView] = useState<View>('month')
   const [shownDates, setShownDates] = useState(DATES_STEP)
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get(VIEW_PARAM) === 'month') setView('month')
+    if (new URLSearchParams(window.location.search).get(VIEW_PARAM) === 'list') setView('list')
   }, [])
 
   const [next, ...later] = events
@@ -37,14 +37,15 @@ export default function EventCalendar({ data, labels, locale }: EventCalendarPro
   function changeView(value: string) {
     setView(value as View)
     const params = new URLSearchParams(window.location.search)
-    if (value === 'month') params.set(VIEW_PARAM, value)
+    if (value === 'list') params.set(VIEW_PARAM, value)
     else params.delete(VIEW_PARAM)
     const query = params.toString()
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}`)
   }
 
-  const isMonth = view === 'month'
-  const viewSwitch = (
+  // The list has no dates when there is only one event
+  const isMonth = view === 'month' || later.length === 0
+  const viewSwitch = later.length > 0 && (
     <div className="hidden xl:block shrink-0">
       <Switch
         label={labels.dates_title}

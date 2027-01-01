@@ -17,8 +17,10 @@ interface MonthViewProps {
 const ARROW_BUTTON = 'grid place-items-center size-12 border-3 border-charcoal cursor-pointer hover:bg-charcoal hover:text-cream disabled:opacity-30 disabled:pointer-events-none'
 
 export default function MonthView({ events, today, labels, locale, viewSwitch }: MonthViewProps) {
-  // The next event is above the calendar, so the first month is the month of the event after it
-  const [month, setMonth] = useState(() => monthStart((events[1] ?? events[0]).date))
+  const [selectedMonth, setMonth] = useState<string>()
+  // The next event is above the calendar, so the first month is the month of the event after it.
+  // It follows the events that the browser loads, until the visitor selects a month
+  const month = selectedMonth ?? monthStart((events[1] ?? events[0]).date)
   const days = monthDays(month)
 
   return (

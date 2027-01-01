@@ -3,6 +3,7 @@ title: Fotózás
 hide-title: false
 slug: photography
 order: 3
+hide-from-menu: null
 game: painting-hobby
 content_blocks:
   - type: text_block
@@ -12,40 +13,67 @@ content_blocks:
   - type: text_block
     style: normal
     content: >-
-      ### Előkészület
+      ### Mire van szükséged?
 
 
-      - **Fény**: Tegyél két nappali fényű (kb. 5600K) lámpát a figura elé, kissé jobbra és balra. Ha túl éles az árnyék, tegyél pauszpapírt a lámpák elé. Csak egy lámpád van? A másik oldalra állíts fehér papírt, ami visszaveri a fényt.
+      - **Telefon** vagy fényképezőgép
 
-      - **Zavaró fények**: Ne használj vakut, húzd be a függönyt, és kapcsold le a többi lámpát.
+      - **Egy jó lámpa**: Ez a legfontosabb. Legyen erős és nappali fényű (kb. 5600K)! Állítható, hajlítható karral könnyebb megtalálni a legjobb szöget.
 
-      - **Háttér**: Használj egyszínű, matt papírt, és hajlítsd ívesre, hogy ne látszódjon törésvonal. Világos háttér előtt jobban látszanak a részletek, a sötét háttér hangulatosabb.
+      - **Háttér**: Egyszínű, matt papír. Világos háttér előtt jobban látszanak a részletek, a sötét háttér hangulatosabb. A figura fő színe és világossága is számít: a háttér üssön el tőle! Sötét figurához világos, világos figurához sötét papír illik. A középszürke szinte mindenhez jó.
+
+      - **Állvány**: Egy stabil támasz is megteszi, például egy halom könyv.
+
+      - **Fehér papír** *(extra)*: Visszaveri a lámpa fényét a figura árnyékos oldalára.
+
+      - **Második lámpa** *(extra)*: Megvilágítja a másik oldalt. Jobb, mint a fehér papír.
+
+      - **Pauszpapír** *(extra)*: Tedd a lámpa elé, ha túl éles az árnyék!
   - type: text_block
     style: normal
     content: >-
       ### A fotó elkészítése
 
 
-      - **Stabilitás**: Tedd állványra vagy támaszd meg a telefont, és használj időzítőt, hogy ne mozduljon be a kép.
+      - **Fény**: Ne használj vakut, húzd be a függönyt, és kapcsold le a szoba többi lámpáját! Lehetséges beállítások:
+        - **Egy lámpa**: Tedd a figura elé, kissé oldalra és feljebb, és döntsd lefelé! Ne legyen túl magasan, mert akkor a figura eleje sötét marad!
+        - **Egy lámpa és fehér papír**  *(extra)*: A lámpa ugyanott van. A papírt állítsd a másik oldalra, hogy világosabbak legyenek az árnyékok!
+        - **Két lámpa**  *(extra)*: Tegyél egyet-egyet a figura két oldalára, kb. 45 fokos szögben, a figura magasságába vagy kicsit feljebb! Két egyforma lámpa egyenletes fényt ad. Ha a második gyengébb (az első 30–50%-a), jobban megmaradnak az árnyékok, és térbelibb a figura.
 
-      - **Távolság**: Menj olyan közel, hogy a figura kitöltse a képet, de még éles maradjon. Digitális zoomot ne használj.
+      - **Háttér**: Hajlítsd ívesre a papírt a figura mögött, hogy ne látszódjon törésvonal!
 
-      - **Fókusz**: Koppints a figurára a képernyőn. A portré módot kapcsold ki, mert a figura egy részét is elmoshatja.
+      - **Stabilitás**: Használj időzítőt! Amikor megérinted a kioldógombot, a telefon megmozdul. Az időzítő alatt újra megáll, így nem mozdul be a kép.
 
-      - **Magasság**: Fotózz a figura szemmagasságából. A járműveket kicsit magasabbról fotózd.
+      - **Távolság**: Menj olyan közel, hogy a figura kitöltse a képet, de még éles maradjon! Digitális zoomot ne használj!
 
-      - **Szög**: Forgasd körbe a figurát, és készíts több képet. A legjobb szögből a fontos részletek és a fegyverek is látszanak.
+      - **Fókusz**: Koppints a figurára a képernyőn! A portré módot kapcsold ki, mert a figura egy részét is elmoshatja!
 
-      - **Ha fényképezőgéped van**: Állíts be szűk rekeszt (f/11–f/16) és alacsony ISO-t (100), hogy az egész figura éles legyen. Ehhez állvány kell.
+      - **Magasság**: Fotózz a figura szemmagasságából! Ha a lencse túl magasan van, fordítsd fejjel lefelé a telefont, így a lencse lejjebb kerül! Az elmentett kép nem lesz fejjel lefelé. A járműveket kicsit magasabbról fotózd!
+
+      - **Szög**: Forgasd körbe a figurát, és készíts több képet! A legjobb szögből a fontos részletek és a fegyverek is látszanak.
+
+      - **Pro beállítások**: Használd a telefonod kamerájának „Pro” módját! Ha nincs ilyen, tölts le egy komolyabb kameraalkalmazást, például: Halide vagy ProCam (iPhone), Open Camera (Android)! Tedd állványra a telefont, és állítsd be ezeket:
+        - **ISO**: Legyen alacsony (kb. 100), hogy ne legyen zajos a kép!
+        - **Záridő**: Ezzel állítsd be a fényerőt! Hosszabb záridővel világosabb a kép.
+        - **Fehéregyensúly**: Állítsd a lámpád értékére (kb. 5600K), hogy pontosak legyenek a színek!
   - type: text_block
     style: highlight
     content: >-
       ### Utómunka
 
 
-      - Vágd körbe a képet.
+      - Vágd körbe a képet!
 
-      - Állítsd be a fényerőt és a fehéregyensúlyt. Közben nézd az igazi figurát, hogy a színek egyezzenek.
+      - Állítsd be a fényerőt és a fehéregyensúlyt! Közben nézd az igazi figurát, hogy a színek egyezzenek!
 
       - Oszd meg az eredményt a Discordunk [#showroom](https://discord.com/channels/1025385427273789550/1025387319873765397) csatornáján!
+  - type: text_block
+    style: normal
+    content: >-
+      ### Hasznos linkek
+
+
+      - [Warhammer Community: The Model Photograph](https://www.warhammer-community.com/en-gb/articles/JAcksor8/the-model-photograph/)
+
+      - [Rogue Hobbies: Learn how I did Miniature Photography at Games Workshop!](https://www.youtube.com/watch?v=3ggrYDmdnLw)
 ---

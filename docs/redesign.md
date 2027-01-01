@@ -54,7 +54,7 @@ The cut-out images are ready: `public/uploads/cutout-<team>.webp`, 27 teams, tra
 - The top shows the next event with a large date and two buttons: "Reserve a seat" and "Ask on Discord".
 - The strip shows the next 8 events after the event at the top. "Show more dates" adds the next 8. A tablet shows them in rows of 4. Gold is a club day, charcoal is a beginner event, red is a tournament. The type is also written on each day.
 - Each day has a "Reserve a seat" link. If the booking is not open yet, the day shows "Booking opens later" (see section 5).
-- The List/Month switch is visible from the `xl` breakpoint (1280 px). The URL keeps the state: `?view=month`. Smaller screens always show the list.
+- The List/Month switch is visible from the `xl` breakpoint (1280 px). Month is the default there. The URL keeps the list state: `?view=list`. Smaller screens always show the list.
 - "Event highlights" shows the events from the CMS: the name of the event in large text, then the date and the city.
 
 ### Choose a Kill Team

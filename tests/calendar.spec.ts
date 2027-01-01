@@ -40,7 +40,7 @@ async function openCalendar(page: Page, locale: Locale, query = ''): Promise<{ e
 test.describe('Calendar Page Tests', () => {
   test('shows the next event, the next dates and the reservation links', async ({ page }) => {
     const labels = calendarBlock('en').calendar_labels!;
-    const { events: [next, ...later] } = await openCalendar(page, 'en');
+    const { events: [next, ...later] } = await openCalendar(page, 'en', '?view=list');
 
     const nextEvent = page.getByTestId('next-event');
     await expect(page.getByTestId('next-event-reserve')).toHaveAttribute('href', next.url!);
@@ -67,14 +67,14 @@ test.describe('Calendar Page Tests', () => {
     await expect(dates).toHaveCount(Math.min(later.length, 2 * LIST_STEP));
   });
 
-  test('month view is in the URL and only on desktop', async ({ page }) => {
+  test('month view is the default on desktop, and the list view is in the URL', async ({ page }) => {
     const { events } = await openCalendar(page, 'en');
     await page.setViewportSize({ width: 1440, height: 900 });
     const month = page.getByTestId('month-view');
     const viewSwitch = page.getByTestId('calendar-view-switch').filter({ visible: true });
 
-    await viewSwitch.locator('[data-value="month"]').click();
-    await expect(page).toHaveURL(/\?view=month$/);
+    await expect(month).toBeVisible();
+    await expect(page).toHaveURL(/\/calendar\/$/);
     await expect(page.getByTestId('event-dates')).toBeHidden();
     await expect(month.locator(`[data-date="${events[1].date}"]`).getByTestId('month-event').first()).toContainText(events[1].type!.label);
 
@@ -85,14 +85,19 @@ test.describe('Calendar Page Tests', () => {
     await page.getByTestId('previous-month').click();
     await expect(firstDay).toHaveAttribute('data-date', before!);
 
-    await page.reload();
-    await expect(month).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(month).toBeHidden();
     await expect(page.getByTestId('event-dates')).toBeVisible();
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await viewSwitch.locator('[data-value="list"]').click();
+    await expect(page).toHaveURL(/\?view=list$/);
+    await page.reload();
+    await expect(month).toBeHidden();
+    await expect(page.getByTestId('event-dates')).toBeVisible();
+
+    await viewSwitch.locator('[data-value="month"]').click();
+    await expect(month).toBeVisible();
     await expect(page).toHaveURL(/\/calendar\/$/);
   });
 
