@@ -164,17 +164,18 @@ async function writeLeader(model: Model, file: string) {
     .jpeg({ quality: 92 }).toFile(file)
 }
 
-// Four close-ups with the same thin frames as the store photos
+// Close-ups with the same thin frames as the store photos: 2x2, or with three tiles the last one fills the lower row
 async function writeMontage(tiles: Tile[], models: Model[], file: string) {
   const margin = 6
   const gap = 20
-  const width = (VISIBLE_WIDTH - 2 * margin - gap) / 2
+  const columnWidth = (VISIBLE_WIDTH - 2 * margin - gap) / 2
   const height = (CANVAS.height - 2 * margin - gap) / 2
-  const frame = (fill: string, stroke: string) =>
+  const frame = (width: number, fill: string, stroke: string) =>
     Buffer.from(`<svg width="${width}" height="${height}"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`)
 
   const images = await Promise.all(tiles.map(async (tile, index) => {
     const model = models[index]
+    const width = tiles.length === 3 && index === 2 ? 2 * columnWidth + gap : columnWidth
     const cropWidth = Math.round(tile.width * model.width)
     const cropHeight = Math.round(cropWidth * height / width)
     const left = Math.round(tile.x * model.width - cropWidth / 2)
@@ -185,12 +186,12 @@ async function writeMontage(tiles: Tile[], models: Model[], file: string) {
     const crop = await sharpened(sharp(padded).extract({ left: left + padding.left, top: top + padding.top, width: cropWidth, height: cropHeight })
       .resize(width, height)).flatten({ background: '#FFFFFF' }).png().toBuffer()
     const input = await sharp(crop).composite([
-      { input: frame('#FFFFFF', '#FFFFFF'), blend: 'dest-in' },
-      { input: frame('none', '#B5B5B5') },
+      { input: frame(width, '#FFFFFF', '#FFFFFF'), blend: 'dest-in' },
+      { input: frame(width, 'none', '#B5B5B5') },
     ]).png().toBuffer()
     return {
       input,
-      left: (CANVAS.width - VISIBLE_WIDTH) / 2 + margin + (index % 2) * (width + gap),
+      left: (CANVAS.width - VISIBLE_WIDTH) / 2 + margin + (index % 2) * (columnWidth + gap),
       top: margin + Math.floor(index / 2) * (height + gap),
     }
   }))
@@ -281,7 +282,7 @@ async function main() {
   if (!/^[a-z0-9-]+$/.test(recipe.slug) || !fs.existsSync(path.join('content', 'killteams', `${recipe.slug}.en.md`))) {
     throw new Error(`Unknown team "${recipe.slug}". Run the script from the root of the repository.`)
   }
-  if (recipe.tiles && recipe.tiles.length !== 4) throw new Error('The montage must have 4 tiles')
+  if (recipe.tiles && ![3, 4].includes(recipe.tiles.length)) throw new Error('The montage must have 3 or 4 tiles')
 
   // Paths in the recipe are relative to the recipe. The masks go next to it, so you can check them.
   const recipeDir = path.dirname(path.resolve(recipeFile))

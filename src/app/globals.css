@@ -398,6 +398,16 @@ body {
   gap: 0;
 }
 
+/* The right image is at the edge of the screen, so a centred name does not fit.
+   !important: the centre of the base is an inline style. */
+@media (max-width: 35.99rem) {
+  .banner-hero .banner-images figure:nth-child(2) .image-credit {
+    left: auto !important;
+    right: 0;
+    translate: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .banner-buttons {
     flex-flow: row wrap;

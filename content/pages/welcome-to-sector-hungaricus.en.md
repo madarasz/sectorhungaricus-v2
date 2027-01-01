@@ -20,7 +20,8 @@ content_blocks:
     images:
       - image: /uploads/cutout-nemesis-claw.webp
         artist: mordaen
-      - image: /uploads/cutout-nobz-mob.webp
+      - image: /uploads/cutout-canoptek-circle.webp
+        artist: map-does_commission-true-name-fogtunder-portfolio-https-discord-com-channels-me-1257717324056887397-gallery-artist-fogtunder
   - type: next_events
     title: Come and play
     link_label: Full calendar
@@ -36,9 +37,12 @@ content_blocks:
         link: /en/kill-team/choose-a-team/
     images:
       - image: /uploads/cutout-angels-of-death.webp
+      - image: /uploads/cutout-wrecka-krew-mack.webp
+        artist: mack
       - image: /uploads/cutout-hernkyn-yaegirs.webp
       - image: /uploads/cutout-legion-of-the-damned.webp
-      - image: /uploads/cutout-mandrakes.webp
+      - image: /uploads/cutout-murderwing-mack.webp
+        artist: mack
       - image: /uploads/cutout-wolf-scouts.webp
   - type: link_cards
     cards:

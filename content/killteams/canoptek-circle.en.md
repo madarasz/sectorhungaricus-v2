@@ -16,7 +16,8 @@ style:
   - tough
   - combo
 legal_until: 2029
-image: https://www.warhammer.com/app/resources/catalog/product/threeSixty/99120110086_WH40kKTCanoptekCircleOTT1360/01-01.jpg?fm=webp&w=892
-second_image: https://www.warhammer.com/app/resources/catalog/product/920x950/99120110086_KTCanoptekCircle01.jpg?fm=webp&w=892&h=920
+image: /uploads/killteam-canoptek-circle-leader.jpg
+second_image: /uploads/killteam-canoptek-circle-montage.jpg
+image_artist: map-does_commission-true-name-fogtunder-portfolio-https-discord-com-channels-me-1257717324056887397-gallery-artist-fogtunder
 ---
 Emotionless Canoptek constructs tear through rock, metal and living flesh for their Cryptek master, who taps ancient nodes of power to charge them further. This necron team has eight operatives: the Geomancer; tough Tomb Crawlers with powerful guns and fast, expendable Macrocytes that keep returning to the fight. The obelisk nodes link up into a matrix of power, and operatives inside it hit more reliably and can do more actions in each activation.

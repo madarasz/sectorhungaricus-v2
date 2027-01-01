@@ -14,7 +14,6 @@ const TEAM_SPIN_ZOOM_CLASS_NAMES: Record<string, string> = {
   'battleclade': 'scale-[1.30] origin-[69.7%_58.9%]',
   'blooded': 'scale-[1.69] origin-[45.1%_61.0%]',
   'brood-brothers': 'scale-[1.34] origin-[71.3%_30.1%]',
-  'canoptek-circle': 'scale-[1.38] origin-[49.6%_63.5%]',
   'celestian-insidiants': 'scale-[1.53] origin-[16.4%_54.2%]',
   'chaos-cult': 'scale-[1.03] origin-[-50.3%_-78.9%]',
   'corsair-voidscarred': 'scale-[1.17] origin-[39.1%_56.5%]',
@@ -33,11 +32,9 @@ const TEAM_SPIN_ZOOM_CLASS_NAMES: Record<string, string> = {
   'inquisitorial-agents': 'scale-[1.22] origin-[39.0%_17.7%]',
   'kasrkin': 'scale-[1.52] origin-[40.6%_53.0%]',
   'legionaries': 'scale-[1.53] origin-[45.7%_38.7%]',
-  'mandrakes': 'scale-[1.25] origin-[50.2%_30.6%]',
   'murderwing': 'scale-[1.24] origin-[64.3%_63.7%]',
   'pathfinders': 'scale-[1.44] origin-[55.3%_42.6%]',
   'phobos-strike-team': 'scale-[1.08] origin-[-40.2%_37.0%]',
-  'plague-marines': 'scale-[1.20] origin-[-6.1%_63.0%]',
   'ratlings': 'scale-[1.42] origin-[43.0%_73.8%]',
   'raveners': 'scale-[1.11] origin-[42.0%_64.6%]',
   'sanctifiers': 'scale-[1.13] origin-[48.7%_39.9%]',
@@ -47,7 +44,6 @@ const TEAM_SPIN_ZOOM_CLASS_NAMES: Record<string, string> = {
   'vespid-stingwings': 'scale-[1.28] origin-[47.1%_37.3%]',
   'warpcoven': 'scale-[1.14] origin-[30.6%_30.8%]',
   'wolf-scouts': 'scale-[1.94] origin-[37.3%_57.9%]',
-  'wrecka-krew': 'scale-[1.47] origin-[49.2%_72.7%]',
   'xv26-stealth-battlesuits': 'scale-[2.37] origin-[40.7%_57.5%]',
 }
 

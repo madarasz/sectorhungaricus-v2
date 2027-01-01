@@ -10,7 +10,7 @@ Input: photos of painted miniatures of one team, and the name of the artist. Out
 | File in `public/uploads/` | Content | Where the site shows it |
 |---|---|---|
 | `killteam-<slug>-leader.jpg` | Full model of the team leader on white | `image`: team card and first image of the team details |
-| `killteam-<slug>-montage.jpg` | 2x2 close-ups of four other models | `second_image`: second image of the team details |
+| `killteam-<slug>-montage.jpg` | 2x2 close-ups of four other models, or two close-ups above one wide group photo | `second_image`: second image of the team details |
 | `cutout-<slug>.webp` | Leader as a paper sticker, transparent background | Banners of the Home page |
 
 `scripts/process-photos.ts` makes the files from a recipe (JSON). You decide which photo goes where, set the crops, and check the result by eye.
@@ -31,7 +31,8 @@ Look at each photo with Read.
 
 - **Leader**: the operative with the leader role in the team rules (for example the Visionary in Nemesis Claw). It is often the most decorated model. If you are not sure, ask the user.
 - **Montage**: four different models, not the leader. Prefer front views, sharp faces, and different poses and weapons. Do not use a view from behind if there are four others.
-- If there are fewer than four other photos, make only the leader image and keep the `second_image` field empty. Do not mix community photos with store photos: the credit is for both images.
+- **Group photo**: if one photo shows two or three models side by side, give three tiles. The last tile then fills the full lower row.
+- If there are not sufficient photos for one of these layouts, make only the leader image and keep the `second_image` field empty. Do not mix community photos with store photos: the credit is for both images.
 
 ## Step 3: Write the recipe
 
@@ -55,7 +56,7 @@ All positions are parts of the photo, from 0 (left, top) to 1 (right, bottom).
 
 | Field | Use |
 |---|---|
-| `x`, `y`, `width` (tiles) | Centre and width of the close-up. The height follows (about 0.83 × the width in pixels). Show the head, the chest and the weapon, with the face in the upper half. Cut the legs and the base. |
+| `x`, `y`, `width` (tiles) | Centre and width of the close-up. The height follows (about 0.83 × the width in pixels, or 0.41 × for the wide tile of a three-tile montage). Show the head, the chest and the weapon, with the face in the upper half. Cut the legs and the base. |
 | `holes` | Areas `[left, top, right, bottom]` where background is visible through the model, for example inside a ring or between an arm and the body. The script makes light grey pixels there transparent. Keep the areas small, away from skulls and white armour. |
 | `brightness`, `saturation` | Correction after the automatic adjustment, 1 = no change. Stay between 0.85 and 1.15. |
 | `white_balance: false` | For a photo with a coloured background. |
