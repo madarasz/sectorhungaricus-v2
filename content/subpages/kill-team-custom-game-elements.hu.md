@@ -35,6 +35,8 @@ content_blocks:
 
       - {kill-team-armageddon}
 
+      - {combat-patrol-terrain-set-battlezone} - Warhammer 40,000 terepkészlet. Kill Teamhez elég a fele, és hivatalos Kill Team pályaelrendezések is vannak hozzá.
+
       - {killzone-tomb-world} - A Gallowdark-hoz nagyon hasonló, de teleportálókkal és elszórt terep elemekkel
 
       - {killzone-volkus} (a *Hivestorm* dobozban is benne van)

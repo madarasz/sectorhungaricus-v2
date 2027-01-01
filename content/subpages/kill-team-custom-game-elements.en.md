@@ -35,6 +35,8 @@ content_blocks:
 
       - {kill-team-armageddon}
 
+      - {combat-patrol-terrain-set-battlezone} - A Warhammer 40,000 terrain set. You only need half of it for Kill Team, and there are official Kill Team map layouts for it.
+
       - {killzone-tomb-world} - Very similar to Gallowdark, but with teleporters and scatter terrain
 
       - {killzone-volkus} (also in the *Hivestorm* box)
