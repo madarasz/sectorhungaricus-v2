@@ -11,7 +11,6 @@ export interface GameContent {
   slug: string
   data: {
     title: string
-    description: string
     order: number
     featuredImage?: string
     featuredImageVariants?: ImageVariants
@@ -20,15 +19,107 @@ export interface GameContent {
   contentHtml: string
 }
 
+// Topic of the main menu with its subpages
+export interface NavigationTopic {
+  slug: string
+  title: string
+  items: Array<{ title: string; href: string }>
+}
+
+// Texts that all pages show
+export interface SiteSettings {
+  menu_label: string
+  commission_label: string
+  footer_note: string
+  not_found_title: string
+  not_found_text: string
+  not_found_link: string
+}
+
 export interface TournamentContent {
   slug: string
   data: {
     title: string
     date: string
-    game: string
     url: string
+    // Events before 2027 have no city and type
+    city?: string
+    type?: CalendarEventTypeId
   }
   contentHtml: string
+}
+
+export type CalendarEventTypeId = 'tournament' | 'league' | 'beginner' | 'club-day'
+
+export interface CalendarEventType {
+  id: CalendarEventTypeId
+  label: string
+  // An event has this type if its title contains one of the words. The first match in the list wins.
+  words: string[]
+  colour: 'gold' | 'charcoal' | 'red'
+  // The page also shows the name of the event
+  show_name: boolean
+  // Text about the event type, for the next event
+  note?: string
+}
+
+export type BookingSource = 'bcp' | 'metagames'
+
+export interface CalendarVenue {
+  name: string
+  // Text in the location of the calendar event
+  location_words: string
+  // Website that has the reservation pages of the venue
+  booking_source?: BookingSource
+  // Text that the reservation page has in its title
+  booking_search?: string
+}
+
+// Endings of the large day number for the ordinal plural rules of a language. English: 1st, 2nd, 3rd, 4th
+export interface DaySuffixes {
+  one: string
+  two: string
+  few: string
+  other: string
+}
+
+export interface EventCalendarLabels {
+  day_suffixes: DaySuffixes
+  // Texts above and below the large day number. Can use {month}, {weekday} and {time}
+  date_above?: string
+  date_below: string
+  // Can use {type}
+  next_today: string
+  next_tomorrow: string
+  next_later: string
+  // Use {time}
+  open_until: string
+  no_events: string
+  reserve: string
+  booking_later: string
+  ask_discord: string
+  dates_title: string
+  view_list: string
+  view_month: string
+  show_more: string
+  previous_month: string
+  next_month: string
+  highlights_title: string
+  // City name for addresses in Budapest. Use {city} and {district}
+  district: string
+}
+
+export interface BannerButton {
+  label: string
+  link: string
+}
+
+export interface LinkCard {
+  image: string
+  title: string
+  text: string
+  link: string
+  link_label: string
 }
 
 export interface GalleryContent {
@@ -50,9 +141,9 @@ export interface PageContent {
   slug: string
   data: {
     title: string
-    hero?: string
     metaTitle?: string
     metaDescription?: string
+    content_blocks?: ContentBlock[]
   }
   contentHtml: string
 }
@@ -68,20 +159,58 @@ export interface ArtistContent {
   contentHtml: string
 }
 
+export interface InvitationalWinner {
+  season: string
+  name: string
+}
+
+export interface TournamentResultsLabels {
+  winners_title: string
+  season: string
+  all_time: string
+  list: string
+  list_top: string
+  list_all: string
+  // Use {min}
+  include_all: string
+  col_position: string
+  col_player: string
+  col_elo: string
+  col_record: string
+  col_tournaments: string
+  // Use {shown} and {total}
+  player_count: string
+  tournaments_title: string
+  // Use {count}
+  tournament_players: string
+  teams_title: string
+}
+
+export interface TournamentSeason {
+  id: string
+  allTime: boolean
+  // Players with fewer tournaments are not in the ranking by default
+  minTournaments: number
+  // Highest ELO first
+  players: { id: string; name: string; elo: number; wins: number; draws: number; losses: number; tournaments: number }[]
+  tournaments: { name: string; bcp_id: string; players: number }[]
+  teams: { name: string; count: number }[]
+}
+
 export interface ContentBlock {
-  type: 'text_block' | 'hero_block' | 'two_column_block' | 'gallery_block' | 'page_reference_block' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker'
+  type: 'text_block' | 'gallery_block' | 'map_block' | 'tournament_results' | 'artist_block' | 'kill_team_chooser' | 'bcp_player_tracker' | 'event_calendar' | 'next_events' | 'banner_block' | 'link_cards'
   content?: string
-  style?: 'normal' | 'bordered' | 'small-print'
+  style?: 'normal' | 'intro' | 'highlight' | 'columns' | 'small-print'
   block_title?: string
   hide_title?: boolean
-  left_content?: string
-  right_content?: string
   // Store boxes that the text fields refer to, by slug
   storeBoxes?: Record<string, KillTeamStoreBox>
   gallery?: string
   galleryData?: {
     title: string
     description?: string
+    // White background photos, shown uncropped on a white card
+    product_photos?: boolean
     images?: Array<{
       src: string
       variants?: ImageVariants
@@ -89,13 +218,18 @@ export interface ContentBlock {
       alt: string
     }>
   }
-  page_reference?: string
+  // Map, banner and next events
+  title?: string
+  // Google My Maps
+  map_id?: string
   artist?: string
   artistData?: {
     name: string
     portfolio?: string
     does_commission: boolean
     gallery: string
+    // Badge text of the artists who do commissions
+    commission_label: string
     galleryData?: {
       title: string
       description?: string
@@ -109,12 +243,33 @@ export interface ContentBlock {
   }
   labels?: KillTeamChooserLabels
   killTeams?: KillTeam[]
+  // Tournament results
+  winners?: InvitationalWinner[]
+  results_labels?: TournamentResultsLabels
+  seasons?: TournamentSeason[]
   // BCP player tracker
   event_id?: string
   players?: BcpTrackerPlayer[]
   tracker_labels?: BcpTrackerLabels
   // Results fetched at build time. Missing when BCP was not available.
   trackerSnapshot?: TrackerSnapshot
+  // Event calendar
+  calendar_id?: string
+  // Only calendar events with this text in the title are shown
+  title_words?: string
+  event_types?: CalendarEventType[]
+  venues?: CalendarVenue[]
+  calendar_labels?: EventCalendarLabels
+  // Next events
+  link_label?: string
+  count?: number
+  // Banner
+  colour?: 'gold' | 'red' | 'charcoal'
+  buttons?: BannerButton[]
+  show_logo?: boolean
+  images?: { image: string }[]
+  // Link cards
+  cards?: LinkCard[]
 }
 
 export interface BcpTrackerPlayer {

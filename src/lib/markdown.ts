@@ -3,10 +3,12 @@ import path from 'path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
-import { ContentBlock, KillTeam, KillTeamStoreBox } from '@/types/content'
+import { ContentBlock, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic, SiteSettings, SubpageContent, TournamentContent } from '@/types/content'
 import { generateImageVariants } from './imageVariants'
 import { STORE_BOX_ATTRIBUTE } from './storeBoxes'
 import { TrackerSnapshot, fetchTrackerSnapshot } from './bcp'
+import { HighlightedEvent, dateOf } from './calendar'
+import { getTournamentSeasons } from './tournamentResults'
 
 const contentDirectory = path.join(process.cwd(), 'content')
 
@@ -57,12 +59,6 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     if (block.content) {
       processedBlock.content = insertStoreBoxes(await processMarkdownString(block.content), storeBoxes, usedStoreBoxes)
     }
-    if (block.left_content) {
-      processedBlock.left_content = insertStoreBoxes(await processMarkdownString(block.left_content), storeBoxes, usedStoreBoxes)
-    }
-    if (block.right_content) {
-      processedBlock.right_content = insertStoreBoxes(await processMarkdownString(block.right_content), storeBoxes, usedStoreBoxes)
-    }
     if (Object.keys(usedStoreBoxes).length) {
       processedBlock.storeBoxes = usedStoreBoxes
     }
@@ -74,6 +70,7 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
         processedBlock.galleryData = galleryData.data as {
           title: string
           description?: string
+          product_photos?: boolean
           images?: Array<{
             src: string
             variants?: import('@/types/content').ImageVariants
@@ -92,7 +89,7 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     }
 
     // Load artist data for artist blocks
-    if (block.type === 'artist_block' && block.artist) {
+    if (block.type === 'artist_block' && block.artist && locale) {
       const artistData = await getMarkdownContent('artists', block.artist)
       if (artistData) {
         const artistInfo = artistData.data as {
@@ -128,6 +125,7 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
 
         processedBlock.artistData = {
           ...artistInfo,
+          commission_label: (await getSiteSettings(locale)).commission_label,
           galleryData: galleryDataResolved
         }
       }
@@ -147,6 +145,10 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     if (block.type === 'kill_team_chooser') {
       // Only reviewed teams are shown
       processedBlock.killTeams = (await getKillTeams(locale)).filter((team) => team.reviewed)
+    }
+
+    if (block.type === 'tournament_results') {
+      processedBlock.seasons = getTournamentSeasons()
     }
 
     processedBlocks.push(processedBlock)
@@ -175,8 +177,7 @@ export async function getMarkdownContent(collection: string, slug: string, local
     .process(content)
   const contentHtml = processedContent.toString()
 
-  // Process content blocks for subpages
-  if (collection === 'subpages' && data.content_blocks) {
+  if ((collection === 'subpages' || collection === 'pages') && data.content_blocks) {
     data.content_blocks = await processContentBlocks(data.content_blocks as ContentBlock[], locale)
   }
 
@@ -264,6 +265,49 @@ export async function getGameWithSubpages(gameSlug: string, locale?: string) {
   
   return { game, subpages }
 }
+
+// Topics in the menu order, with the subpages that the menu shows, or with all subpages.
+// A topic without such subpages has an empty list.
+export async function getNavigationTopics(locale: string, { includeHidden = false } = {}): Promise<NavigationTopic[]> {
+  const games = (await getAllContent('games', locale)) as unknown as GameContent[]
+  return Promise.all(games
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (game) => {
+      const subpages = (await getGameWithSubpages(game.slug, locale)).subpages as unknown as SubpageContent[]
+      return {
+        slug: game.slug,
+        title: game.data.title,
+        items: subpages
+          .filter((subpage) => includeHidden || !subpage.data['hide-from-menu'])
+          .map(({ data }) => ({ title: data['menu-title'] || data.title, href: `/${locale}/${game.slug}/${data.slug}/` })),
+      }
+    }))
+}
+
+const SITE_SETTINGS_FIELDS = ['menu_label', 'commission_label', 'footer_note', 'not_found_title', 'not_found_text', 'not_found_link'] as const
+
+export async function getSiteSettings(locale: string): Promise<SiteSettings> {
+  const data = (await getMarkdownContent('settings', 'site', locale))?.data as Partial<SiteSettings> | undefined
+  const missing = SITE_SETTINGS_FIELDS.filter((field) => !data?.[field])
+  if (missing.length) {
+    throw new Error(`content/settings/site.${locale}.md must have ${missing.join(', ')}`)
+  }
+  return Object.fromEntries(SITE_SETTINGS_FIELDS.map((field) => [field, data![field]])) as unknown as SiteSettings
+}
+
+// Highlighted events (CMS) from the given date (YYYY-MM-DD) on, the first one first
+export async function getHighlightedEvents(from: string): Promise<HighlightedEvent[]> {
+  const events = (await getAllContent('tournaments')) as unknown as TournamentContent[]
+  return events
+    .map(({ slug, data }) => ({ slug, ...data, start: new Date(data.date).toISOString() }))
+    .filter(({ start }) => dateOf(start) >= from)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map(({ slug, title, start, url, city, type }) => {
+      if (!city || !type) throw new Error(`Highlighted event "${slug}" must have a city and a type`)
+      return { slug, title, start, url, city, type }
+    })
+}
+
 // Empty optional number fields from the CMS can be saved as an empty string
 function optionalNumber(value: unknown): number | undefined {
   return typeof value === 'number' ? value : undefined

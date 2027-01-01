@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { Locale, firstParagraphText, pageData, readCollection, readContent } from './helpers/content';
+import { Locale, pageContentBlocks, pageData } from './helpers/content';
 
 test.describe('Language Tests', () => {
   for (const locale of ['hu', 'en'] as Locale[]) {
@@ -13,15 +13,15 @@ test.describe('Language Tests', () => {
       await expect(page.getByText(pageData('about-us', locale).title, { exact: true }).first()).toBeVisible();
 
       // Homepage content
-      const home = readContent('pages', 'welcome-to-sector-hungaricus', locale);
-      await expect(page.getByText(home.data.title as string, { exact: true }).first()).toBeVisible();
-      await expect(page.locator('body')).toContainText(firstParagraphText(home.body));
-
-      // Game titles as headings
-      const games = readCollection('games', locale);
-      expect(games.length).toBeGreaterThan(0);
-      for (const game of games) {
-        await expect(page.locator('h3').filter({ hasText: game.data.title as string }).first()).toBeVisible();
+      const blocks = pageContentBlocks('welcome-to-sector-hungaricus', locale);
+      const [hero] = blocks;
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(hero.title!);
+      for (const { label, link } of hero.buttons!) {
+        await expect(page.getByTestId('banner').first().getByRole('link', { name: label })).toHaveAttribute('href', link);
+      }
+      for (const { title, link } of blocks.find(({ type }) => type === 'link_cards')!.cards!) {
+        const card = page.getByTestId('link-cards').locator('li').filter({ hasText: title });
+        await expect(card.getByRole('link')).toHaveAttribute('href', link);
       }
     });
   }

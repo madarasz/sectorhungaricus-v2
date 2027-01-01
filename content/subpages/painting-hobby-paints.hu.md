@@ -5,7 +5,8 @@ slug: paints
 order: 1
 game: painting-hobby
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: >-
       ### Milyen festéket vásároljak?
 
@@ -28,7 +29,7 @@ content_blocks:
 
       - **Citadel**: Drága és az üvegcse kialakítása borzalmas. Könnyen kifolyik, kiszáradhat, és nehéz keverni a festékeket. A minőség általában jó, bár néhány szín nem az igazi. Csak akkor vegyél, ha egy konkrét színre van szükséged! (A *Contrast* festékeik szuperek, csak töltsd át őket cseppentős üvegbe!)
   - type: text_block
-    style: bordered
+    style: highlight
     content: >-
       ### Festéktípusok
 

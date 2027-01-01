@@ -19,30 +19,31 @@ i18n:
 
 collections:
   - name: "games"
-    label: "Games"
+    label: "Topics"
     folder: "content/games"
     create: true
     slug: "{{slug}}"
     i18n: true
     fields:
       - {label: "Title", name: "title", widget: "string", i18n: true}
-      - {label: "Description", name: "description", widget: "text", i18n: true}
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
-      - {label: "Featured Image", name: "featuredImage", widget: "image", required: false}
+      - {label: "Featured Image", name: "featuredImage", widget: "image", required: false, hint: "Image that social media show for the pages of the topic."}
 
-  - name: "pages"
-    label: "Pages"
-    folder: "content/pages"
-    create: true
+  - name: "settings"
+    label: "Settings"
+    folder: "content/settings"
+    create: false
+    delete: false
     slug: "{{slug}}"
+    identifier_field: "menu_label"
     i18n: true
     fields:
-      - {label: "Title", name: "title", widget: "string", i18n: true}
-      - {label: "Slug", name: "slug", widget: "string"}
-      - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
-      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
-      - {label: "Hero", name: "hero", widget: "markdown", i18n: true, required: false}
-      - {label: "Body", name: "body", widget: "markdown", i18n: true}
+      - {label: "Menu label", name: "menu_label", widget: "string", i18n: true, hint: "Name of the main menu for screen readers and the menu button on phones."}
+      - {label: "Commission badge", name: "commission_label", widget: "string", i18n: true, hint: "Badge of the artists who do commissions."}
+      - {label: "Footer note", name: "footer_note", widget: "string", i18n: true}
+      - {label: "Page not found: title", name: "not_found_title", widget: "string", i18n: true}
+      - {label: "Page not found: text", name: "not_found_text", widget: "string", i18n: true}
+      - {label: "Page not found: home page link", name: "not_found_link", widget: "string", i18n: true}
 
   - name: "galleries"
     label: "Galleries"
@@ -52,6 +53,7 @@ collections:
     fields:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Description", name: "description", widget: "text", required: false}
+      - {label: "Product photos", name: "product_photos", widget: "boolean", default: false, required: false, hint: "Show the whole photo on a white card with its caption. Use it for photos with a white background."}
       - label: "Images"
         name: "images"
         widget: "list"
@@ -67,7 +69,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - {label: "Name", name: "name", widget: "string"}
-      - {label: "Portfolio URL", name: "portfolio", widget: "string", required: false}
+      - {label: "Portfolio URL", name: "portfolio", widget: "string", required: false, pattern: ["^https?://[^\\s/]+", "Must start with https://"]}
       - {label: "Does Commission", name: "does_commission", widget: "boolean", default: false}
       - label: "Gallery"
         name: "gallery"
@@ -79,23 +81,18 @@ collections:
         required: true
 
   - name: "tournaments"
-    label: "Tournaments"
+    label: "Highlighted events"
+    label_singular: "Highlighted event"
     folder: "content/tournaments"
     create: true
     slug: "{{slug}}"
     i18n: false
     fields:
-      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Title", name: "title", widget: "string", hint: "Name without the city."}
       - {label: "Date", name: "date", widget: "datetime"}
-      - label: "Game"
-        name: "game"
-        widget: "relation"
-        collection: "games"
-        search_fields: ["title"]
-        value_field: "{{slug}}"
-        display_fields: ["title"]
-        required: true
-      - {label: "Url", name: "url", widget: "string"}
+      - {label: "City", name: "city", widget: "string", hint: "The calendar page shows it below the date."}
+      - {label: "Type", name: "type", widget: "select", options: ["tournament", "league", "beginner", "club-day"]}
+      - {label: "Url", name: "url", widget: "string", hint: "If the event is also in Google Calendar with the same BCP address, the page shows it only once."}
 
   - name: "killteams"
     label: "Kill Teams"
@@ -206,20 +203,22 @@ collections:
       - {label: "Hide title", name: "hide-title", widget: "boolean", default: false, i18n: "duplicate"}
       - {label: "Slug", name: "slug", widget: "string", i18n: "duplicate"}
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
-      - {label: "Hide from menu", name: "hide-from-menu", widget: "boolean", default: false, required: false, i18n: "duplicate", hint: "Do not show the page in the subpage menu. The page stays available by its URL."}
+      - {label: "Hide from menu", name: "hide-from-menu", widget: "boolean", default: false, required: false, i18n: "duplicate", hint: "Do not show the page in the menus. The list in the footer still shows it."}
       - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
       - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
-      - label: "Game"
+      - label: "Topic"
         name: "game"
         widget: "relation"
         collection: "games"
         search_fields: ["title"]
         value_field: "{{slug}}"
         display_fields: ["title"]
-      - label: "Content Blocks"
+      - &content_blocks
+        label: "Content Blocks"
         name: "content_blocks"
         widget: "list"
         i18n: true
+        required: false
         types:
           - label: "Text Block"
             name: "text_block"
@@ -229,21 +228,9 @@ collections:
               - label: "Style"
                 name: "style"
                 widget: "select"
-                options: ["normal", "bordered", "small-print"]
+                options: ["normal", "intro", "highlight", "columns", "small-print"]
                 default: "normal"
-          - label: "Hero Block"
-            name: "hero_block"
-            widget: "object"
-            fields:
-              - {label: "Content", name: "content", widget: "markdown"}
-          - label: "Two Column Layout"
-            name: "two_column_block"
-            widget: "object"
-            fields:
-              - {label: "Block Title", name: "block_title", widget: "string"}
-              - {label: "Hide title", name: "hide_title", widget: "boolean", default: false}
-              - {label: "Left Content", name: "left_content", widget: "markdown"}
-              - {label: "Right Content", name: "right_content", widget: "markdown"}
+                hint: "intro: larger text. highlight: dark panel. columns: each heading 3 starts a new column on desktop. To put more headings in one column, separate the columns with a horizontal line (---). small-print: small, pale text."
           - label: "Gallery Block"
             name: "gallery_block"
             widget: "object"
@@ -256,16 +243,45 @@ collections:
                 value_field: "{{slug}}"
                 display_fields: ["title"]
                 required: false
-          - label: "Page Reference Block"
-            name: "page_reference_block"
+          - label: "Map Block"
+            name: "map_block"
             widget: "object"
             fields:
-              - label: "Component Path"
-                name: "page_reference"
-                widget: "string"
-                hint: "Enter the path to a .tsx component (e.g., 'pages/ContactForm' or 'custom/MyComponent'). Path should be relative to src/components/"
-                pattern: ["^[a-zA-Z0-9/_-]+$", "Must contain only letters, numbers, forward slashes, underscores, and hyphens"]
-                required: true
+              - {label: "Title", name: "title", widget: "string", hint: "Name of the map for screen readers."}
+              - {label: "Google My Maps ID", name: "map_id", widget: "string", hint: "The text after mid= in the address of the map."}
+          - label: "Tournament Results"
+            name: "tournament_results"
+            widget: "object"
+            fields:
+              - label: "Invitational winners"
+                name: "winners"
+                widget: "list"
+                required: false
+                summary: "{{fields.season}} {{fields.name}}"
+                hint: "Newest season first."
+                fields:
+                  - {label: "Season", name: "season", widget: "string"}
+                  - {label: "Name", name: "name", widget: "string"}
+              - label: "Labels"
+                name: "results_labels"
+                widget: "object"
+                fields:
+                  - {label: "Winners title", name: "winners_title", widget: "string"}
+                  - {label: "Season switch", name: "season", widget: "string", hint: "Name of the switch for screen readers."}
+                  - {label: "All-time season", name: "all_time", widget: "string"}
+                  - {label: "List switch", name: "list", widget: "string", hint: "Name of the switch for screen readers."}
+                  - {label: "Short list", name: "list_top", widget: "string", hint: "Use {count}"}
+                  - {label: "Full list", name: "list_all", widget: "string"}
+                  - {label: "Players with fewer tournaments", name: "include_all", widget: "string", hint: "Use {min}"}
+                  - {label: "Column: position", name: "col_position", widget: "string"}
+                  - {label: "Column: player", name: "col_player", widget: "string"}
+                  - {label: "Column: ELO", name: "col_elo", widget: "string"}
+                  - {label: "Column: wins, draws, losses", name: "col_record", widget: "string"}
+                  - {label: "Column: tournaments", name: "col_tournaments", widget: "string"}
+                  - {label: "Number of players", name: "player_count", widget: "string", hint: "Use {shown} and {total}"}
+                  - {label: "Concluded tournaments title", name: "tournaments_title", widget: "string"}
+                  - {label: "Players of a tournament", name: "tournament_players", widget: "string", hint: "Use {count}"}
+                  - {label: "Most played teams title", name: "teams_title", widget: "string"}
           - label: "Artist Block"
             name: "artist_block"
             widget: "object"
@@ -365,3 +381,127 @@ collections:
                   - {label: "No rounds yet", name: "no_rounds", widget: "string"}
                   - {label: "Load error", name: "error", widget: "string"}
                   - {label: "BCP event link", name: "event_link", widget: "string"}
+          - label: "Event Calendar"
+            name: "event_calendar"
+            widget: "object"
+            hint: "For the Calendar page. The regular events come from Google Calendar, the highlighted events from the collection Highlighted events."
+            fields:
+              - {label: "Google Calendar ID", name: "calendar_id", widget: "string", hint: "In Google Calendar: Settings of the calendar, Integrate calendar, Calendar ID."}
+              - {label: "Required text in the title", name: "title_words", widget: "string", hint: "The page shows only the calendar events with this text in the title."}
+              - label: "Event types"
+                name: "event_types"
+                widget: "list"
+                summary: "{{fields.label}}"
+                hint: "The first type with a matching word wins."
+                fields:
+                  - {label: "Type", name: "id", widget: "select", options: ["tournament", "league", "beginner", "club-day"]}
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Words in the title", name: "words", widget: "list", hint: "Separate the words with a comma. One matching word is sufficient."}
+                  - {label: "Colour", name: "colour", widget: "select", options: ["gold", "charcoal", "red"]}
+                  - {label: "Show the name of the event", name: "show_name", widget: "boolean", default: false, required: false}
+                  - {label: "Note", name: "note", widget: "string", required: false, hint: "Text about this type for the next event at the top of the page."}
+              - label: "Venues"
+                name: "venues"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - {label: "Name", name: "name", widget: "string"}
+                  - {label: "Text in the Google location", name: "location_words", widget: "string"}
+                  - {label: "Reservation website", name: "booking_source", widget: "select", options: [{label: "Best Coast Pairings", value: "bcp"}, {label: "Metagames calendar", value: "metagames"}], required: false}
+                  - {label: "Text in the reservation title", name: "booking_search", widget: "string", required: false, hint: "The page looks for an event with this text on the reservation website, on the same day (BCP: also the same start time). If there is none, the page shows Booking opens later."}
+              - label: "Labels"
+                name: "calendar_labels"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - label: "Next event: endings of the day number"
+                    name: "day_suffixes"
+                    widget: "object"
+                    collapsed: true
+                    hint: "English uses a different ending for each group. Hungarian uses a dot for all."
+                    fields:
+                      - {label: "1, 21, 31", name: "one", widget: "string"}
+                      - {label: "2, 22", name: "two", widget: "string"}
+                      - {label: "3, 23", name: "few", widget: "string"}
+                      - {label: "All other days", name: "other", widget: "string"}
+                  - {label: "Next event: text above the day", name: "date_above", widget: "string", required: false, hint: "Can use {month}, {weekday} and {time}"}
+                  - {label: "Next event: text below the day", name: "date_below", widget: "string", hint: "Can use {month}, {weekday} and {time}"}
+                  - {label: "Next event: today", name: "next_today", widget: "string", hint: "Can use {type}"}
+                  - {label: "Next event: tomorrow", name: "next_tomorrow", widget: "string", hint: "Can use {type}"}
+                  - {label: "Next event: later", name: "next_later", widget: "string", hint: "Can use {type}"}
+                  - {label: "Open until", name: "open_until", widget: "string", hint: "Use {time}"}
+                  - {label: "No events", name: "no_events", widget: "string"}
+                  - {label: "Reserve a seat", name: "reserve", widget: "string"}
+                  - {label: "Booking opens later", name: "booking_later", widget: "string"}
+                  - {label: "Ask on Discord", name: "ask_discord", widget: "string"}
+                  - {label: "Title of the dates", name: "dates_title", widget: "string"}
+                  - {label: "List view", name: "view_list", widget: "string"}
+                  - {label: "Month view", name: "view_month", widget: "string"}
+                  - {label: "Show more dates", name: "show_more", widget: "string"}
+                  - {label: "Previous month", name: "previous_month", widget: "string"}
+                  - {label: "Next month", name: "next_month", widget: "string"}
+                  - {label: "Title of the highlights", name: "highlights_title", widget: "string"}
+                  - {label: "City with the district of Budapest", name: "district", widget: "string", hint: "Use {city} and {district}. The district comes from the postal code of the address."}
+          - label: "Next Events"
+            name: "next_events"
+            widget: "object"
+            hint: "Next events from the calendar. The first event of each type comes first."
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Calendar link", name: "link_label", widget: "string"}
+              - {label: "Number of events", name: "count", widget: "number", value_type: "int", min: 1, max: 8, default: 3}
+          - label: "Banner"
+            name: "banner_block"
+            widget: "object"
+            summary: "{{fields.title}}"
+            hint: "Large coloured area for a page without a side menu."
+            fields:
+              - {label: "Colour", name: "colour", widget: "select", options: ["gold", "red", "charcoal"]}
+              - {label: "Show logo", name: "show_logo", widget: "boolean", default: false, required: false, hint: "For the first banner of a page. Its title is then the title of the page."}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Text", name: "content", widget: "markdown", required: false}
+              - label: "Buttons"
+                name: "buttons"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                hint: "The first one is a large button, the others are links."
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Link", name: "link", widget: "string", hint: "For example /en/calendar/ or https://..."}
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                required: false
+                hint: "Decoration, best with a transparent background (cutout-... in the media folder). Two images with the logo, about five without it. Small screens show only the first two to four."
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+          - label: "Link Cards"
+            name: "link_cards"
+            widget: "object"
+            fields:
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Text", name: "text", widget: "string"}
+                  - {label: "Link", name: "link", widget: "string", hint: "For example /en/kill-team/what-is-kill-team/"}
+                  - {label: "Link Label", name: "link_label", widget: "string", hint: "Text with an arrow at the bottom of the card"}
+
+  - name: "pages"
+    label: "Pages"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    i18n: true
+    fields:
+      - {label: "Title", name: "title", widget: "string", i18n: true}
+      - {label: "Slug", name: "slug", widget: "string"}
+      - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
+      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
+      - {label: "Body", name: "body", widget: "markdown", i18n: true, required: false}
+      # Same blocks as the subpages
+      - *content_blocks

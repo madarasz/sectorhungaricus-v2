@@ -1,127 +1,95 @@
-import { test, expect, Page } from './fixtures';
-import { tournamentSeasons } from './helpers/content';
-import { getTournamentResultsTranslations } from '@/lib/translations';
+import { test, expect } from './fixtures';
+import { getTournamentSeasons, topTeams } from '@/lib/tournamentResults';
+import { fillTemplate, resultsBlock, tournamentSeasons } from './helpers/content';
 
 const TOP_PLAYERS_COUNT = 16;
+const seasons = tournamentSeasons();
 
-async function expectConcludedTournaments(page: Page, tournaments: Array<{ name: string; players: number }>) {
-  const counts = page.getByTestId('tournament-players');
-  await expect(counts).toHaveCount(tournaments.length);
+test.describe('Tournament results data', () => {
+  test('most played teams: at least 3 times played, top 10, longer with a tie at the cutoff', () => {
+    const played = (count: number, name: string) => Array<string>(count).fill(name);
+    expect(topTeams([...played(2, 'rare'), ...played(3, 'b'), ...played(5, 'a')])).toEqual([{ name: 'a', count: 5 }, { name: 'b', count: 3 }]);
 
-  for (const [index, { name, players }] of tournaments.entries()) {
-    const item = counts.nth(index).locator('..');
-    await expect(item.getByRole('link')).toHaveText(name);
-    await expect(counts.nth(index)).toContainText(String(players));
-  }
-}
+    const nine = Array.from({ length: 9 }, (_, i) => played(10, `team ${i}`)).flat();
+    const names = topTeams([...nine, ...played(4, 'tie 1'), ...played(4, 'tie 2'), ...played(3, 'below')]).map(({ name }) => name);
+    expect(names).toHaveLength(11);
+    expect(names).not.toContain('below');
+  });
+});
 
-// Locale does not change the filter logic, so the filter tests use one locale.
-// The checkbox test checks both locales, because its title texts are translated.
-test.describe('Tournament Results Player Limit', () => {
-  for (const locale of ['en']) {
-    test(`Player limit dropdown switches between top 16 and all players (${locale})`, async ({ page }) => {
-      await page.goto(`/${locale}/kill-team/tournament-results/`);
+test.describe('Tournament results page', () => {
+  test('switches change the season, the list and the players with fewer tournaments', async ({ page }) => {
+    const { winners, results_labels: labels } = resultsBlock('en');
+    await page.goto('/en/kill-team/tournament-results/');
 
-      const [season] = tournamentSeasons();
-      const topCount = Math.min(TOP_PLAYERS_COUNT, season.eligiblePlayers);
-      const select = page.locator('#player-limit-select');
-      const rows = page.locator('#tournament-results-table tbody tr');
-      const count = page.locator('#tournament-results-count');
+    const rows = page.getByTestId('results-table').locator('tbody tr');
+    const count = page.getByTestId('results-count');
+    const seasonButtons = page.getByTestId('season-switch').getByRole('button');
+    const listButton = (value: string) => page.getByTestId('list-switch').locator(`[data-value="${value}"]`);
+    const checkbox = page.getByTestId('include-all-players');
+    const countText = (shown: number, total: number) => fillTemplate(labels.player_count, { shown, total });
 
-      // Default shows top 16
-      await expect(select).toBeVisible();
-      await expect(select).toHaveValue('top');
-      await expect(rows).toHaveCount(topCount);
-      await expect(count).toContainText(String(topCount));
+    await expect(page.getByTestId('invitational-winners').locator('dt')).toHaveText(winners.map(({ season }) => season));
+    await expect(page.getByTestId('invitational-winners').locator('dd')).toHaveText(winners.map(({ name }) => name));
 
-      // Switch to all players
-      await select.selectOption('all');
-      await expect(select).toHaveValue('all');
+    // The newest season and the top 16 show by default
+    await expect(seasonButtons).toHaveCount(seasons.length);
+    await expect(seasonButtons.first()).toHaveAttribute('aria-pressed', 'true');
+    const topCount = Math.min(TOP_PLAYERS_COUNT, seasons[0].eligiblePlayers);
+    await expect(rows).toHaveCount(topCount);
+    await expect(count).toHaveText(countText(topCount, seasons[0].eligiblePlayers));
+
+    await listButton('all').click();
+    await expect(listButton('all')).toHaveAttribute('aria-pressed', 'true');
+
+    const teams = getTournamentSeasons().map((season) => season.teams);
+    for (const [index, season] of seasons.entries()) {
+      await seasonButtons.nth(index).click();
       await expect(rows).toHaveCount(season.eligiblePlayers);
-      await expect(count).toContainText(String(season.eligiblePlayers));
+      await expect(count).toHaveText(countText(season.eligiblePlayers, season.eligiblePlayers));
 
-      // Switch back to top 16
-      await select.selectOption('top');
-      await expect(rows).toHaveCount(topCount);
-    });
-  }
-});
+      // Concluded tournaments and most played teams of the season
+      const tournaments = page.getByTestId('concluded-tournaments');
+      await expect(tournaments.getByRole('link')).toHaveText(season.tournaments.map(({ name }) => name));
+      await expect(tournaments.getByTestId('tournament-players')).toHaveText(
+        season.tournaments.map(({ players }) => fillTemplate(labels.tournament_players, { count: players })));
+      await expect(page.getByTestId('team-name')).toHaveText(teams[index].map(({ name }) => name));
+      await expect(page.getByTestId('team-count')).toHaveText(teams[index].map(({ count: played }) => String(played)));
 
-test.describe('Tournament Results Season filter', () => {
-  // Also checks the concluded tournaments of each season
-  for (const locale of ['en']) {
-    test(`Season dropdown changes players and concluded tournaments (${locale})`, async ({ page }) => {
-      await page.goto(`/${locale}/kill-team/tournament-results/`);
-
-      const seasons = tournamentSeasons();
-      const select = page.locator('#season-select');
-      const rows = page.locator('#tournament-results-table tbody tr');
-      const title = page.locator('#tournament-results-title');
-
-      // Newest season is selected by default
-      await expect(select).toHaveValue(seasons[0].id);
-      await expect(select.locator('option')).toHaveCount(seasons.length);
-
-      await page.locator('#player-limit-select').selectOption('all');
-      const titles = new Set<string>();
-
-      for (const season of seasons) {
-        await select.selectOption(season.id);
-        await expect(select).toHaveValue(season.id);
-        await expect(rows).toHaveCount(season.eligiblePlayers);
-        await expectConcludedTournaments(page, season.tournaments);
-        titles.add((await title.textContent()) ?? '');
+      // With a minimum of 1 tournament there is nothing to include
+      if (season.minTournaments <= 1) {
+        await expect(checkbox).toHaveCount(0);
+        continue;
       }
+      await expect(page.getByLabel(fillTemplate(labels.include_all, { min: season.minTournaments }))).not.toBeChecked();
+      await checkbox.check();
+      await expect(rows).toHaveCount(season.allPlayers);
+      await checkbox.uncheck();
+      await expect(rows).toHaveCount(season.eligiblePlayers);
+    }
 
-      // Each season has its own table title
-      expect(titles.size).toBe(seasons.length);
-    });
-  }
-});
+    await listButton('top').click();
+    await expect(rows).toHaveCount(Math.min(TOP_PLAYERS_COUNT, seasons.at(-1)!.eligiblePlayers));
+  });
 
-test.describe('Tournament Results Show all players filter', () => {
-  for (const locale of ['en', 'hu'] as const) {
-    test(`Checkbox removes the minimum tournaments rule (${locale})`, async ({ page }) => {
-      await page.goto(`/${locale}/kill-team/tournament-results/`);
+  test('bars are proportional to the number of times played', async ({ page }) => {
+    await page.goto('/en/kill-team/tournament-results/');
+    const [{ teams }] = getTournamentSeasons();
+    const widths = await page.getByTestId('team-bar').evaluateAll((bars) => bars.map((bar) => bar.getBoundingClientRect().width));
+    expect(widths).toHaveLength(teams.length);
+    for (const [index, { count }] of teams.entries()) {
+      expect(widths[index] / widths[0]).toBeCloseTo(count / teams[0].count, 1);
+    }
+  });
 
-      const t = getTournamentResultsTranslations(locale);
-      const seasons = tournamentSeasons();
-      const seasonSelect = page.locator('#season-select');
-      const checkbox = page.locator('#show-all-players');
-      const rows = page.locator('#tournament-results-table tbody tr');
-      const title = page.locator('#tournament-results-title');
-      const minScope = (season: { minTournaments: number }) =>
-        `(${t.playerScope.minTournaments(season.minTournaments)})`;
-      const allScope = `(${t.playerScope.allPlayers})`;
-
-      await page.locator('#player-limit-select').selectOption('all');
-
-      for (const season of seasons) {
-        await seasonSelect.selectOption(season.id);
-
-        if (season.minTournaments <= 1) {
-          // Minimum of 1 tournament: always checked and disabled
-          await expect(checkbox).toBeChecked();
-          await expect(checkbox).toBeDisabled();
-          await expect(title).toContainText(allScope);
-          await expect(rows).toHaveCount(season.allPlayers);
-          continue;
-        }
-
-        // Unchecked by default
-        await expect(checkbox).toBeEnabled();
-        await expect(checkbox).not.toBeChecked();
-        await expect(title).toContainText(minScope(season));
-        await expect(rows).toHaveCount(season.eligiblePlayers);
-
-        await checkbox.check();
-        await expect(title).toContainText(allScope);
-        await expect(title).not.toContainText(minScope(season));
-        await expect(rows).toHaveCount(season.allPlayers);
-
-        await checkbox.uncheck();
-        await expect(rows).toHaveCount(season.eligiblePlayers);
-      }
-    });
-  }
+  test('Hungarian page uses Hungarian labels', async ({ page }) => {
+    const { results_labels: labels } = resultsBlock('hu');
+    await page.goto('/hu/kill-team/tournament-results/');
+    const results = page.getByTestId('tournament-results');
+    await expect(results.getByRole('heading')).toHaveText([labels.winners_title, labels.tournaments_title, labels.teams_title]);
+    await expect(results.getByRole('columnheader')).toHaveText([
+      labels.col_position, labels.col_player, labels.col_elo, labels.col_record, labels.col_tournaments,
+    ]);
+    await expect(page.getByTestId('season-switch').getByRole('button').last()).toHaveText(labels.all_time);
+  });
 });

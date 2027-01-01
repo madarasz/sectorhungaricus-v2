@@ -1,4 +1,4 @@
-import { getGameWithSubpages, getAllContent } from '@/lib/markdown'
+import { getGameWithSubpages, getAllContent, getNavigationTopics } from '@/lib/markdown'
 import { GameContent, SubpageContent } from '@/types/content'
 import { Locale } from '@/lib/locale-utils'
 import { buildPageMetadata, composeTitle } from '@/lib/seo'
@@ -78,12 +78,17 @@ export default async function SubpagePage({ params }: SubpagePageProps) {
     notFound()
   }
 
+  const topic = (await getNavigationTopics(validLocale)).find(({ slug }) => slug === gameSlug)
+
+  if (!topic) {
+    notFound()
+  }
+
   return (
     <GameLayout 
-      game={game as GameContent} 
-      subpages={subpages as SubpageContent[]} 
-      currentSubpage={currentSubpage as SubpageContent} 
-      locale={validLocale} 
+      topic={topic}
+      currentSubpage={currentSubpage as SubpageContent}
+      locale={validLocale}
     />
   )
 }

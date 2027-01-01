@@ -1,18 +1,17 @@
 ---
 title: Mi az a Kill Team?
-hide-title: true
+hide-title: false
 slug: what-is-kill-team
 order: 1
 metaTitle: Kill Team Magyarországon és Budapesten — Sector Hungaricus
 metaDescription: Mi az a Kill Team? Ismerd meg a Games Workshop 40K skirmish
   játékának alapjait, és játszd a Sector Hungaricusszal - a Kill Team
-  közösséggel, amely Budapesten szervez versenyeket.
+  közösséggel, amely Budapesten szervez versenyeket!
 game: kill-team
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: >-
-      ### Mi az a Kill Team?
-
       A **Kill Team** egy **skirmish wargame** a **Warhammer 40,000 univerzumban**, ahol a játékosok kis létszámú, specializált osztagokat irányítanak egyedi képességekkel rendelkező csapattagokkal. A játék a taktikai küzdelemre és az egyes egységek irányítására összpontosít a nagy léptékű csaták helyett. **Több mint 40 különböző frakció** közül választhatsz, mindegyik saját egyedi játékstílussal, így minden játék új és izgalmas élményt nyújt.
   - type: gallery_block
     gallery: what-is-kill-team-gallery
@@ -36,7 +35,8 @@ content_blocks:
       - A győzelemhez több fronton kell helytállnod: kulcspozíciók megszerzése, titkos küldetések teljesítése és az ellenséges operatívok semlegesítése - mindezt úgy, hogy közben megakadályozd az ellenfeled ugyanebben.
 
       - A játék folyamatosan fejlődik: új csapatok érkeznek és negyedéves egyensúlyi frissítések (balance updates) biztosítják, hogy minden frakció versenyképes maradjon.
-  - type: hero_block
+  - type: text_block
+    style: highlight
     content: "Magyarországon a **Sector Hungaricus** a közösség, amellyel
       játszhatsz: **Kill Team versenyeket** és kezdőbarát klubnapokat szervezünk
       **Budapesten**, és [Discordunk](https://discord.gg/EWetSArjEC) összeköti a

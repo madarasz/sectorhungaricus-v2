@@ -1,7 +1,6 @@
 ---
 title: About Us
 slug: about-us
-hero: ""
 metaTitle: About Sector Hungaricus — Kill Team in Hungary & Budapest
 metaDescription: Sector Hungaricus is Hungary's biggest independent Kill Team community — tournaments and beginner club days in Budapest, active Discord for players across Hungary.
 ---

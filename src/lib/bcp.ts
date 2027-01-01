@@ -1,8 +1,11 @@
-// Best Coast Pairings (BCP) API: event data and pairings of selected players.
+// Best Coast Pairings (BCP) API: event data and pairings of selected players, and the search for bookable events.
 // Used at build time (snapshot in the static page) and in the browser (refresh).
 
 export const BCP_API_URL = 'https://newprod-api.bestcoastpairings.com/v1'
 export const BCP_EVENT_URL = 'https://www.bestcoastpairings.com/event'
+
+// A website that does not answer must not stop the build or the refresh of a page
+export const REQUEST_TIMEOUT_MS = 15_000
 
 const BCP_HEADERS = {
   'client-id': 'web-app',
@@ -65,7 +68,7 @@ async function bcpGet<T>(path: string): Promise<T> {
   // export does not allow, and 'force-cache' would keep old results in the Next.js data cache between builds.
   // Without a cache option Next.js fetches once in each build.
   const options: RequestInit = typeof window === 'undefined' ? { headers: BCP_HEADERS } : { headers: BCP_HEADERS, cache: 'no-store' }
-  const response = await fetch(`${BCP_API_URL}${path}`, options)
+  const response = await fetch(`${BCP_API_URL}${path}`, { ...options, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   if (!response.ok) {
     throw new Error(`BCP request failed: ${path}: ${response.status} ${response.statusText}`)
   }
@@ -101,7 +104,7 @@ export function findMatch(pairings: BcpPairing[], userId: string): TrackedMatch 
 }
 
 // Calendar date (YYYY-MM-DD) of an ISO time in the given time zone
-function localDate(iso: string, timeZone: string): string {
+export function localDate(iso: string, timeZone: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
 }
 
@@ -134,6 +137,29 @@ export function buildRounds(pairingsByRound: Map<number, BcpPairing[]>, userIds:
 
 export async function fetchEvent(eventId: string): Promise<BcpEvent> {
   return bcpGet<BcpEvent>(`/events/${eventId}`)
+}
+
+const KILL_TEAM_GAME_SYSTEM_ID = 'kQGCslQaL7'
+
+export interface BcpSearchResult {
+  id: string
+  // ISO start time
+  eventDate: string
+}
+
+// Kill Team events between two dates (YYYY-MM-DD or ISO time) that contain the search text
+export async function searchEvents(searchString: string, startDate: string, endDate: string): Promise<BcpSearchResult[]> {
+  const query = new URLSearchParams({
+    gameSystemId: KILL_TEAM_GAME_SYSTEM_ID,
+    searchString,
+    startDate,
+    endDate,
+    sortKey: 'eventDate',
+    sortAscending: 'true',
+    limit: '100',
+  })
+  const { data } = await bcpGet<{ data?: BcpSearchResult[] }>(`/events?${query}`)
+  return (data ?? []).map(({ id, eventDate }) => ({ id, eventDate }))
 }
 
 export async function fetchRoundPairings(eventId: string, round: number): Promise<BcpPairing[]> {

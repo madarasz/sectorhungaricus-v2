@@ -2,15 +2,16 @@
 title: Tutorials
 hide-title: false
 slug: tutorials
-order: 3
+order: 4
 game: painting-hobby
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: Have questions? Feel free to drop them in the
       [#hobby-discussion](https://discord.com/channels/1025385427273789550/1125043547603734688)
       channel on our Discord server. We’re always happy to help!
   - type: text_block
-    style: bordered
+    style: highlight
     content: >-
       ### For Beginners
 

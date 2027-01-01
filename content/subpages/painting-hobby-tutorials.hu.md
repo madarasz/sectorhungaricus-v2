@@ -2,15 +2,16 @@
 title: Oktatóanyagok
 hide-title: false
 slug: tutorials
-order: 3
+order: 4
 game: painting-hobby
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: Kérdésed van? Tedd fel bátran a Discord szerverünk
       [#hobby-discussion](https://discord.com/channels/1025385427273789550/1125043547603734688)
       csatornáján! Örömmel segítünk.
   - type: text_block
-    style: bordered
+    style: highlight
     content: >-
       ### Kezdőknek
 
@@ -19,7 +20,7 @@ content_blocks:
 
       - [Squidmar: Ultimate guide to painting your first miniature](https://www.youtube.com/watch?v=S7-At4qVC84) - hosszú, de tartalmaz tippeket a figura összeállításához, a megfelelő eszközök, festékek kiválasztásához és menő talapzatok készítéséhez
 
-      - [Midwinter Minis: Drybrushing - the basics](https://www.youtube.com/shorts/ewD7cSSRVa4) - tanuld meg a szárazecset technikát, amely az egyik legfontosabb technika
+      - [Midwinter Minis: Drybrushing - the basics](https://www.youtube.com/shorts/ewD7cSSRVa4) - tanuld meg a szárazecset technikát, amely az egyik legfontosabb technika!
 
       - [Lyla Mev: EVERY Miniature Painting Technique](https://www.youtube.com/watch?v=bKrvDQf_Gg8) - különböző technikák festőtudásod fejlesztéséhez
 

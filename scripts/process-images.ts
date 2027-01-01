@@ -145,6 +145,28 @@ async function getKillTeamImages(): Promise<string[]> {
   }
 }
 
+// Images of the link cards on pages and subpages
+async function getPageImages(): Promise<string[]> {
+  const publicDir = path.join(process.cwd(), 'public');
+  const allImages: string[] = [];
+
+  for (const collection of ['pages', 'subpages']) {
+    const contentDir = path.join(process.cwd(), 'content', collection);
+    const files = (await fs.readdir(contentDir)).filter(file => file.endsWith('.md'));
+
+    for (const file of files) {
+      const { data } = matter(await fs.readFile(path.join(contentDir, file), 'utf8'));
+      for (const block of data.content_blocks ?? []) {
+        for (const card of block.cards ?? []) {
+          allImages.push(path.join(publicDir, card.image));
+        }
+      }
+    }
+  }
+
+  return [...new Set(allImages)];
+}
+
 async function processAllImages(): Promise<void> {
   const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
   
@@ -153,7 +175,7 @@ async function processAllImages(): Promise<void> {
     await ensureDirectoryExists(uploadsDir);
 
     // Get images referenced in gallery content
-    const galleryImages = [...(await getGalleryImages()), ...(await getKillTeamImages())];
+    const galleryImages = [...new Set([...(await getGalleryImages()), ...(await getKillTeamImages()), ...(await getPageImages())])];
 
     if (galleryImages.length === 0) {
       console.log('No images found in gallery content');

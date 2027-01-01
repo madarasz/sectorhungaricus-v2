@@ -100,19 +100,19 @@ export default function TeamImage({ team, context, sizes, className, imageClassN
 
   if (pair && src && secondSrc) {
     return (
-      <div className={`relative grid grid-cols-2 hero-colors ${pair.className}`}>
-        {[src, secondSrc].map((pairSrc) => (
-          <div key={pairSrc} className="relative overflow-hidden">
+      <div className={`relative grid ${pair.className}`}>
+        {[src, secondSrc].map((pairSrc, index) => (
+          <div key={pairSrc} className="relative overflow-hidden aspect-[6/5]">
             <FramedImage src={pairSrc} slug={team.slug} sizes={pair.sizes} catalogFrameClassName={pair.catalogFrameClassName} />
+            {index === 0 && children}
           </div>
         ))}
-        {children}
       </div>
     )
   }
 
   return (
-    <div className={`relative overflow-hidden hero-colors ${className}`}>
+    <div className={`relative overflow-hidden bg-white ${className}`}>
       {src && <FramedImage src={src} slug={team.slug} sizes={sizes} imageClassName={imageClassName} catalogFrameClassName={catalogFrameClassName} />}
       {children}
     </div>

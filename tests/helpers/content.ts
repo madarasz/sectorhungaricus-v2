@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { BcpTrackerLabels, BcpTrackerPlayer, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle } from '@/types/content';
+import { dateOf, type HighlightedEvent } from '@/lib/calendar';
+import type { BcpTrackerLabels, BcpTrackerPlayer, ContentBlock, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings, TournamentResultsLabels, InvitationalWinner } from '@/types/content';
 
 // Tests read the expected texts from the CMS content, so content and translation changes do not break them
 
@@ -41,6 +42,23 @@ export function gameData(slug: string, locale: Locale): Record<string, string> {
   return readContent('games', slug, locale).data as Record<string, string>;
 }
 
+export function siteSettings(locale: Locale): SiteSettings {
+  return readContent('settings', 'site', locale).data as unknown as SiteSettings;
+}
+
+// Topics of the main menu with their visible subpages (or all subpages, as in the footer), in the menu order
+export function menuTopics(locale: Locale, { includeHidden = false } = {}): Array<{ slug: string; title: string; items: Array<{ title: string; href: string }> }> {
+  const byOrder = (a: ContentFile, b: ContentFile) => (a.data.order as number) - (b.data.order as number);
+  const subpages = readCollection('subpages', locale).filter(({ data }) => includeHidden || !data['hide-from-menu']).sort(byOrder);
+  return readCollection('games', locale).sort(byOrder).map((game) => ({
+    slug: game.slug,
+    title: game.data.title as string,
+    items: subpages
+      .filter(({ data }) => data.game === game.slug)
+      .map(({ data }) => ({ title: (data['menu-title'] || data.title) as string, href: `/${locale}/${game.slug}/${data.slug}/` })),
+  }));
+}
+
 // Texts of the markdown headings at the given level
 export function markdownHeadings(body: string, level: number): string[] {
   const pattern = new RegExp(`^#{${level}}\\s+(.+?)\\s*$`, 'gm');
@@ -52,21 +70,10 @@ export function markdownListTerms(body: string): string[] {
   return [...body.matchAll(/^\s*[-*]\s+\*\*(.+?)\*\*/gm)].map((match) => match[1]);
 }
 
-// Plain text of the first paragraph, as the browser shows it
-export function firstParagraphText(body: string): string {
-  const paragraph = body.trim().split(/\n\s*\n/)[0];
-  return paragraph
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]/g, '')
-    .replace(/\\(.)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 // Absolute http(s) link targets in the markdown fields of the subpage content blocks
 export function subpageExternalLinks(slug: string, locale: Locale): string[] {
   const blocks = (subpageData(slug, locale).content_blocks as Array<Record<string, unknown>>) ?? [];
-  const texts = blocks.flatMap((block) => [block.content, block.left_content, block.right_content]).filter((text): text is string => typeof text === 'string');
+  const texts = blocks.map((block) => block.content).filter((text): text is string => typeof text === 'string');
   return texts.flatMap((text) => [...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1]));
 }
 
@@ -75,7 +82,7 @@ export function subpageStoreBoxes(locale: Locale): Array<{ url: string; box: Kil
   const boxes = storeBoxes();
   return readCollection('subpages', locale).flatMap(({ data }) => {
     const blocks = (data.content_blocks as Array<Record<string, unknown>>) ?? [];
-    const texts = blocks.flatMap((block) => [block.content, block.left_content, block.right_content]).filter((text): text is string => typeof text === 'string');
+    const texts = blocks.map((block) => block.content).filter((text): text is string => typeof text === 'string');
     const slugs = texts.flatMap((text) => [...text.matchAll(/\{([a-z0-9]+(?:-[a-z0-9]+)*)\}/g)].map((match) => match[1]));
     return slugs.filter((slug) => boxes.has(slug)).map((slug) => ({ url: `/${locale}/${data.game}/${data.slug}/`, box: boxes.get(slug)! }));
   });
@@ -87,11 +94,22 @@ export function galleryImageCount(slug: string): number {
 }
 
 // Tournaments on or after the given date, earliest first
-export function upcomingTournaments(now: Date): Array<{ title: string; date: Date }> {
+// Block of the calendar page
+export function calendarBlock(locale: Locale): ContentBlock {
+  const blocks = pageContentBlocks('calendar', locale);
+  return blocks.find(({ type }) => type === 'event_calendar')!;
+}
+
+export function pageContentBlocks(slug: string, locale: Locale): ContentBlock[] {
+  return readContent('pages', slug, locale).data.content_blocks as ContentBlock[];
+}
+
+// Highlighted events (CMS) from the date (YYYY-MM-DD) on
+export function highlightedEvents(from: string): HighlightedEvent[] {
   return readCollection('tournaments')
-    .map(({ data }) => ({ title: data.title as string, date: new Date(data.date as string) }))
-    .filter(({ date }) => date >= now)
-    .sort((a, b) => a.date.getTime() - b.date.getTime());
+    .map(({ slug, data }) => ({ ...data, slug, start: new Date(data.date as string).toISOString() }) as unknown as HighlightedEvent)
+    .filter(({ start }) => dateOf(start) >= from)
+    .sort((a, b) => a.start.localeCompare(b.start));
 }
 
 // Replaces {name} placeholders of a CMS label
@@ -199,6 +217,14 @@ export function findKillTeam(description: string, predicate: (team: TestKillTeam
   const team = killTeams().find(predicate);
   if (!team) throw new Error(`No reviewed kill team: ${description}`);
   return team;
+}
+
+// Tournament results block of the results page
+export function resultsBlock(locale: Locale): { winners: InvitationalWinner[]; results_labels: TournamentResultsLabels } {
+  const blocks = subpageData('kill-team-tournament-results', locale).content_blocks as Array<{ type: string }>;
+  const block = blocks.find(({ type }) => type === 'tournament_results');
+  if (!block) throw new Error(`No tournament_results block in ${locale}`);
+  return block as unknown as ReturnType<typeof resultsBlock>;
 }
 
 interface TestSeasonResult {

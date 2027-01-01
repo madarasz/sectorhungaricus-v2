@@ -49,22 +49,15 @@ interface AnswerButtonProps {
   active: boolean
   testId: string
   onClick: () => void
-  // Smaller pill shape for the sub faction answers
-  pill?: boolean
 }
 
-const ACTIVE_ANSWER = 'bg-[var(--hero-text)] text-[var(--hero-background)] border-[var(--hero-text)] font-semibold'
-
-function AnswerButton({ label, icon, active, testId, onClick, pill }: AnswerButtonProps) {
-  const shape = pill
-    ? `px-3.5 rounded-full ${active ? ACTIVE_ANSWER : 'border-[var(--hero-text)]/35 hover:border-[var(--hero-text)] hover:bg-[var(--hero-secondary-background)]/40'}`
-    : `px-4 rounded-lg ${active ? ACTIVE_ANSWER : 'border-[var(--hero-secondary-background)] bg-[var(--hero-secondary-background)]/40 hover:bg-[var(--hero-secondary-background)]'}`
+function AnswerButton({ label, icon, active, testId, onClick }: AnswerButtonProps) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-11 border text-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-text)] ${shape}`}
+      className={`min-h-11 px-4 rounded-full border text-[0.9375rem] font-medium cursor-pointer ${active ? 'bg-gold text-charcoal border-gold' : 'border-cream/50 hover:border-cream hover:bg-charcoal-light'}`}
       data-testid={testId}
     >
       {icon ? (
@@ -98,10 +91,10 @@ export default function QuestionFilters({ columns, answers, onAnswer, onFaction,
           <div
             role="group"
             aria-label={selectedMains.map((main) => main.label).join(', ')}
-            className="relative mt-2 ml-4 pl-4 pt-2 border-l-2 border-[var(--hero-text)]/40"
+            className="relative mt-2 ml-4 pl-4 pt-2 border-l-2 border-cream/40"
             data-testid="kt-subfactions"
           >
-            <span aria-hidden="true" className="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-[var(--hero-text)]/60" />
+            <span aria-hidden="true" className="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-cream" />
             <div className="flex flex-wrap gap-2">
               {question.subs.map((sub) => (
                 <AnswerButton
@@ -110,7 +103,6 @@ export default function QuestionFilters({ columns, answers, onAnswer, onFaction,
                   active={answers.sub?.includes(sub.value) ?? false}
                   onClick={() => onSub(sub.value)}
                   testId={`kt-answer-sub-${sub.value}`}
-                  pill
                 />
               ))}
             </div>
@@ -137,7 +129,7 @@ export default function QuestionFilters({ columns, answers, onAnswer, onFaction,
           ))}
         </div>
         {selected.length > 0 && (
-          <ul className="mt-2 flex flex-col gap-0.5 text-xs italic opacity-85" aria-live="polite" data-testid="kt-style-descriptions">
+          <ul className="mt-2 flex flex-col gap-0.5 text-sm opacity-90" aria-live="polite" data-testid="kt-style-descriptions">
             {selected.map((option) => (
               <li key={option.value}>
                 <span className="font-semibold">{option.label}:</span> {option.description}
@@ -152,12 +144,12 @@ export default function QuestionFilters({ columns, answers, onAnswer, onFaction,
   const renderOptions = (question: OptionQuestion) =>
     question.checkbox ? (
       question.options.map((option) => (
-        <label key={option.value} className="inline-flex items-center gap-3 min-h-11 cursor-pointer text-sm">
+        <label key={option.value} className="inline-flex items-center gap-3 min-h-11 cursor-pointer text-[0.9375rem]">
           <input
             type="checkbox"
             checked={answers[question.key] === option.value}
             onChange={() => onAnswer(question.key, option.value)}
-            className="w-5 h-5 shrink-0 accent-[var(--hero-text)]"
+            className="w-5 h-5 shrink-0 accent-gold"
             data-testid={`kt-answer-${question.key}-${option.value}`}
           />
           {option.label}
@@ -178,12 +170,12 @@ export default function QuestionFilters({ columns, answers, onAnswer, onFaction,
     )
 
   return (
-    <div className="grid gap-x-6 gap-y-4 md:grid-cols-2 rounded-2xl p-4 md:p-5 hero-colors font-poppins" data-testid="kt-questions">
+    <div className="grid gap-x-10 gap-y-6 md:grid-cols-2 p-4 md:p-8 bg-charcoal text-cream" data-testid="kt-questions">
       {columns.map((questions, index) => (
-        <div key={index} className="flex flex-col gap-4" data-testid={`kt-question-column-${index + 1}`}>
+        <div key={index} className="flex flex-col gap-6" data-testid={`kt-question-column-${index + 1}`}>
           {questions.map((question) => (
             <fieldset key={question.key} data-testid={`kt-question-${question.key}`}>
-              <legend className="text-sm font-medium mb-2">{question.label}</legend>
+              <legend className="font-semibold mb-2.5">{question.label}</legend>
               {question.key === 'faction' ? renderFaction(question) : question.key === 'style' ? renderStyle(question) : renderOptions(question)}
             </fieldset>
           ))}

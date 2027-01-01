@@ -1,6 +1,5 @@
 ---
 title: Rólunk
-hero: ""
 metaTitle: A Sector Hungaricusról — Kill Team Magyarországon és Budapesten
 metaDescription: A Sector Hungaricus Magyarország legnagyobb független Kill Team közössége — versenyek és kezdőbarát klubnapok Budapesten, aktív Discord a magyarországi játékosoknak.
 ---

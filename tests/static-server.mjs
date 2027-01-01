@@ -1,15 +1,50 @@
 // Small static file server for the E2E tests. It serves the static export like Netlify does:
-// directory URLs get a trailing slash, "/" redirects to the default locale (public/_redirects), unknown paths get 404.html.
+// directory URLs get a trailing slash, the rules of public/_redirects apply, unknown paths get 404.html.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(process.env.STATIC_DIR ?? '');
 const PORT = Number(process.env.PORT);
-const ROOT_REDIRECT = process.env.ROOT_REDIRECT;
 
-if (!process.env.STATIC_DIR || !PORT || !ROOT_REDIRECT) {
-  throw new Error('Set STATIC_DIR, PORT and ROOT_REDIRECT');
+if (!process.env.STATIC_DIR || !PORT) {
+  throw new Error('Set STATIC_DIR and PORT');
+}
+
+// Rules of _redirects: "from to status[!] [Language=xx,yy]"
+const REDIRECTS = fs
+  .readFileSync(path.join(ROOT, '_redirects'), 'utf8')
+  .split('\n')
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith('#'))
+  .map((line) => {
+    const [from, to, status, ...conditions] = line.split(/\s+/);
+    const unknown = conditions.find((condition) => !condition.startsWith('Language='));
+    if (unknown) throw new Error(`The test server does not know the condition "${unknown}"`);
+    return {
+      from,
+      to,
+      status: parseInt(status, 10),
+      force: status.endsWith('!'),
+      languages: conditions[0]?.slice('Language='.length).toLowerCase().split(','),
+    };
+  });
+
+// Netlify uses the nf_lang cookie, then only the first language of the browser
+function visitorLanguage(req) {
+  const cookie = req.headers.cookie?.match(/(?:^|;\s*)nf_lang=([^;]+)/)?.[1];
+  return (cookie ?? req.headers['accept-language']?.split(/[,;]/)[0] ?? '').trim().toLowerCase();
+}
+
+// First rule that matches, with the target path
+function findRedirect(pathname, language) {
+  for (const rule of REDIRECTS) {
+    if (rule.languages && !rule.languages.some((value) => language === value || language.startsWith(`${value}-`))) continue;
+    if (rule.from === pathname) return { ...rule, target: rule.to };
+    if (rule.from.endsWith('/*') && pathname.startsWith(rule.from.slice(0, -1))) {
+      return { ...rule, target: rule.to.replace(':splat', pathname.slice(rule.from.length - 1)) };
+    }
+  }
 }
 
 const MIME_TYPES = {
@@ -55,8 +90,11 @@ http.createServer((req, res) => {
     return;
   }
 
-  if (pathname === '/') {
-    res.writeHead(302, { Location: ROOT_REDIRECT }).end();
+  // Files of the build win over rules without "!"
+  const redirect = findRedirect(pathname, visitorLanguage(req));
+  const exists = isFile(file) || isFile(path.join(file, 'index.html'));
+  if (redirect && redirect.status !== 200 && (redirect.force || !exists)) {
+    res.writeHead(redirect.status, { Location: `${encodeURI(redirect.target)}${url.search}` }).end();
     return;
   }
 

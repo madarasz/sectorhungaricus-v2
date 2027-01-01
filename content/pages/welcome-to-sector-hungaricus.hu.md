@@ -1,6 +1,54 @@
 ---
 title: Üdvözlünk a Sector Hungaricuson!
 metaTitle: Kill Team Magyarországon és Budapesten — Sector Hungaricus
-metaDescription: "Magyarország legnagyobb Kill Team közössége: versenyek és kezdőbarát klubnapok Budapesten, aktív Discord a magyarországi játékosoknak."
+metaDescription: "Magyarország legnagyobb Kill Team közössége: versenyek és
+  kezdőbarát klubnapok Budapesten, aktív Discord a magyarországi játékosoknak."
+content_blocks:
+  - type: banner_block
+    colour: gold
+    show_logo: true
+    title: Magyarország legnagyobb Kill Team közössége
+    content: "**Versenyeket** és **kezdőbarát klubnapokat** szervezünk Budapesten.
+      Csatlakozz aktív Discord közösségünkhöz, ami összeköti az ország
+      játékosait!"
+    buttons:
+      - label: Gyere Discordra
+        link: https://discord.gg/EWetSArjEC
+      - label: Nézd meg a naptárt
+        link: /hu/calendar/
+    images:
+      - image: /uploads/cutout-ratlings.webp
+      - image: /uploads/cutout-nobz-mob.webp
+  - type: next_events
+    title: Gyere játszani
+    link_label: Teljes naptár
+    count: 3
+  - type: banner_block
+    colour: red
+    show_logo: false
+    title: Melyik csapat illik hozzád?
+    content: Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik
+      csapat illik hozzád!
+    buttons:
+      - label: Válassz Kill Teamet
+        link: /hu/kill-team/choose-a-team/
+    images:
+      - image: /uploads/cutout-angels-of-death.webp
+      - image: /uploads/cutout-hernkyn-yaegirs.webp
+      - image: /uploads/cutout-legion-of-the-damned.webp
+      - image: /uploads/cutout-mandrakes.webp
+      - image: /uploads/cutout-wolf-scouts.webp
+  - type: link_cards
+    cards:
+      - image: /uploads/kt-orks-csrphgqe.jpg
+        title: Mi az a Kill Team?
+        text: Skirmish játék a Warhammer 40,000 univerzumában. Minden játékos egy 5–14
+          figurából álló csapatot irányít.
+        link: /hu/kill-team/what-is-kill-team/
+        link_label: Tovább az ismertetőhöz
+      - image: /uploads/painting-hobby.jpg
+        title: Festés
+        text: Változtasd át a szürke műanyagkupacodat menő csapatokká!
+        link: /hu/painting-hobby/paints/
+        link_label: Tovább a festéshez
 ---
-Közösségünk Magyarország legnagyobb **Kill Team** és **skirmish wargaming** közössége - független, nem kötődünk boltokhoz vagy klubokhoz. **Versenyeket** és **kezdőbarát klubnapokat** szervezünk **Budapesten**, és aktív **Discordunk** összeköti a Kill Team játékosokat egész Magyarországon. Nézd meg [naptárunkat](/hu/calendar/), ismerd meg a [Kill Teamet Magyarországon](/hu/kill-team/what-is-kill-team/), és [csatlakozz a közösséghez](https://discord.gg/EWetSArjEC)!

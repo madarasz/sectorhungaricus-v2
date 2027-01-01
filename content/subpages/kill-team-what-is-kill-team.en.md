@@ -1,6 +1,6 @@
 ---
 title: What is Kill Team?
-hide-title: true
+hide-title: false
 slug: what-is-kill-team
 order: 1
 metaTitle: Kill Team in Hungary & Budapest — Sector Hungaricus
@@ -9,10 +9,9 @@ metaDescription: What is Kill Team? Learn the basics of Games Workshop's 40K
   running tournaments in Budapest.
 game: kill-team
 content_blocks:
-  - type: hero_block
+  - type: text_block
+    style: intro
     content: >-
-      ### What is Kill Team?
-
       **Kill Team** is a **skirmish wargame** set in the **Warhammer 40,000 universe** where players control small, specialized squads of operatives with unique abilities. The game focuses on tactical combat and individual unit management rather than large-scale battles. With **more than 40 different factions** to choose from, each with their own distinct playstyle, every game offers a new and exciting experience.
   - type: gallery_block
     gallery: what-is-kill-team-gallery
@@ -36,7 +35,8 @@ content_blocks:
       - Victory demands balancing multiple goals: securing strategic locations, completing your secret mission, and eliminating enemy operatives—all while thwarting your opponent's plans.
 
       - The game stays fresh through regular updates: new factions are introduced periodically, and quarterly balance adjustments ensure competitive fairness across all teams.
-  - type: hero_block
+  - type: text_block
+    style: highlight
     content: "In Hungary, **Sector Hungaricus** is the community to play with: we
       run **Kill Team tournaments** and beginner-friendly club days in
       **Budapest**, and our [Discord](https://discord.gg/EWetSArjEC) connects

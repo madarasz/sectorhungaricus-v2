@@ -2,11 +2,7 @@
   command = "npm run build"
   publish = "out"
 
-[[redirects]]
-  from = "/"
-  to = "/hu/"
-  status = 302
-  force = true
+# Redirects are in public/_redirects. Netlify reads that file first
 
 [build.environment]
   NODE_VERSION = "18"

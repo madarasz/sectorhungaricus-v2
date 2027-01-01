@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faRotateLeft } from '@fortawesome/free-solid-svg-icons'
 import { ContentBlock, KillTeam, KillTeamStyle } from '@/types/content'
@@ -10,7 +10,7 @@ import { trackEvent } from '@/lib/analytics/track'
 import FilterSheet from './FilterSheet'
 import QuestionFilters, { Question } from './QuestionFilters'
 import TeamCard from './TeamCard'
-import TeamDetail from './TeamDetail'
+import TeamDetail, { scrollBehavior } from './TeamDetail'
 import { StyleIcon } from './StyleIcons'
 
 interface KillTeamChooserProps {
@@ -44,7 +44,21 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
     window.history.replaceState(window.history.state, '', url)
   }, [answers, selectedSlug, urlLoaded])
 
-  const closeDetail = useCallback(() => setSelectedSlug(null), [])
+  const gridRef = useRef<HTMLDivElement>(null)
+  // Card to go back to after the preview closes
+  const returnSlug = useRef<string | null>(null)
+  const closeDetail = useCallback(() => {
+    returnSlug.current = selectedSlug
+    setSelectedSlug(null)
+  }, [selectedSlug])
+
+  useEffect(() => {
+    if (selectedSlug || !returnSlug.current) return
+    const card = gridRef.current?.querySelector<HTMLElement>(`[data-team="${returnSlug.current}"]`)
+    returnSlug.current = null
+    card?.focus({ preventScroll: true })
+    card?.scrollIntoView({ block: 'center', behavior: scrollBehavior() })
+  }, [selectedSlug])
 
   if (!labels) return null
 
@@ -152,10 +166,6 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
 
   const showResults = labels.show_results.replace('{shown}', String(visibleTeams.length))
 
-  const detail = selectedTeam && (
-    <TeamDetail team={selectedTeam} labels={labels} locale={locale} now={now} factionLabels={factionLabels} onClose={closeDetail} />
-  )
-
   // Only opening a team is tracked, closing is not
   const selectTeam = (slug: string) => {
     if (slug !== selectedSlug) trackEvent('kt_team_select', { team: slug })
@@ -186,12 +196,17 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
         <QuestionFilters columns={questionColumns} answers={answers} onAnswer={toggleAnswer} onFaction={toggleFaction} onSub={toggleSub} onStyle={toggleStyle} />
       </FilterSheet>
 
-      <div className="flex justify-end my-4 font-poppins text-sm" data-testid="kt-result-bar">
+      {selectedTeam && (
+        <TeamDetail team={selectedTeam} labels={labels} locale={locale} now={now} factionLabels={factionLabels} onClose={closeDetail} />
+      )}
+
+      <div className="flex items-center justify-between gap-4 min-h-11 mt-4 md:mt-6 mb-2" data-testid="kt-result-bar">
+        <p className="font-semibold" aria-live="polite" data-testid="kt-result-count">{resultCount}</p>
         {hasAnswers && (
           <button
             type="button"
             onClick={resetAnswers}
-            className="hidden md:inline-flex items-center gap-2 min-h-11 px-3 rounded-lg underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-[var(--hero-secondary-background)]"
+            className="hidden md:inline-flex items-center gap-2 min-h-11 font-semibold underline underline-offset-4 hover:no-underline cursor-pointer"
             data-testid="kt-reset"
           >
             <FontAwesomeIcon icon={faRotateLeft} className="w-3.5 h-3.5" aria-hidden="true" />
@@ -200,30 +215,21 @@ export default function KillTeamChooser({ block, locale }: KillTeamChooserProps)
         )}
       </div>
 
-      {/* On desktop the detail is the first grid item and spans the full width */}
       {visibleTeams.length > 0 ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(10rem,100%),1fr))] md:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-3 md:gap-4" data-testid="kt-grid">
-          {detail}
+        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))] gap-2.5 md:gap-4.5" data-testid="kt-grid">
           {classifiedTeams.map(renderCard)}
           {declassifiedTeams.length > 0 && (
-            <div className="col-span-full flex items-center gap-4 mt-4 font-poppins text-sm" data-testid="kt-declassified-separator">
-              <hr className="flex-1 border-current opacity-30" />
-              <span>{labels.declassified_separator}</span>
-              <hr className="flex-1 border-current opacity-30" />
-            </div>
+            <p className="col-span-full mt-6 pt-4 border-t-3 border-charcoal font-semibold" data-testid="kt-declassified-separator">
+              {labels.declassified_separator}
+            </p>
           )}
           {declassifiedTeams.map(renderCard)}
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
-          {detail}
-          <p className="font-poppins rounded-xl border border-dashed p-6 text-center" data-testid="kt-empty">
-            {labels.empty_state}
-          </p>
-        </div>
+        <p className="bg-white p-6 text-center" data-testid="kt-empty">
+          {labels.empty_state}
+        </p>
       )}
-
-      <p className="mt-4 font-poppins text-sm" aria-live="polite" data-testid="kt-result-count">{resultCount}</p>
     </div>
   )
 }
