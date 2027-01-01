@@ -185,26 +185,31 @@ test.describe('Kill Team chooser', () => {
     await expect(page).not.toHaveURL(/team=/);
   });
 
-  test('the artist of community photos is below the team images, store photos have no credit', async ({ page }) => {
-    const artistTeam = findKillTeam('with an image artist', (t) => !!t.image_artist);
-    const storePhotoTeam = findKillTeam('without an image artist', (t) => !t.image_artist);
-    const { name, portfolio } = artistTeam.image_artist!;
+  test('the artist of community photos is below the team images', async ({ page }) => {
+    const artistTeam = killTeams().find((t) => t.image_artist);
+    test.skip(!artistTeam, 'No team has an image artist');
+    const { slug, image_artist } = artistTeam!;
+    const { name, portfolio } = image_artist!;
     const detail = page.getByTestId('kt-detail');
     const credit = detail.getByTestId('kt-detail-image-credit');
 
-    await page.goto(`${HU_PAGE_URL}?team=${artistTeam.slug}`);
+    await page.goto(`${HU_PAGE_URL}?team=${slug}`);
     await expect(credit).toHaveText(fillTemplate(HU.image_credit, { artist: name }));
     await expect(credit.getByRole('link')).toHaveCount(portfolio ? 1 : 0);
     if (portfolio) await expect(credit.getByRole('link')).toHaveAttribute('href', portfolio);
     // The page can still scroll to the details between two measurements
     await expect(async () => {
-      const lastImage = (await detail.locator(`img[src*="${artistTeam.slug}"]`).last().boundingBox())!;
+      const lastImage = (await credit.locator('xpath=..').locator('img').last().boundingBox())!;
       expect((await credit.boundingBox())!.y).toBeGreaterThanOrEqual(lastImage.y + lastImage.height - 1);
     }).toPass();
+  });
 
-    await page.goto(`${HU_PAGE_URL}?team=${storePhotoTeam.slug}`);
-    await expect(detail.getByTestId('kt-detail-name')).toHaveText(storePhotoTeam.name);
-    await expect(credit).toHaveCount(0);
+  test('store photos have no artist', async ({ page }) => {
+    const team = killTeams().find((t) => !t.image_artist);
+    test.skip(!team, 'All teams have an image artist');
+    await page.goto(`${PAGE_URL}?team=${team!.slug}`);
+    await expect(page.getByTestId('kt-detail-name')).toHaveText(team!.name);
+    await expect(page.getByTestId('kt-detail-image-credit')).toHaveCount(0);
   });
 
   test('box type badge and note show only for teams sold in WH40k boxes, store box list only with store boxes', async ({ page }) => {

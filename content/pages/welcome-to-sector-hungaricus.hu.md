@@ -18,7 +18,7 @@ content_blocks:
         link: /hu/calendar/
     images:
       - image: /uploads/cutout-nemesis-claw.webp
-        artist: moraen
+        artist: mordaen
       - image: /uploads/cutout-nobz-mob.webp
   - type: next_events
     title: Gyere játszani

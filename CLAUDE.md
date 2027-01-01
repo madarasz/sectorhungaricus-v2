@@ -141,7 +141,8 @@ The `src/lib/markdown.ts` utilities handle:
 
 ## Developement guidelines
 - DO NOT EVER use default values for data coming from the CMS. DO NOT use locale dependant magic strings either.
-- After finishing your task, run E2E tests and "npm run build", observe results. On failure, analyse failure reasons. If failure is because development issues, continue iteration of development.
+- Do not run E2E tests for changes of content only (`content/`, `public/uploads/`). E2E tests must not depend on content data: if the content has no entry that a test needs, the test is skipped and does not fail
+- After finishing a task that changes code, run E2E tests and "npm run build", observe results. On failure, analyse failure reasons. If failure is because development issues, continue iteration of development.
 - If you ever want to run "npm run dev", check if the server is already running on port 3000, so you don't have to start another instance
 - Do not write "await page.waitForLoadState('networkidle')" in the E2E tests, Playwright handles this automatically
 - E2E tests must not assert against constant content values (texts, translations, labels, team names, counts or other data from `content/`). Read the expected values from the content files with the shared helpers in `tests/helpers/content.ts` (for example `pageData`, `chooserLabels`, `killTeam`, `findKillTeam`, `fillTemplate`) and add new helpers there when needed. Select test data by its properties (for example `findKillTeam('legal pro-only', ...)`), not by a fixed slug. Constants of the code (test ids, URL parameters, faction tree values) are allowed.

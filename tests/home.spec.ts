@@ -72,6 +72,7 @@ test.describe('Home page', () => {
   for (const width of [360, 1280]) test(`${width}px: an image with an artist shows the name below the base on hover and focus`, async ({ page }) => {
     const banners = pageContentBlocks(HOME, 'en').filter(({ type }) => type === 'banner_block');
     const bannerIndex = banners.findIndex(({ images }) => images?.some(({ artist }) => artist));
+    test.skip(bannerIndex === -1, 'No banner image has an artist');
     const imageIndex = banners[bannerIndex].images!.findIndex(({ artist }) => artist);
     const { name } = imageArtist(banners[bannerIndex].images![imageIndex].artist!);
 

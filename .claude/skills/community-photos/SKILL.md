@@ -1,6 +1,6 @@
 ---
 name: community-photos
-description: Replace the Games Workshop store photos of a Kill Team with photos that community members made of their own painted miniatures - remove the background, crop, match brightness and colours, make the leader photo, the 2x2 montage and the sticker cutout for the Home page, and credit the artist (name and optional portfolio link). Use this skill whenever the user gives miniature photos for a team, names an artist or painter for team images, or says things like "add the community photos", "here are the pictures for Nemesis Claw by Moraen", "make a montage / cutout of these models", "use this model on the home page" or "credit the painter".
+description: Replace the Games Workshop store photos of a Kill Team with photos that community members made of their own painted miniatures - remove the background, crop, match brightness and colours, make the leader photo, the 2x2 montage and the sticker cutout for the Home page, and credit the artist (name and optional portfolio link). Use this skill whenever the user gives miniature photos for a team, names an artist or painter for team images, or says things like "add the community photos", "here are the pictures for Nemesis Claw by Mordaen", "make a montage / cutout of these models", "use this model on the home page" or "credit the painter".
 ---
 
 # Community photos of a Kill Team
@@ -88,7 +88,7 @@ Change the recipe and run again until all points are correct. Two or three runs 
 
    ```yaml
    ---
-   name: Moraen
+   name: Mordaen
    portfolio: https://www.instagram.com/example   # leave out the line if there is no URL
    does_commission: false
    ---
