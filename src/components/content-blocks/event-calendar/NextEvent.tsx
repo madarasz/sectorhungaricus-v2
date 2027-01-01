@@ -1,4 +1,4 @@
-import { CalendarEvent, addDays, formatDate } from '@/lib/calendar'
+import { CalendarEvent, addDays, daySuffix, formatDate } from '@/lib/calendar'
 import { DISCORD_INVITE_URL } from '@/lib/seo'
 import { EventCalendarLabels } from '@/types/content'
 
@@ -37,6 +37,7 @@ export default function NextEvent({ event, today, labels, locale }: NextEventPro
     .trim()
     // The last two words stay together: "Monday 18:00"
     .replace(/ (?=\S+$)/, '\u00a0')
+  const suffix = daySuffix(date, locale, labels.day_suffixes)
   const fullPlace = [place, address].filter(Boolean).join(', ')
 
   return (
@@ -46,7 +47,11 @@ export default function NextEvent({ event, today, labels, locale }: NextEventPro
           {labels.date_above && (
             <span className="block mb-4 lg:mb-5 text-2xl lg:text-[clamp(1.75rem,2.7vw,2.75rem)] leading-tight first-letter:uppercase">{dateText(labels.date_above)}</span>
           )}
-          <span className="block -ml-[0.03em] text-[clamp(9.5rem,27vw,27rem)] leading-[0.8] lg:leading-[0.86]">{formatDate(date, locale, { day: 'numeric' }).replace(/\D/g, '')}</span>
+          <span className="block -ml-[0.03em] text-[clamp(9.5rem,27vw,27rem)] leading-[0.8] lg:leading-[0.86]">
+            {Number(date.slice(8))}
+            {/* Letters are small, a dot has the full size */}
+            {/\p{L}/u.test(suffix) ? <span className="text-[0.3em] leading-none">{suffix}</span> : suffix}
+          </span>
           <span className="block mt-5 lg:mt-3 text-2xl lg:text-[clamp(1.75rem,2.7vw,2.75rem)] leading-tight">
             {dateText(labels.date_below)}
           </span>

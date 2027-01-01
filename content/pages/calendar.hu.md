@@ -37,6 +37,11 @@ content_blocks:
         booking_source: bcp
         booking_search: "contrast"
     calendar_labels:
+      day_suffixes:
+        one: "."
+        two: "."
+        few: "."
+        other: "."
       date_above: "{month}"
       date_below: "{weekday} {time}"
       next_today: "{type}, Játssz velünk Kill Teamet ma"
@@ -64,7 +69,7 @@ content_blocks:
 
       ### Kezdőnapok
 
-      A kezdőnapokat új játékosoknak szervezzük, itt barátságos társaságban tanulhatod meg a játékot. Ha nincs saját csapatod, a kezdőnapra és a klubnapra is tudunk kölcsönadni egyet. Kérjük, ezt előre egyeztesd a szervezőkkel.
+      A kezdőnapokat új játékosoknak szervezzük, itt barátságos társaságban tanulhatod meg a játékot. Ha nincs saját csapatod, a kezdőnapra és a klubnapra is tudunk kölcsönadni egyet. Kérjük, ezt előre egyeztesd a szervezőkkel!
 
       ---
 
@@ -78,8 +83,8 @@ content_blocks:
 
       ### Helyszínek
 
-      - **Metagames**: Minden hétfőn tartunk eseményt. A klubnapok és a kezdőnapok váltják egymást, így mindkettőre kéthetente kerül sor. Kérjük, foglalj helyet a [Metagames versenynaptárában](https://www.metagames.hu/versenynaptar).
-      - **Contrast Phase**: Klubnap minden csütörtökön, kezdőnap minden második pénteken van. Kérjük, foglalj helyet a BCP-n. A részleteket az esemény leírásában találod.
+      - **Metagames**: Minden hétfőn tartunk eseményt. A klubnapok és a kezdőnapok váltják egymást, így mindkettőre kéthetente kerül sor. Kérjük, foglalj helyet a [Metagames versenynaptárában](https://www.metagames.hu/versenynaptar)!
+      - **Contrast Phase**: Klubnap minden csütörtökön, kezdőnap minden második pénteken van. Kérjük, foglalj helyet a BCP-n! A részleteket az esemény leírásában találod.
 
-      Kérdés esetén keress minket a [\#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115) Discord-csatornán.
+      Kérdés esetén keress minket a [\#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115) Discord-csatornán!
 ---

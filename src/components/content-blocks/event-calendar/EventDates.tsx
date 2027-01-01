@@ -33,9 +33,9 @@ export default function EventDates({ events, onShowMore, labels, locale, viewSwi
             <time dateTime={event.date} className="contents">
               <span className="flex flex-col md:flex-row md:justify-between md:gap-2 text-sm md:text-base font-semibold">
                 <span className="first-letter:uppercase">{formatDate(event.date, locale, { month: 'short' })}</span>
-                <span className="first-letter:uppercase">{formatDate(event.date, locale, { weekday: 'long' })}</span>
+                <span>{formatDate(event.date, locale, { weekday: 'long' })}</span>
               </span>
-              <span className="font-display text-4xl md:text-[4.5rem] md:leading-none md:mt-3 md:mb-7">{formatDate(event.date, locale, { day: 'numeric' }).replace(/\D/g, '')}</span>
+              <span className="font-display text-4xl md:text-[4.5rem] md:leading-none md:mt-3 md:mb-7">{Number(event.date.slice(8))}</span>
             </time>
             <div className="flex flex-col md:flex-1 min-w-0">
               <h3 className="text-lg leading-tight">{event.type ? event.type.label : event.title}</h3>

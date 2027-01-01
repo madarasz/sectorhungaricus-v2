@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 import type { Page } from './fixtures';
 import { BCP_EVENT_URL } from '@/lib/bcp';
 import { metagamesEventUrl } from '@/lib/metagames';
-import { addDays, buildCalendarEvents, dateOf, toGoogleEvent, type CalendarEvent } from '@/lib/calendar';
+import { addDays, buildCalendarEvents, dateOf, daySuffix, toGoogleEvent, type CalendarEvent } from '@/lib/calendar';
 import { calendarBlock, fillTemplate, highlightedEvents, markdownHeadings, markdownListTerms, pageContentBlocks, type Locale } from './helpers/content';
 import { calendarConfig, failGoogleCalendar, googleEvent, mockBcpSearch, mockGoogleCalendar, mockMetagames, venueWith } from './helpers/calendar';
 
@@ -46,6 +46,7 @@ test.describe('Calendar Page Tests', () => {
     await expect(page.getByTestId('next-event-reserve')).toHaveAttribute('href', next.url!);
     await expect(nextEvent.locator('time')).toHaveAttribute('datetime', next.date);
     await expect(nextEvent.locator('time')).toContainText(next.time!);
+    await expect(nextEvent.locator('time')).toContainText(`${Number(next.date.slice(8))}${daySuffix(next.date, 'en', labels.day_suffixes)}`);
     await expect(nextEvent.getByRole('heading', { level: 1 })).toHaveText(fillTemplate(labels.next_tomorrow, { type: next.type!.label }));
     await expect(nextEvent.getByRole('link', { name: labels.ask_discord })).toBeVisible();
 

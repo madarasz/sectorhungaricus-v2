@@ -414,6 +414,16 @@ collections:
                 widget: "object"
                 collapsed: true
                 fields:
+                  - label: "Next event: endings of the day number"
+                    name: "day_suffixes"
+                    widget: "object"
+                    collapsed: true
+                    hint: "English uses a different ending for each group. Hungarian uses a dot for all."
+                    fields:
+                      - {label: "1, 21, 31", name: "one", widget: "string"}
+                      - {label: "2, 22", name: "two", widget: "string"}
+                      - {label: "3, 23", name: "few", widget: "string"}
+                      - {label: "All other days", name: "other", widget: "string"}
                   - {label: "Next event: text above the day", name: "date_above", widget: "string", required: false, hint: "Can use {month}, {weekday} and {time}"}
                   - {label: "Next event: text below the day", name: "date_below", widget: "string", hint: "Can use {month}, {weekday} and {time}"}
                   - {label: "Next event: today", name: "next_today", widget: "string", hint: "Can use {type}"}

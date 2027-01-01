@@ -39,7 +39,7 @@ export default function MonthView({ events, today, labels, locale, viewSwitch }:
       </div>
       <div className="grid grid-cols-7" aria-hidden="true">
         {days.slice(0, 7).map((day) => (
-          <span key={day} className="block px-4 py-2 font-semibold first-letter:uppercase">{formatDate(day, locale, { weekday: 'long' })}</span>
+          <span key={day} className="block px-4 py-2 font-semibold">{formatDate(day, locale, { weekday: 'long' })}</span>
         ))}
       </div>
       <ol className="grid grid-cols-7 gap-0.5 p-0.5 bg-charcoal">
@@ -49,7 +49,7 @@ export default function MonthView({ events, today, labels, locale, viewSwitch }:
           return (
             <li key={day} className={`flex flex-col min-h-32 ${dayEvents.length ? eventColour(dayEvents[0]) : 'bg-background'}`} data-date={day}>
               <time dateTime={day} className={`px-4 pt-2.5 pb-1 font-display text-3xl ${!dayEvents.length && (otherMonth || day < today) ? 'text-charcoal/45' : ''}`}>
-                {formatDate(day, locale, { day: 'numeric' }).replace(/\D/g, '')}
+                {Number(day.slice(8))}
               </time>
               {dayEvents.map((event) => (
                 <div key={event.id} className={`relative flex-1 flex flex-col justify-end px-4 pt-1 pb-3 ${eventColour(event)}`} data-testid="month-event">

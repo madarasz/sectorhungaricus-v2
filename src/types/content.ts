@@ -75,7 +75,16 @@ export interface CalendarVenue {
   booking_search?: string
 }
 
+// Endings of the large day number for the ordinal plural rules of a language. English: 1st, 2nd, 3rd, 4th
+export interface DaySuffixes {
+  one: string
+  two: string
+  few: string
+  other: string
+}
+
 export interface EventCalendarLabels {
+  day_suffixes: DaySuffixes
   // Texts above and below the large day number. Can use {month}, {weekday} and {time}
   date_above?: string
   date_below: string

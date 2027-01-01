@@ -49,5 +49,5 @@ content_blocks:
     content: 🌍 Két játékosunk, **Wojciech Ogrodowczyk** és **Mati Márton**, a
       2026-os Kill Team Világbajnokságon versenyzett Barcelonában. [Nézd meg az
       eredményeiket fordulóról
-      fordulóra](/hu/kill-team/world-championship-2026/).
+      fordulóra](/hu/kill-team/world-championship-2026/)!
 ---

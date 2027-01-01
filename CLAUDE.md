@@ -37,6 +37,11 @@ The site the following content collections managed through the CMS:
 - **Locales**: English (en) as default, Hungarian (hu)
 - **Processing**: Handled via `getMarkdownContent(collection, slug, locale)` in `src/lib/markdown.ts`
 
+### Hungarian Spelling
+- In Hungarian text (`content/**/*.hu.md`), end each imperative sentence with "!", not with a period ("Foglalj helyet a BCP-n!"). This includes bullet lists, `metaDescription`, negative commands ("Ne használj vakut!") and sentences with a subordinate clause after the command
+- An imperative sentence that introduces a list keeps the colon. Statements keep the period, also when only a subordinate clause has an imperative verb ("Arra biztatunk, hogy oszd meg a műveidet.")
+- Button labels, titles and headings are not sentences: they have no "!" ("Foglalj helyet"). English imperative sentences keep the period
+
 ### Locale Redirects
 - `public/_redirects` (Netlify) sends `/` and paths without a locale to `/en/` or `/hu/`: first the `nf_lang` cookie (set by the language switch in `src/contexts/LocaleContext.tsx`), then the first browser language. Hungarian is the default
 - Do not add `src/app/page.tsx`: the redirect replaces it. `next dev` always redirects `/` to `/hu/` (`next.config.ts`)

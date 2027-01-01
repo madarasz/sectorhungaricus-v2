@@ -35,7 +35,7 @@ export default function NextEvents({ data, title, linkLabel, count, locale }: Ne
                   <span className="block font-display text-2xl leading-tight lg:text-[clamp(1.75rem,2.6vw,2.5rem)] text-gold first-letter:uppercase whitespace-nowrap">
                     {formatDate(date, locale, { month: 'short', day: 'numeric' })}
                   </span>
-                  <span className="block mt-1 text-[0.9375rem] md:text-base first-letter:uppercase">
+                  <span className="block mt-1 text-[0.9375rem] md:text-base">
                     {[formatDate(date, locale, { weekday: 'long' }), time].filter(Boolean).join(' ')}
                   </span>
                 </time>

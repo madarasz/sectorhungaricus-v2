@@ -6,7 +6,7 @@ featuredImage: /uploads/killteam-budkvkd-.webp
 
 # Kill Team
 
-A Kill Team a Games Workshop csatározás-léptékű miniatűr háborús játéka, amely a Warhammer 40,000 sötét jövőjében játszódik. Irányíts egy kisebb csapatot elit műveleti szakemberekkel, akik gyors tempójú, taktikai harcokba bocsátkoznak háború sújtotta csatatereken.
+A Kill Team a Games Workshop csatározás-léptékű miniatűr háborús játéka, amely a Warhammer 40,000 sötét jövőjében játszódik. Irányíts egy kisebb csapatot elit műveleti szakemberekkel, akik gyors tempójú, taktikai harcokba bocsátkoznak háború sújtotta csatatereken!
 
 ## Mi a Kill Team?
 
@@ -21,4 +21,4 @@ A Warhammer 40,000 hatalmas seregeitől eltérően, a Kill Team kis, magasan spe
 
 ## Közösségünk
 
-Csatlakozz növekvő Kill Team közösségünkhöz rendszeres harcokért, tornákért és festési programokért. Minden szintű játékost szívesen látunk!
+Csatlakozz növekvő Kill Team közösségünkhöz rendszeres harcokért, tornákért és festési programokért! Minden szintű játékost szívesen látunk!

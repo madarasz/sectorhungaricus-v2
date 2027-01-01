@@ -3,7 +3,7 @@
 
 import { BCP_EVENT_URL, localDate, searchEvents } from './bcp'
 import { fetchMetagamesEvents, metagamesEventUrl } from './metagames'
-import { BookingSource, CalendarEventType, CalendarEventTypeId, CalendarVenue } from '@/types/content'
+import { BookingSource, CalendarEventType, CalendarEventTypeId, CalendarVenue, DaySuffixes } from '@/types/content'
 
 export const GOOGLE_CALENDAR_API_URL = 'https://www.googleapis.com/calendar/v3/calendars'
 export const TIME_ZONE = 'Europe/Budapest'
@@ -282,6 +282,11 @@ export async function fetchCalendar({ calendarId, venues }: CalendarConfig, now:
 // Date text in the language of the page. The date is YYYY-MM-DD, so the time zone of the visitor has no effect.
 export function formatDate(date: string, locale: string, options: Intl.DateTimeFormatOptions): string {
   return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`))
+}
+
+// Ending of the day number: "st" in "1st". The plural rules of the language select the text of the CMS
+export function daySuffix(date: string, locale: string, suffixes: DaySuffixes): string {
+  return suffixes[new Intl.PluralRules(locale, { type: 'ordinal' }).select(Number(date.slice(8))) as keyof DaySuffixes]
 }
 
 // First day of the month that is the given number of months after the date

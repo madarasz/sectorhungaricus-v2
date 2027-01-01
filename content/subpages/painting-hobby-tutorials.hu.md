@@ -20,7 +20,7 @@ content_blocks:
 
       - [Squidmar: Ultimate guide to painting your first miniature](https://www.youtube.com/watch?v=S7-At4qVC84) - hosszú, de tartalmaz tippeket a figura összeállításához, a megfelelő eszközök, festékek kiválasztásához és menő talapzatok készítéséhez
 
-      - [Midwinter Minis: Drybrushing - the basics](https://www.youtube.com/shorts/ewD7cSSRVa4) - tanuld meg a szárazecset technikát, amely az egyik legfontosabb technika
+      - [Midwinter Minis: Drybrushing - the basics](https://www.youtube.com/shorts/ewD7cSSRVa4) - tanuld meg a szárazecset technikát, amely az egyik legfontosabb technika!
 
       - [Lyla Mev: EVERY Miniature Painting Technique](https://www.youtube.com/watch?v=bKrvDQf_Gg8) - különböző technikák festőtudásod fejlesztéséhez
 

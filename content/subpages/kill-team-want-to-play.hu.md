@@ -7,7 +7,7 @@ hide-from-menu: null
 metaTitle: Játssz Kill Teamet Budapesten és Magyarországon — Sector Hungaricus
 metaDescription: Szeretnél Kill Teamet játszani Budapesten vagy bárhol
   Magyarországon? Csatlakozz a Sector Hungaricus klubnapjaihoz, találd meg a
-  helyi boltokat, és szerezd be a kezdő szettet.
+  helyi boltokat, és szerezd be a kezdő szettet!
 game: kill-team
 content_blocks:
   - type: text_block
@@ -15,7 +15,7 @@ content_blocks:
     content: >-
       ### Próbáld ki a játékot: Klubnapok
 
-      Szeretnél **Kill Teamet játszani Budapesten** vagy máshol Magyarországon? Klubnapjaink tökéletesek kezdők számára! Nézd meg a játékokat élőben, ismerkedj meg barátságos játékosokkal. Megtanítunk mindent, amit tudnod kell. Ne aggódj a felszerelés vagy a figurák miatt - biztosítunk csapatot és minden szükséges kelléket az első játékaidhoz. Keresd meg a következő klubnapot a [naptárban](/hu/calendar/) és gyere el te is! Kérdéseid vannak? Nézz be a [#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115)  Discord csatornánkra és csatlakozz a közösséghez!
+      Szeretnél **Kill Teamet játszani Budapesten** vagy máshol Magyarországon? Klubnapjaink tökéletesek kezdők számára! Nézd meg a játékokat élőben, ismerkedj meg barátságos játékosokkal! Megtanítunk mindent, amit tudnod kell. Ne aggódj a felszerelés vagy a figurák miatt - biztosítunk csapatot és minden szükséges kelléket az első játékaidhoz! Keresd meg a következő klubnapot a [naptárban](/hu/calendar/) és gyere el te is! Kérdéseid vannak? Nézz be a [#lfg-kt-budapest](https://discord.com/channels/1025385427273789550/1025385745856344115)  Discord csatornánkra és csatlakozz a közösséghez!
   - type: text_block
     style: columns
     content: |-
@@ -77,7 +77,7 @@ content_blocks:
       - [Stork Gaming](https://storkgaming.hu/) - Győr
 
 
-      Ne felejtsd el előre lefoglalni az asztalt, ha játszani szeretnél valamelyik helyszínen.
+      Ne felejtsd el előre lefoglalni az asztalt, ha játszani szeretnél valamelyik helyszínen!
   - type: map_block
     title: Kill Team helyszínek térképe
     map_id: 13URlGmR22II1U94zpHq3k5TmnR0nWIo

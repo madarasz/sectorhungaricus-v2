@@ -6,7 +6,7 @@ order: 1
 metaTitle: Kill Team Magyarországon és Budapesten — Sector Hungaricus
 metaDescription: Mi az a Kill Team? Ismerd meg a Games Workshop 40K skirmish
   játékának alapjait, és játszd a Sector Hungaricusszal - a Kill Team
-  közösséggel, amely Budapesten szervez versenyeket.
+  közösséggel, amely Budapesten szervez versenyeket!
 game: kill-team
 content_blocks:
   - type: text_block

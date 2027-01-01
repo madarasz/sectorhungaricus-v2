@@ -38,6 +38,11 @@ content_blocks:
         booking_source: bcp
         booking_search: "contrast"
     calendar_labels:
+      day_suffixes:
+        one: "st"
+        two: "nd"
+        few: "rd"
+        other: "th"
       date_below: "{month}, {weekday} {time}"
       next_today: "{type}, Play Kill Team today"
       next_tomorrow: "{type}, Play Kill Team tomorrow"

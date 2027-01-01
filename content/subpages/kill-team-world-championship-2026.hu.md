@@ -7,7 +7,7 @@ order: 6
 hide-from-menu: true
 metaTitle: Kill Team Világbajnokság 2026 — Sector Hungaricus
 metaDescription: Kövesd fordulóról fordulóra a Sector Hungaricus két játékosát a
-  2026-os barcelonai Kill Team Világbajnokságon.
+  2026-os barcelonai Kill Team Világbajnokságon!
 game: kill-team
 content_blocks:
   - type: text_block
@@ -43,7 +43,7 @@ content_blocks:
       in_progress: Folyamatban
       no_match: Nincs meccs
       refreshing: Frissítés…
-      error: Nem sikerült betölteni az eredményeket a BCP-ről. Próbáld újra később.
+      error: Nem sikerült betölteni az eredményeket a BCP-ről. Próbáld újra később!
       last_updated: "Utoljára frissítve: {time}"
       refresh: Frissítés
       win: Győzelem

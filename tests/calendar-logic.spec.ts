@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { BCP_EVENT_URL } from '@/lib/bcp';
-import { budapestDistrict, buildCalendarEvents, dateOf, findEventType, monthDays, monthStart, nextOfEachType, splitLocation, toGoogleEvent, toRoman, type Booking, type GoogleApiEvent, type HighlightedEvent } from '@/lib/calendar';
+import { budapestDistrict, buildCalendarEvents, dateOf, daySuffix, findEventType, monthDays, monthStart, nextOfEachType, splitLocation, toGoogleEvent, toRoman, type Booking, type GoogleApiEvent, type HighlightedEvent } from '@/lib/calendar';
 import { fillTemplate } from './helpers/content';
 import { calendarConfig, googleEvent, venueWith } from './helpers/calendar';
 
@@ -126,6 +126,13 @@ test.describe('Event calendar logic', () => {
     expect(days(4)).toEqual(['11', '12', '13', '15']);
     expect(days(3, events.slice(0, 2))).toEqual(['11', '12']);
     expect(days(3, [])).toEqual([]);
+  });
+
+  test('day number has the ending of its English ordinal group', () => {
+    const suffixes = { one: 'st', two: 'nd', few: 'rd', other: 'th' };
+    const days = monthDays('2027-01-01').filter((day) => day.startsWith('2027-01'));
+    const special: Record<number, string> = { 1: 'st', 2: 'nd', 3: 'rd', 21: 'st', 22: 'nd', 23: 'rd', 31: 'st' };
+    expect(days.map((day) => daySuffix(day, 'en', suffixes))).toEqual(days.map((_, i) => special[i + 1] ?? 'th'));
   });
 
   test('builds full weeks of a month from Monday', () => {

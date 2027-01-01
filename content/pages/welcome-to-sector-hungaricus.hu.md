@@ -28,7 +28,7 @@ content_blocks:
     show_logo: false
     title: Melyik csapat illik hozzád?
     content: Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik
-      csapat illik hozzád.
+      csapat illik hozzád!
     buttons:
       - label: Válassz Kill Teamet
         link: /hu/kill-team/choose-a-team/

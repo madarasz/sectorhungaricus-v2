@@ -4,7 +4,7 @@ hide-title: false
 slug: choose-a-team
 order: 8
 metaTitle: Válaszd ki a Kill Teamed — Sector Hungaricus
-metaDescription: Nem tudod, melyik Kill Teammel kezdj? Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik csapat illik hozzád.
+metaDescription: Nem tudod, melyik Kill Teammel kezdj? Válaszolj néhány kérdésre a játékstílusodról, és megmutatjuk, melyik csapat illik hozzád!
 game: kill-team
 content_blocks:
   - type: text_block
@@ -51,7 +51,7 @@ content_blocks:
       filters_button: Szűrők
       filters_close_label: Szűrők bezárása
       show_results: "{shown} csapat megjelenítése"
-      empty_state: Egyik csapat sem felel meg minden válasznak. Változtass meg egy választ, hogy több csapatot láss.
+      empty_state: Egyik csapat sem felel meg minden válasznak. Változtass meg egy választ, hogy több csapatot láss!
       declassified_separator: Declassified csapatok – a legtöbb versenyen nem használhatóak
       beginner_tag: Kezdőbarát
       pro_tag: Profiknak
