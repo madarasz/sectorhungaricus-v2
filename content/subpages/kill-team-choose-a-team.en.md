@@ -94,9 +94,10 @@ content_blocks:
       legal_until_label: "Classified until {month}, {year}"
       rotates_soon_label: This team rotates out of tournament play soon.
       not_legal_label: Not legal on most tournaments (declassified)
+      image_credit: "Painted by {artist}"
       close_label: Close team details
   - type: text_block
     style: small-print
     content: >-
-      Unofficial fan site, not endorsed by Games Workshop. Warhammer, Kill Team and related marks are trademarks of Games Workshop Ltd. Team images © Games Workshop Ltd.
+      Unofficial fan site, not endorsed by Games Workshop. Warhammer, Kill Team and related marks are trademarks of Games Workshop Ltd. Team images © Games Workshop Ltd., except the images with the name of the artist.
 ---

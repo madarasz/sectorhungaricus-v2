@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBan, faBoxOpen, faHourglassHalf, faShieldHalved, faTrophy, faUsers, faXmark } from '@fortawesome/free-solid-svg-icons'
-import { KillTeam, KillTeamChooserLabels, KillTeamStoreBox } from '@/types/content'
+import { ImageArtist, KillTeam, KillTeamChooserLabels, KillTeamStoreBox } from '@/types/content'
 import { StylePills } from './StyleIcons'
 import TeamImage from './TeamImage'
 import { BOX_TYPE_STYLES, SkillTag, boxTypeTexts } from './TeamCard'
@@ -28,6 +28,22 @@ const LEGALITY_STYLES: Record<Legality, string> = {
 
 export function scrollBehavior(): ScrollBehavior {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+// Artist of the team images, with a link to the portfolio if there is one
+function ImageCredit({ artist: { name, portfolio }, label }: { artist: ImageArtist; label: string }) {
+  const [before, after] = label.split('{artist}')
+  return (
+    <p className="px-3 pt-1 xl:pt-0 xl:pb-3 text-sm text-charcoal/75" data-testid="kt-detail-image-credit">
+      {before}
+      {portfolio ? (
+        <a href={portfolio} target="_blank" rel="noopener noreferrer" className="inline-block py-3 -my-3 font-semibold text-charcoal underline underline-offset-4 hover:no-underline">{name}</a>
+      ) : (
+        <span className="font-semibold text-charcoal">{name}</span>
+      )}
+      {after}
+    </p>
+  )
 }
 
 // Preview of the selected team, between the questions and the card grid on all screens
@@ -75,20 +91,23 @@ export default function TeamDetail({ team, labels, factionLabels, locale, now, o
         <FontAwesomeIcon icon={faXmark} className="w-5 h-5" aria-hidden="true" />
       </button>
 
-      <TeamImage
-        team={team}
-        context="mobile"
-        sizes="(max-width: 1279px) 100vw, 420px"
-        className="aspect-[6/5] max-w-md mx-auto w-full"
-        catalogFrameClassName="-inset-[3%] bg-white [&>img]:object-contain"
-        pair={{ className: 'grid-cols-2 xl:grid-cols-1 gap-3 p-3', sizes: '(max-width: 1279px) 50vw, 420px', catalogFrameClassName: '-inset-[3%] bg-white [&>img]:object-contain' }}
-      >
-        {team.skill !== 'normal' && (
-          <span className="absolute left-0 bottom-0 flex">
-            <SkillTag skill={team.skill} labels={labels} />
-          </span>
-        )}
-      </TeamImage>
+      <div>
+        <TeamImage
+          team={team}
+          context="mobile"
+          sizes="(max-width: 1279px) 100vw, 420px"
+          className="aspect-[6/5] max-w-md mx-auto w-full"
+          catalogFrameClassName="-inset-[3%] bg-white [&>img]:object-contain"
+          pair={{ className: 'grid-cols-2 xl:grid-cols-1 gap-3 p-3', sizes: '(max-width: 1279px) 50vw, 420px', catalogFrameClassName: '-inset-[3%] bg-white [&>img]:object-contain' }}
+        >
+          {team.skill !== 'normal' && (
+            <span className="absolute left-0 bottom-0 flex">
+              <SkillTag skill={team.skill} labels={labels} />
+            </span>
+          )}
+        </TeamImage>
+        {team.image_artist && <ImageCredit artist={team.image_artist} label={labels.image_credit} />}
+      </div>
 
       <div className="p-4 md:p-8">
         <h2 id="kt-detail-title" className="text-2xl md:text-4xl leading-tight xl:pr-8" data-testid="kt-detail-name">

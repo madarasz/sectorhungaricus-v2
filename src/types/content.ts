@@ -30,6 +30,8 @@ export interface NavigationTopic {
 export interface SiteSettings {
   menu_label: string
   commission_label: string
+  // Use {artist}
+  image_credit: string
   footer_note: string
   not_found_title: string
   not_found_text: string
@@ -114,6 +116,22 @@ export interface BannerButton {
   link: string
 }
 
+// Person who painted the miniatures of a photo
+export interface ImageArtist {
+  name: string
+  portfolio?: string
+}
+
+export interface BannerImage {
+  image: string
+  // Slug in content/artists/. Missing for store photos
+  artist?: string
+  // Width divided by height, added at build time
+  ratio?: number
+  // Text with the name of the artist, and position of the base of the model (% of the image width), added at build time
+  credit?: { text: string; baseCenter: number }
+}
+
 export interface LinkCard {
   image: string
   title: string
@@ -154,7 +172,7 @@ export interface ArtistContent {
     name: string
     portfolio?: string
     does_commission: boolean
-    gallery: string
+    gallery?: string
   }
   contentHtml: string
 }
@@ -227,7 +245,7 @@ export interface ContentBlock {
     name: string
     portfolio?: string
     does_commission: boolean
-    gallery: string
+    gallery?: string
     // Badge text of the artists who do commissions
     commission_label: string
     galleryData?: {
@@ -267,7 +285,7 @@ export interface ContentBlock {
   colour?: 'gold' | 'red' | 'charcoal'
   buttons?: BannerButton[]
   show_logo?: boolean
-  images?: { image: string }[]
+  images?: BannerImage[]
   // Link cards
   cards?: LinkCard[]
 }
@@ -331,6 +349,8 @@ export interface KillTeam {
   imageVariants?: ImageVariants
   second_image?: string
   secondImageVariants?: ImageVariants
+  // Artist of both images. Missing for store photos
+  image_artist?: ImageArtist
   playstyleHtml: string
 }
 
@@ -382,6 +402,8 @@ export interface KillTeamChooserLabels {
   legal_until_label: string
   rotates_soon_label: string
   not_legal_label: string
+  // Use {artist}
+  image_credit: string
   close_label: string
 }
 

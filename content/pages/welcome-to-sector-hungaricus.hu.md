@@ -17,7 +17,8 @@ content_blocks:
       - label: Nézd meg a naptárt
         link: /hu/calendar/
     images:
-      - image: /uploads/cutout-ratlings.webp
+      - image: /uploads/cutout-nemesis-claw.webp
+        artist: moraen
       - image: /uploads/cutout-nobz-mob.webp
   - type: next_events
     title: Gyere játszani

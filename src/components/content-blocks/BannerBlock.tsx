@@ -35,11 +35,20 @@ export default function BannerBlock({ block }: BannerBlockProps) {
       ))}
     </div>
   )
-  // The images are decoration, the text and the buttons have the full information
+  // The images are decoration, the text and the buttons have the full information.
+  // The width of each image follows its ratio, so that all images have the same height.
+  // An image with an artist can have the focus, so that a tap or the keyboard also shows the name.
   const pictures = images.length > 0 && (
     <div className="banner-images">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {images.map(({ image }) => <img key={image} src={image} alt="" loading={show_logo ? 'eager' : 'lazy'} className="sticker-tilt" />)}
+      {images.map(({ image, ratio, credit }) => (
+        <figure key={image} className="sticker-tilt" style={{ flexGrow: ratio }} tabIndex={credit && 0} data-testid="banner-image">
+          <div className={credit && 'credited-image'}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image} alt="" loading={show_logo ? 'eager' : 'lazy'} className="w-full" style={{ aspectRatio: ratio }} />
+            {credit && <figcaption className="image-credit" style={{ left: `${credit.baseCenter}%` }}>{credit.text}</figcaption>}
+          </div>
+        </figure>
+      ))}
     </div>
   )
 
@@ -59,7 +68,7 @@ export default function BannerBlock({ block }: BannerBlockProps) {
   }
 
   return (
-    <section className={`${section} overflow-hidden pt-14 lg:pt-20 ${pictures ? '' : 'pb-14 lg:pb-20'}`} data-testid="banner">
+    <section className={`${section} flow-root overflow-clip pt-14 lg:pt-20 ${pictures ? '' : 'pb-14 lg:pb-20'}`} data-testid="banner">
       <div className="page-width">
         <div className="flex flex-wrap items-end justify-between gap-7">
           <div className="max-w-3xl">

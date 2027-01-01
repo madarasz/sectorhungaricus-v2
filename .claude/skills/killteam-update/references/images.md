@@ -1,5 +1,7 @@
 # Images (`image` and `second_image`)
 
+**Teams with an `image_artist` field have community photos. Do not replace them with store photos, unless the user asks for it explicitly** (then also remove `image_artist`). For new community photos, use the `community-photos` skill.
+
 Source: the team's product page in the warhammer.com webshop. Each product page has a gallery of photos. Use the photos that show **2x2 smaller photos** in one picture (close-ups of the models). In some of them, two of the four tiles are merged into one wide or tall tile. That is also correct.
 
 Do not use these photos: the group photo of all models, scene photos (models on a table), token sheets, transfer sheets, sprues, the box.

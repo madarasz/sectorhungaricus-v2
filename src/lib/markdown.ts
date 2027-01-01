@@ -3,8 +3,9 @@ import path from 'path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
-import { ContentBlock, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic, SiteSettings, SubpageContent, TournamentContent } from '@/types/content'
+import { ContentBlock, ImageArtist, KillTeam, KillTeamStoreBox, GameContent, NavigationTopic, SiteSettings, SubpageContent, TournamentContent } from '@/types/content'
 import { generateImageVariants } from './imageVariants'
+import { baseCenter, imageRatio } from './imageBase'
 import { STORE_BOX_ATTRIBUTE } from './storeBoxes'
 import { TrackerSnapshot, fetchTrackerSnapshot } from './bcp'
 import { HighlightedEvent, dateOf } from './calendar'
@@ -96,11 +97,11 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
           name: string
           portfolio?: string
           does_commission: boolean
-          gallery: string
+          gallery?: string
         }
 
         // Load the artist's gallery
-        const galleryData = await getMarkdownContent('galleries', artistInfo.gallery)
+        const galleryData = artistInfo.gallery ? await getMarkdownContent('galleries', artistInfo.gallery) : null
         let galleryDataResolved: {
           title: string
           description?: string
@@ -145,6 +146,20 @@ async function processContentBlocks(blocks: ContentBlock[], locale?: string): Pr
     if (block.type === 'kill_team_chooser') {
       // Only reviewed teams are shown
       processedBlock.killTeams = (await getKillTeams(locale)).filter((team) => team.reviewed)
+    }
+
+    // Sizes of the banner images and artists of the community photos
+    if (block.type === 'banner_block' && block.images && locale) {
+      const artists = await getImageArtists()
+      const { image_credit } = await getSiteSettings(locale)
+      processedBlock.images = await Promise.all(block.images.map(async (item) => {
+        const artist = resolveImageArtist(`Banner image "${item.image}"`, item.artist, artists)
+        return {
+          ...item,
+          ratio: await imageRatio(item.image),
+          credit: artist && { text: image_credit.replace('{artist}', artist.name), baseCenter: await baseCenter(item.image) },
+        }
+      }))
     }
 
     if (block.type === 'tournament_results') {
@@ -284,7 +299,7 @@ export async function getNavigationTopics(locale: string, { includeHidden = fals
     }))
 }
 
-const SITE_SETTINGS_FIELDS = ['menu_label', 'commission_label', 'footer_note', 'not_found_title', 'not_found_text', 'not_found_link'] as const
+const SITE_SETTINGS_FIELDS = ['menu_label', 'commission_label', 'image_credit', 'footer_note', 'not_found_title', 'not_found_text', 'not_found_link'] as const
 
 export async function getSiteSettings(locale: string): Promise<SiteSettings> {
   const data = (await getMarkdownContent('settings', 'site', locale))?.data as Partial<SiteSettings> | undefined
@@ -314,7 +329,7 @@ function optionalNumber(value: unknown): number | undefined {
 }
 
 // Kill team fields that are stored only in the default locale file
-const KILL_TEAM_SHARED_FIELDS = ['factions', 'operatives', 'operatives_min', 'operatives_max', 'boxes', 'box_type', 'store_boxes', 'tier', 'skill', 'style', 'legal_until', 'image', 'second_image']
+const KILL_TEAM_SHARED_FIELDS = ['factions', 'operatives', 'operatives_min', 'operatives_max', 'boxes', 'box_type', 'store_boxes', 'tier', 'skill', 'style', 'legal_until', 'image', 'second_image', 'image_artist']
 const KILL_TEAM_DEFAULT_LOCALE = 'en'
 
 // Store boxes are separate entries that kill teams refer to by slug
@@ -341,12 +356,29 @@ function resolveStoreBoxes(teamSlug: string, slugs: unknown, storeBoxes: Map<str
   })
 }
 
+// Artists of photos are entries of the artists collection that the content refers to by slug
+async function getImageArtists(): Promise<Map<string, ImageArtist>> {
+  const artists = await getAllContent('artists')
+  return new Map(artists.map(({ slug, data }) => {
+    const artist = data as unknown as ImageArtist
+    return [slug, { name: artist.name, portfolio: artist.portfolio || undefined }]
+  }))
+}
+
+function resolveImageArtist(owner: string, slug: string | undefined, artists: Map<string, ImageArtist>): ImageArtist | undefined {
+  if (!slug) return undefined
+  const artist = artists.get(slug)
+  if (!artist) throw new Error(`${owner} refers to unknown artist "${slug}"`)
+  return artist
+}
+
 export async function getKillTeams(locale?: string): Promise<KillTeam[]> {
   const teams = await getAllContent('killteams', locale)
   const defaultTeams = locale && locale !== KILL_TEAM_DEFAULT_LOCALE
     ? await getAllContent('killteams', KILL_TEAM_DEFAULT_LOCALE)
     : teams
   const storeBoxes = await getStoreBoxes()
+  const artists = await getImageArtists()
 
   return teams
     .map(({ slug, data, contentHtml }) => {
@@ -355,7 +387,7 @@ export async function getKillTeams(locale?: string): Promise<KillTeam[]> {
       const { content_blocks, reviewed, ...rest } = data
       const defaultData = defaultTeams.find((t) => t.slug === slug)?.data ?? {}
       const shared = Object.fromEntries(KILL_TEAM_SHARED_FIELDS.map((field) => [field, defaultData[field]]))
-      const team = { ...rest, ...shared } as unknown as Omit<KillTeam, 'slug' | 'store_boxes' | 'playstyleHtml' | 'imageVariants' | 'secondImageVariants'> & { store_boxes?: string[] }
+      const team = { ...rest, ...shared } as unknown as Omit<KillTeam, 'slug' | 'store_boxes' | 'image_artist' | 'playstyleHtml' | 'imageVariants' | 'secondImageVariants'> & { store_boxes?: string[]; image_artist?: string }
       return {
         ...team,
         slug,
@@ -372,6 +404,7 @@ export async function getKillTeams(locale?: string): Promise<KillTeam[]> {
         imageVariants: team.image && !/^https?:\/\//.test(team.image) ? generateImageVariants(team.image) : undefined,
         second_image: team.second_image || undefined,
         secondImageVariants: team.second_image && !/^https?:\/\//.test(team.second_image) ? generateImageVariants(team.second_image) : undefined,
+        image_artist: resolveImageArtist(`Kill team "${slug}"`, team.image_artist, artists),
         playstyleHtml: contentHtml,
       }
     })

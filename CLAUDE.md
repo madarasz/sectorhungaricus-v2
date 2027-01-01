@@ -100,6 +100,7 @@ The `src/lib/markdown.ts` utilities handle:
 - **Analytics**: `trackEvent` events `kt_filter_change`, `kt_filter_reset`, `kt_team_select`
 - **Tests**: `tests/kill-team-chooser.spec.ts`, content helpers in `tests/helpers/content.ts`
 - **Content updates**: `killteam-update` skill
+- **Community photos**: `community-photos` skill (background removal, montage, cutout). `image_artist` of a team and `artist` of a banner image are slugs of `content/artists/`; an unknown slug fails the build. Teams without `image_artist` have store photos
 
 ### Tournament Results (`tournament_results` block)
 - `src/lib/tournamentResults.ts` reads `scripts/results.json` (written by `npm run points`) at build time and gives the page only the data that it shows. Texts and invitational winners come from the block (CMS)
@@ -113,6 +114,7 @@ The `src/lib/markdown.ts` utilities handle:
 ### Home page and other pages of `content/pages/`
 - `src/components/PageBlocks.tsx` renders the blocks of a page without a side menu. `banner_block`, `next_events` and `event_calendar` use the full width of the screen
 - `next_events` takes the calendar, event types and venues from the `event_calendar` block of the Calendar page
+- A banner image with an `artist` shows the name below the base on hover, tap or focus. `src/lib/imageBase.ts` reads the image ratio and the centre of the base at build time
 - The jagged sticker edges are only on the home page: class `sticker-style` in `src/app/globals.css`
 - `npm run process-images` also makes the size variants for the images of `link_cards`
 

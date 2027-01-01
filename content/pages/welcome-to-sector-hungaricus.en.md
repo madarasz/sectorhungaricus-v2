@@ -18,7 +18,8 @@ content_blocks:
       - label: See the calendar
         link: /en/calendar/
     images:
-      - image: /uploads/cutout-ratlings.webp
+      - image: /uploads/cutout-nemesis-claw.webp
+        artist: moraen
       - image: /uploads/cutout-nobz-mob.webp
   - type: next_events
     title: Come and play

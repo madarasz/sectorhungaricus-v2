@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { dateOf, type HighlightedEvent } from '@/lib/calendar';
-import type { BcpTrackerLabels, BcpTrackerPlayer, ContentBlock, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings, TournamentResultsLabels, InvitationalWinner } from '@/types/content';
+import type { BcpTrackerLabels, BcpTrackerPlayer, ContentBlock, ImageArtist, KillTeam, KillTeamChooserLabels, KillTeamStoreBox, KillTeamStyle, SiteSettings, TournamentResultsLabels, InvitationalWinner } from '@/types/content';
 
 // Tests read the expected texts from the CMS content, so content and translation changes do not break them
 
@@ -155,7 +155,7 @@ export function chooserFactionLabels(locale: Locale, factions: string[]): string
 }
 
 // Kill team fields that are stored only in the default locale file, the same as in src/lib/markdown.ts
-const KILL_TEAM_SHARED_FIELDS = ['factions', 'operatives', 'operatives_min', 'operatives_max', 'boxes', 'box_type', 'store_boxes', 'tier', 'skill', 'style', 'legal_until', 'image', 'second_image'];
+const KILL_TEAM_SHARED_FIELDS = ['factions', 'operatives', 'operatives_min', 'operatives_max', 'boxes', 'box_type', 'store_boxes', 'tier', 'skill', 'style', 'legal_until', 'image', 'second_image', 'image_artist'];
 const KILL_TEAM_DEFAULT_LOCALE: Locale = 'en';
 
 function optionalNumber(value: unknown): number | undefined {
@@ -176,7 +176,12 @@ function resolveStoreBoxes(slugs: unknown, boxes: Map<string, KillTeamStoreBox>)
   });
 }
 
-export type TestKillTeam = Pick<KillTeam, 'slug' | 'name' | 'factions' | 'boxes' | 'box_type' | 'skill' | 'style' | 'operatives' | 'operatives_min' | 'operatives_max' | 'legal_until' | 'boxes_note' | 'store_boxes'>;
+// Artist of a community photo, by slug
+export function imageArtist(slug: string): ImageArtist {
+  return readContent('artists', slug).data as unknown as ImageArtist;
+}
+
+export type TestKillTeam = Pick<KillTeam, 'slug' | 'name' | 'factions' | 'boxes' | 'box_type' | 'skill' | 'style' | 'operatives' | 'operatives_min' | 'operatives_max' | 'legal_until' | 'boxes_note' | 'store_boxes' | 'image_artist'>;
 
 // Reviewed teams, the same set that the chooser shows
 export function killTeams(locale: Locale = KILL_TEAM_DEFAULT_LOCALE): TestKillTeam[] {
@@ -202,6 +207,7 @@ export function killTeams(locale: Locale = KILL_TEAM_DEFAULT_LOCALE): TestKillTe
         legal_until: optionalNumber(team.legal_until),
         boxes_note: (team.boxes_note as string) || undefined,
         store_boxes: resolveStoreBoxes(team.store_boxes, boxes),
+        image_artist: team.image_artist ? imageArtist(team.image_artist as string) : undefined,
       };
     });
 }

@@ -322,33 +322,76 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.5rem;
-  margin: 1.5rem 0 -2.5rem;
+  margin: 5.5rem 0 -2.5rem;
 }
 
-.banner-images img {
+.banner-images figure {
   flex: 1 1 0;
   min-width: 0;
 }
 
 @media (max-width: 35.99rem) {
-  .banner-images img:nth-child(n + 3) {
+  .banner-images figure:nth-child(n + 3) {
     display: none;
   }
 }
 
 @media (max-width: 47.99rem) {
-  .banner-images img:nth-child(n + 4) {
+  .banner-images figure:nth-child(n + 4) {
     display: none;
   }
 }
 
 @media (max-width: 63.99rem) {
-  .banner-images img:nth-child(n + 5) {
+  .banner-images figure:nth-child(n + 5) {
     display: none;
   }
 }
 
+/* Image with an artist: on hover, tap or focus it moves up and the name shows below the base.
+   The figure does not move, so the pointer stays on it. The name rotates together with the image. */
+.banner-images figure:has(.image-credit):is(:hover, :focus) {
+  position: relative;
+  z-index: 1;
+}
+
+.credited-image {
+  position: relative;
+}
+
+.banner-images figure:is(:hover, :focus) .credited-image {
+  translate: 0 var(--credit-lift, -5.25rem);
+}
+
+.image-credit {
+  position: absolute;
+  top: 100%;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-russo), "Arial Black", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--cream);
+  -webkit-text-stroke: 0.375rem var(--charcoal);
+  paint-order: stroke fill;
+}
+
+.banner-images figure:is(:hover, :focus) .image-credit {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .credited-image,
+  .image-credit {
+    transition: translate 0.25s, opacity 0.25s;
+  }
+}
+
 .banner-hero .banner-images {
+  /* This banner does not crop the images and has space below them */
+  --credit-lift: -0.5rem;
   grid-area: images;
   min-width: 0;
   margin: 0 -0.375rem 0 0;
@@ -379,10 +422,11 @@ body {
   }
 
   .banner-images {
-    margin: 3rem -1.5rem -2.5rem;
+    margin: 5.5rem -1.5rem -2.5rem;
   }
 
   .banner-hero .banner-images {
+    --credit-lift: -3rem;
     align-self: end;
     justify-self: center;
     width: 60%;
@@ -430,7 +474,7 @@ body {
   }
 }
 
-.sticker-style .sticker-tilt:hover {
+.sticker-style .sticker-tilt:is(:hover, :focus) {
   rotate: 0deg;
   scale: 1.05;
 }

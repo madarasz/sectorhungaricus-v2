@@ -35,7 +35,6 @@ const TEAM_SPIN_ZOOM_CLASS_NAMES: Record<string, string> = {
   'legionaries': 'scale-[1.53] origin-[45.7%_38.7%]',
   'mandrakes': 'scale-[1.25] origin-[50.2%_30.6%]',
   'murderwing': 'scale-[1.24] origin-[64.3%_63.7%]',
-  'nemesis-claw': 'scale-[1.53] origin-[70.6%_31.9%]',
   'pathfinders': 'scale-[1.44] origin-[55.3%_42.6%]',
   'phobos-strike-team': 'scale-[1.08] origin-[-40.2%_37.0%]',
   'plague-marines': 'scale-[1.20] origin-[-6.1%_63.0%]',

@@ -94,9 +94,10 @@ content_blocks:
       legal_until_label: "Classified {year}. {month} végéig"
       rotates_soon_label: Ez a csapat hamarosan kikerül a versenyjátékból.
       not_legal_label: Legtöbb versenyen nem használható (ndeclassified)
+      image_credit: "Festette: {artist}"
       close_label: Csapat részleteinek bezárása
   - type: text_block
     style: small-print
     content: >-
-      Nem hivatalos rajongói oldal, a Games Workshop nem támogatja. A Warhammer, a Kill Team és a kapcsolódó jelölések a Games Workshop Ltd. védjegyei. A csapatképek © Games Workshop Ltd.
+      Nem hivatalos rajongói oldal, a Games Workshop nem támogatja. A Warhammer, a Kill Team és a kapcsolódó jelölések a Games Workshop Ltd. védjegyei. A csapatképek © Games Workshop Ltd., kivéve azokat, amelyeknél a festő neve szerepel.
 ---

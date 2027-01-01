@@ -40,6 +40,7 @@ collections:
     fields:
       - {label: "Menu label", name: "menu_label", widget: "string", i18n: true, hint: "Name of the main menu for screen readers and the menu button on phones."}
       - {label: "Commission badge", name: "commission_label", widget: "string", i18n: true, hint: "Badge of the artists who do commissions."}
+      - {label: "Image credit", name: "image_credit", widget: "string", i18n: true, hint: "Below the banner images of an artist. Use {artist}."}
       - {label: "Footer note", name: "footer_note", widget: "string", i18n: true}
       - {label: "Page not found: title", name: "not_found_title", widget: "string", i18n: true}
       - {label: "Page not found: text", name: "not_found_text", widget: "string", i18n: true}
@@ -78,7 +79,8 @@ collections:
         search_fields: ["title"]
         value_field: "{{slug}}"
         display_fields: ["title"]
-        required: true
+        required: false
+        hint: "Only necessary if a page shows the artist with an Artist block."
 
   - name: "tournaments"
     label: "Highlighted events"
@@ -176,6 +178,15 @@ collections:
       - {label: "Tournament legal until (year)", name: "legal_until", widget: "number", value_type: "int", required: false, hint: "The team is tournament legal until December of this year. Empty means not tournament legal (declassified)."}
       - {label: "Image", name: "image", widget: "image", required: false}
       - {label: "Second image", name: "second_image", widget: "image", required: false, hint: "Shown next to the first image in the team details."}
+      - label: "Artist of the images"
+        name: "image_artist"
+        widget: "relation"
+        collection: "artists"
+        search_fields: ["name"]
+        value_field: "{{slug}}"
+        display_fields: ["name"]
+        required: false
+        hint: "Community photos only: the team details show the name and the portfolio link. Leave empty for store photos."
       - {label: "Play style", name: "body", widget: "markdown", i18n: true}
 
   - name: "storeboxes"
@@ -351,6 +362,7 @@ collections:
                   - {label: "Legal until label", name: "legal_until_label", widget: "string", hint: "Use {month} and {year} placeholders"}
                   - {label: "Rotates soon label", name: "rotates_soon_label", widget: "string"}
                   - {label: "Not tournament legal label", name: "not_legal_label", widget: "string"}
+                  - {label: "Image credit", name: "image_credit", widget: "string", hint: "Below the images of a team with an artist. Use {artist}."}
                   - {label: "Close button label", name: "close_label", widget: "string"}
           - label: "BCP Player Tracker"
             name: "bcp_player_tracker"
@@ -476,6 +488,15 @@ collections:
                 hint: "Decoration, best with a transparent background (cutout-... in the media folder). Two images with the logo, about five without it. Small screens show only the first two to four."
                 fields:
                   - {label: "Image", name: "image", widget: "image"}
+                  - label: "Artist"
+                    name: "artist"
+                    widget: "relation"
+                    collection: "artists"
+                    search_fields: ["name"]
+                    value_field: "{{slug}}"
+                    display_fields: ["name"]
+                    required: false
+                    hint: "Community photos only: the name shows below the model on hover or tap. Leave empty for store photos."
           - label: "Link Cards"
             name: "link_cards"
             widget: "object"

@@ -3,7 +3,7 @@ import path from 'path';
 import { test, expect } from './fixtures';
 import { addDays } from '@/lib/calendar';
 import { calendarConfig, googleEvent, mockGoogleCalendar, quietDay, venueWith } from './helpers/calendar';
-import { fillTemplate, pageContentBlocks, readCollection, type Locale } from './helpers/content';
+import { imageArtist, fillTemplate, pageContentBlocks, readCollection, siteSettings, type Locale } from './helpers/content';
 
 const HOME = 'welcome-to-sector-hungaricus';
 
@@ -67,6 +67,37 @@ test.describe('Home page', () => {
         expect(box.right, `right at ${width}`).toBeLessThanOrEqual(width);
       }
     }
+  });
+
+  for (const width of [360, 1280]) test(`${width}px: an image with an artist shows the name below the base on hover and focus`, async ({ page }) => {
+    const banners = pageContentBlocks(HOME, 'en').filter(({ type }) => type === 'banner_block');
+    const bannerIndex = banners.findIndex(({ images }) => images?.some(({ artist }) => artist));
+    const imageIndex = banners[bannerIndex].images!.findIndex(({ artist }) => artist);
+    const { name } = imageArtist(banners[bannerIndex].images![imageIndex].artist!);
+
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/en/');
+    const banner = page.getByTestId('banner').nth(bannerIndex);
+    const image = banner.getByTestId('banner-image').nth(imageIndex);
+    const credit = image.locator('figcaption');
+    await expect(credit).toHaveText(fillTemplate(siteSettings('en').image_credit, { artist: name }));
+    await expect(credit).toHaveCSS('opacity', '0');
+
+    await image.focus();
+    await expect(credit).toHaveCSS('opacity', '1');
+    await image.blur();
+    await expect(credit).toHaveCSS('opacity', '0');
+
+    await image.hover();
+    await expect(credit).toHaveCSS('opacity', '1');
+    // The name is below the model and the banner does not crop it
+    await expect(async () => {
+      const [picture, text, area] = await Promise.all([image.locator('img'), credit, banner].map(async (locator) => (await locator.boundingBox())!));
+      expect(text.y).toBeGreaterThanOrEqual(picture.y + picture.height - 1);
+      expect(text.y + text.height).toBeLessThanOrEqual(area.y + area.height);
+      expect(text.x).toBeGreaterThanOrEqual(0);
+      expect(text.x + text.width).toBeLessThanOrEqual(width);
+    }).toPass();
   });
 
   test('each link card ends with its link label', async ({ page }) => {
