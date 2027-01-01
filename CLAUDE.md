@@ -105,6 +105,9 @@ The `src/lib/markdown.ts` utilities handle:
 ### Tournament Results (`tournament_results` block)
 - `src/lib/tournamentResults.ts` reads `scripts/results.json` (written by `npm run points`) at build time and gives the page only the data that it shows. Texts and invitational winners come from the block (CMS)
 
+### Language of the HTML
+- `src/app/layout.tsx` does not render `<html>`, because it does not know the locale. `src/components/HtmlDocument.tsx` renders it, from the layouts of `[locale]` and `admin` and from `not-found.tsx`. A new top-level route needs a layout with `HtmlDocument`
+
 ### Social media previews
 - `buildPageMetadata()` in `src/lib/seo.ts` makes the preview tags of each page. A page without `metaDescription` fails the build
 - `npm run process-images` makes the 1200x630 `-social.jpg` variant of the `featuredImage` of each topic (not in git). Other pages use `public/images/logo/social.jpg`

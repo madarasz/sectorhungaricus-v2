@@ -1,7 +1,7 @@
 ---
 title: Kill Team
 order: 1
-featuredImage: /uploads/killteam-budkvkd-.webp
+featuredImage: /uploads/kill-team-community.jpg
 ---
 
 # Kill Team

@@ -28,11 +28,20 @@ test.describe('SEO metadata', () => {
       const og = (property: string) =>
         html.match(new RegExp(`<meta property="og:${property}" content="([^"]*)"`))?.[1];
 
+      expect(html).toMatch(new RegExp(`<html[^>]* lang="${locale}"`));
       expect(og('locale')).toMatch(new RegExp(`^${locale}_`));
       expect(og('url')).toMatch(new RegExp(`${path}$`));
       expect(og('image:width')).toBe(String(SOCIAL_IMAGE.width));
       expect(og('image:height')).toBe(String(SOCIAL_IMAGE.height));
     }
+  });
+
+  test('language switch changes the language of the HTML', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.getByTestId('desktop-language-switch').getByRole('button', { name: 'HU' }).click();
+    await expect(page).toHaveURL(/\/hu\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'hu');
   });
 
   test('a page without a description stops the build', () => {

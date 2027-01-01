@@ -6,6 +6,7 @@ import { BASE_URL, SITE_NAME, DISCORD_INVITE_URL } from "@/lib/seo";
 import { NavigationTopic } from "@/types/content";
 import JsonLd from "@/components/JsonLd";
 import Footer from "@/components/Footer";
+import HtmlDocument from "@/components/HtmlDocument";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -73,26 +74,28 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   }
 
   return (
-    <LocaleProvider initialLocale={validLocale}>
-      <JsonLd data={[organizationLd, websiteLd]} />
-      <Navigation
-        calendarTitle={calendarTitle}
-        aboutTitle={aboutTitle}
-        supportTitle={supportTitle}
-        menuLabel={settings.menu_label}
-        topics={withItems(topics)}
-      />
-      <main className="min-h-screen">
-        {children}
-      </main>
-      <Footer
-        locale={validLocale}
-        calendarTitle={calendarTitle}
-        aboutTitle={aboutTitle}
-        supportTitle={supportTitle}
-        note={settings.footer_note}
-        topics={withItems(sitemapTopics)}
-      />
-    </LocaleProvider>
+    <HtmlDocument lang={validLocale}>
+      <LocaleProvider initialLocale={validLocale}>
+        <JsonLd data={[organizationLd, websiteLd]} />
+        <Navigation
+          calendarTitle={calendarTitle}
+          aboutTitle={aboutTitle}
+          supportTitle={supportTitle}
+          menuLabel={settings.menu_label}
+          topics={withItems(topics)}
+        />
+        <main className="min-h-screen">
+          {children}
+        </main>
+        <Footer
+          locale={validLocale}
+          calendarTitle={calendarTitle}
+          aboutTitle={aboutTitle}
+          supportTitle={supportTitle}
+          note={settings.footer_note}
+          topics={withItems(sitemapTopics)}
+        />
+      </LocaleProvider>
+    </HtmlDocument>
   );
 }
