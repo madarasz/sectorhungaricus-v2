@@ -4,6 +4,7 @@ hide-title: false
 slug: resources
 order: 4
 game: kill-team
+metaDescription: "Hasznos Kill Team linkek: ingyenes egyszerűsített szabályok, hivatalos letöltések és app, valamint közösségi eszközök a szabályokhoz és a figuraméretekhez."
 content_blocks:
   - type: text_block
     style: columns

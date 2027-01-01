@@ -4,6 +4,7 @@ hide-title: false
 slug: our-artists
 order: 5
 game: painting-hobby
+metaDescription: "Miniatures painted by the artists of the Sector Hungaricus community. See their galleries and find out who does commissions."
 content_blocks:
   - type: text_block
     style: intro

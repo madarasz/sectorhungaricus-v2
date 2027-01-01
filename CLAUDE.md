@@ -105,6 +105,10 @@ The `src/lib/markdown.ts` utilities handle:
 ### Tournament Results (`tournament_results` block)
 - `src/lib/tournamentResults.ts` reads `scripts/results.json` (written by `npm run points`) at build time and gives the page only the data that it shows. Texts and invitational winners come from the block (CMS)
 
+### Social media previews
+- `buildPageMetadata()` in `src/lib/seo.ts` makes the preview tags of each page. A page without `metaDescription` fails the build
+- `npm run process-images` makes the 1200x630 `-social.jpg` variant of the `featuredImage` of each topic (not in git). Other pages use `public/images/logo/social.jpg`
+
 ### Calendar (`event_calendar` block)
 - `src/lib/calendar.ts` reads Google Calendar (regular events) and merges it with the highlighted events of the CMS (`content/tournaments/`, label "Highlighted events"). The build puts the events in the HTML, the browser loads them again on each visit. If a request fails, the page keeps the earlier events
 - Env variable `NEXT_PUBLIC_GOOGLE_CALENDAR_API_KEY` (`.env.local`, Netlify). The key works only from `http://localhost:3000` and the live site; other ports show the events of the build

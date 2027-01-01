@@ -4,6 +4,7 @@ hide-title: false
 slug: tutorials
 order: 4
 game: painting-hobby
+metaDescription: "Video tutorials for miniature painting, for beginners and advanced painters: first miniature, drybrushing, contrast paints, color theory and weathering."
 content_blocks:
   - type: text_block
     style: intro

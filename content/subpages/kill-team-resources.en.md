@@ -4,6 +4,7 @@ hide-title: false
 slug: resources
 order: 4
 game: kill-team
+metaDescription: "Useful Kill Team links: free Lite Rules, official downloads and app, plus community tools for team rules, shooting rules and miniature sizes."
 content_blocks:
   - type: text_block
     style: columns

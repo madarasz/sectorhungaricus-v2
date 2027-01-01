@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import fs from 'fs/promises';
 import path from 'path';
 import matter from 'gray-matter';
+import { SOCIAL_IMAGE, socialImage } from '../src/lib/socialImage';
 
 interface ImageVariant {
   suffix: string;
@@ -167,12 +168,35 @@ async function getPageImages(): Promise<string[]> {
   return [...new Set(allImages)];
 }
 
+// Social media previews of the featured images of the topics. A missing image stops the build
+async function processSocialImages(): Promise<void> {
+  const contentDir = path.join(process.cwd(), 'content', 'games');
+  const files = (await fs.readdir(contentDir)).filter(file => file.endsWith('.md'));
+  const images = new Set<string>();
+
+  for (const file of files) {
+    const { data } = matter(await fs.readFile(path.join(contentDir, file), 'utf8'));
+    if (data.featuredImage) images.add(data.featuredImage);
+  }
+
+  for (const image of images) {
+    const publicDir = path.join(process.cwd(), 'public');
+    await sharp(path.join(publicDir, image))
+      .resize(SOCIAL_IMAGE.width, SOCIAL_IMAGE.height, { fit: 'cover' })
+      .flatten({ background: '#211F1F' })
+      .jpeg({ quality: 85 })
+      .toFile(path.join(publicDir, socialImage(image)));
+    console.log(`  → Created: ${socialImage(image)}`);
+  }
+}
+
 async function processAllImages(): Promise<void> {
   const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
   
   try {
     // Ensure uploads directory exists
     await ensureDirectoryExists(uploadsDir);
+    await processSocialImages();
 
     // Get images referenced in gallery content
     const galleryImages = [...new Set([...(await getGalleryImages()), ...(await getKillTeamImages()), ...(await getPageImages())])];

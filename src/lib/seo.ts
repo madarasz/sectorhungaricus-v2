@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import { Locale } from './locale-utils'
+import { SOCIAL_IMAGE, socialImage } from './socialImage'
 
 export const SITE_NAME = 'Sector Hungaricus'
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://sectorhungaricus.hu'
 export const DISCORD_INVITE_URL = 'https://discord.gg/EWetSArjEC'
 export const KOFI_URL = 'https://ko-fi.com/sectorhungaricus'
 
-const DEFAULT_OG_IMAGE = '/images/logo/app-icon.png'
+const DEFAULT_OG_IMAGE = '/images/logo/social.jpg'
 const OG_LOCALE: Record<Locale, string> = { hu: 'hu_HU', en: 'en_US' }
 
 // path: clean route without locale prefix, leading+trailing slash (e.g. '/', '/about/', '/kill-team/what-is-kill-team/')
@@ -18,17 +19,22 @@ interface BuildPageMetadataArgs {
   locale: Locale
   path: string
   title: string
+  // metaDescription of the page (CMS). The build fails without it, because the page would show the text of the root layout
   description?: string
-  image?: string // relative path under site root; defaults to the logo
+  image?: string // original image under the site root, the page uses its social variant; defaults to the logo
 }
 
 export function buildPageMetadata({ locale, path, title, description, image }: BuildPageMetadataArgs): Metadata {
   const canonical = localizedUrl(locale, path)
-  const ogImage = `${BASE_URL}${image || DEFAULT_OG_IMAGE}`
+  const ogImage = `${BASE_URL}${image ? socialImage(image) : DEFAULT_OG_IMAGE}`
+
+  if (!description) {
+    throw new Error(`The page ${canonical} must have a metaDescription`)
+  }
 
   return {
     title,
-    ...(description ? { description } : {}),
+    description,
     alternates: {
       canonical,
       languages: {
@@ -39,17 +45,17 @@ export function buildPageMetadata({ locale, path, title, description, image }: B
     },
     openGraph: {
       title,
-      ...(description ? { description } : {}),
+      description,
       url: canonical,
       siteName: SITE_NAME,
       locale: OG_LOCALE[locale],
       type: 'website',
-      images: [{ url: ogImage }],
+      images: [{ url: ogImage, ...SOCIAL_IMAGE }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
-      ...(description ? { description } : {}),
+      description,
       images: [ogImage],
     },
   }

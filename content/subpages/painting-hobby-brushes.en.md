@@ -4,6 +4,7 @@ hide-title: false
 slug: brushes
 order: 2
 game: painting-hobby
+metaDescription: "Which brushes do you need for miniature painting? Our guide to brush sizes, synthetic and Kolinsky sable brushes, and the paints that damage them."
 content_blocks:
   - type: text_block
     style: normal

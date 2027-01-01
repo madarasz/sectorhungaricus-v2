@@ -4,6 +4,7 @@ hide-title: false
 slug: paints
 order: 1
 game: painting-hobby
+metaDescription: "Milyen festéket vegyél a figuráidhoz? Ajánlott akrilmárkák, mit kerülj el, és miben különbözik az alapozó, a base, a wash és a one-coat festék."
 content_blocks:
   - type: text_block
     style: intro

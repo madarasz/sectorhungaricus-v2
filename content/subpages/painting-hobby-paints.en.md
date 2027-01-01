@@ -4,6 +4,7 @@ hide-title: false
 slug: paints
 order: 1
 game: painting-hobby
+metaDescription: "Which paints should you buy for miniatures? Recommended acrylic brands, what to avoid, and the difference between primer, base, wash and one-coat paints."
 content_blocks:
   - type: text_block
     style: intro

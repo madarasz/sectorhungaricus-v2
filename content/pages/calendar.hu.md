@@ -1,5 +1,6 @@
 ---
 title: Naptár
+metaDescription: "Közelgő Kill Team események Magyarországon: versenyek, ligák, klubnapok és kezdőnapok Budapesten, időpontokkal, helyszínekkel és helyfoglalási linkekkel."
 content_blocks:
   - type: event_calendar
     calendar_id: "8f4686588b375a4e84aa7e05f4ab6a464ed10eedd866aa58bd7f2164f1916121@group.calendar.google.com"

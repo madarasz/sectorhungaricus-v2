@@ -4,6 +4,7 @@ hide-title: false
 slug: brushes
 order: 2
 game: painting-hobby
+metaDescription: "Milyen ecset kell a figurafestéshez? Útmutató az ecsetméretekhez, a szintetikus és a Kolinsky ecsetekhez, és ahhoz, hogy mely festékek károsítják őket."
 content_blocks:
   - type: text_block
     style: normal

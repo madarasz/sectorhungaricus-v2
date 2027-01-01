@@ -5,6 +5,7 @@ slug: photography
 order: 3
 hide-from-menu: null
 game: painting-hobby
+metaDescription: "Így készíts jó fotót a figuráidról telefonnal: lámpa, háttér, kameraállás és beállítások, lépésről lépésre."
 content_blocks:
   - type: text_block
     style: intro

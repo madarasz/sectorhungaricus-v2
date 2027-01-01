@@ -1,6 +1,7 @@
 ---
 title: Calendar
 slug: calendar
+metaDescription: "Upcoming Kill Team events in Hungary: tournaments, leagues, club days and beginner events in Budapest, with dates, venues and seat reservation links."
 content_blocks:
   - type: event_calendar
     calendar_id: "8f4686588b375a4e84aa7e05f4ab6a464ed10eedd866aa58bd7f2164f1916121@group.calendar.google.com"

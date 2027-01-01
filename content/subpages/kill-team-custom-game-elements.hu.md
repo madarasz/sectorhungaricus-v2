@@ -4,6 +4,7 @@ hide-title: false
 slug: custom-game-elements
 order: 3
 game: kill-team
+metaDescription: "Egyedi figurák, tokenek és terepek Kill Teamhez: mire figyelj konvertált vagy 3D nyomtatott modelleknél, és melyek a legnépszerűbb terepkészletek."
 content_blocks:
   - type: text_block
     style: columns

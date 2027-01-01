@@ -4,6 +4,7 @@ hide-title: false
 slug: tutorials
 order: 4
 game: painting-hobby
+metaDescription: "Oktatóvideók figurafestéshez kezdőknek és haladóknak: első figura, szárazecset technika, contrast festékek, színelmélet és koszolás."
 content_blocks:
   - type: text_block
     style: intro

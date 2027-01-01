@@ -49,6 +49,7 @@ next-env.d.ts
 public/uploads/*-thumb.*
 public/uploads/*-mobile.*
 public/uploads/*-desktop.*
+public/uploads/*-social.jpg
 
 .codemie
 .claude/launch.json

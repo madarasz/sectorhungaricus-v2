@@ -4,6 +4,7 @@ hide-title: false
 slug: photography
 order: 3
 game: painting-hobby
+metaDescription: "How to take good photos of your miniatures with a phone: lamp, background, camera position and settings, explained step by step."
 content_blocks:
   - type: text_block
     style: intro

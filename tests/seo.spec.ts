@@ -1,6 +1,8 @@
 import { test, expect } from './fixtures';
 import { composeTitle } from '@/lib/seo';
-import { pageData, subpageData } from './helpers/content';
+import { pageData, readCollection, subpageData, type Locale } from './helpers/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { SOCIAL_IMAGE } from '@/lib/socialImage';
 
 test.describe('SEO metadata', () => {
   test('homepage has keyword-rich title and canonical', async ({ page }) => {
@@ -16,6 +18,27 @@ test.describe('SEO metadata', () => {
     await page.goto('/en/kill-team/what-is-kill-team/');
     await expect(page).toHaveTitle(subpage.metaTitle);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', subpage.metaDescription);
+  });
+
+  test('social previews use the language of the URL', async ({ request }) => {
+    for (const locale of ['en', 'hu'] as Locale[]) {
+      const subpage = readCollection('subpages', locale)[0].data;
+      const path = `/${locale}/${subpage.game}/${subpage.slug}/`;
+      const html = await (await request.get(path)).text();
+      const og = (property: string) =>
+        html.match(new RegExp(`<meta property="og:${property}" content="([^"]*)"`))?.[1];
+
+      expect(og('locale')).toMatch(new RegExp(`^${locale}_`));
+      expect(og('url')).toMatch(new RegExp(`${path}$`));
+      expect(og('image:width')).toBe(String(SOCIAL_IMAGE.width));
+      expect(og('image:height')).toBe(String(SOCIAL_IMAGE.height));
+    }
+  });
+
+  test('a page without a description stops the build', () => {
+    const page = { locale: 'hu' as Locale, path: '/x/', title: 'x' };
+    expect(() => buildPageMetadata(page)).toThrow('metaDescription');
+    expect(buildPageMetadata({ ...page, description: 'y' }).openGraph?.description).toBe('y');
   });
 
   test('Organization JSON-LD is present', async ({ page }) => {

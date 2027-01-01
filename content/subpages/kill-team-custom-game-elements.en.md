@@ -4,6 +4,7 @@ hide-title: false
 slug: custom-game-elements
 order: 3
 game: kill-team
+metaDescription: "Custom miniatures, tokens and terrain for Kill Team: what to check before you use conversions or 3D printed models, and which terrain sets are popular."
 content_blocks:
   - type: text_block
     style: columns

@@ -27,7 +27,7 @@ collections:
     fields:
       - {label: "Title", name: "title", widget: "string", i18n: true}
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
-      - {label: "Featured Image", name: "featuredImage", widget: "image", required: false, hint: "Image that social media show for the pages of the topic."}
+      - {label: "Featured Image", name: "featuredImage", widget: "image", required: false, hint: "Image that social media show for the pages of the topic. It is cropped to 1200 x 630 pixels from the center."}
 
   - name: "settings"
     label: "Settings"
@@ -216,7 +216,7 @@ collections:
       - {label: "Order", name: "order", widget: "number", default: 1, i18n: "duplicate"}
       - {label: "Hide from menu", name: "hide-from-menu", widget: "boolean", default: false, required: false, i18n: "duplicate", hint: "Do not show the page in the menus. The list in the footer still shows it."}
       - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
-      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
+      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, hint: "Text shown in search results and social media previews (~155 characters)."}
       - label: "Topic"
         name: "game"
         widget: "relation"
@@ -522,7 +522,7 @@ collections:
       - {label: "Title", name: "title", widget: "string", i18n: true}
       - {label: "Slug", name: "slug", widget: "string"}
       - {label: "SEO Title", name: "metaTitle", widget: "string", i18n: true, required: false, hint: "Overrides the <title> tag and social share title. Leave empty to use the page title."}
-      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, required: false, hint: "Meta description shown in search results (~155 characters)."}
+      - {label: "SEO Description", name: "metaDescription", widget: "text", i18n: true, hint: "Text shown in search results and social media previews (~155 characters)."}
       - {label: "Body", name: "body", widget: "markdown", i18n: true, required: false}
       # Same blocks as the subpages
       - *content_blocks

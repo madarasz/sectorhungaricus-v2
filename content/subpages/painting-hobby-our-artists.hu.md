@@ -4,6 +4,7 @@ hide-title: false
 slug: our-artists
 order: 5
 game: painting-hobby
+metaDescription: "A Sector Hungaricus közösség festőinek figurái. Nézd meg a galériáikat, és tudd meg, ki vállal bérfestést!"
 content_blocks:
   - type: text_block
     style: intro
