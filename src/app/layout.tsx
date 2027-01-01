@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Golos_Text, Russo_One } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "../lib/fontawesome";
 import { BASE_URL } from "@/lib/seo";
 import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
 import OutboundLinkTracker from "@/components/analytics/OutboundLinkTracker";
 
-// latin-ext has the Hungarian letters ő and ű
-const golos = Golos_Text({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+// The font files are in the repository, because a build that downloads them from Google Fonts can fail.
+// See "Typography" in branding/README.md
+const golos = localFont({
+  src: "../fonts/golos-text.woff2",
+  weight: "400 600",
   variable: "--font-golos",
 });
 
-const russo = Russo_One({
-  subsets: ["latin", "latin-ext"],
+const russo = localFont({
+  src: "../fonts/russo-one.woff2",
   weight: "400",
   variable: "--font-russo",
 });

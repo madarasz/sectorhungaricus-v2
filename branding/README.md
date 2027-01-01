@@ -77,6 +77,8 @@ Colour must not be the only sign of a meaning. For example, each event in the ca
 - Russo One is the font of the concept sheet. It has one weight. Do not use bold or italic with it.
 - Golos Text is an addition. The concept sheet has no body font, and Russo One is hard to read in long text.
 - Both fonts have the Hungarian letters ő and ű.
+- The font files are in `src/fonts/`, with their licenses. `src/app/layout.tsx` loads them. The build does not download fonts.
+- `russo-one.woff2` is the full font, because its license does not let a changed font keep the name "Russo". `golos-text.woff2` has only the Latin letters and the weights 400 to 600.
 - Write headings in sentence case, not in capital letters.
 
 ## Shapes
