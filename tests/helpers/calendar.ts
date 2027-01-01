@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 import { BCP_API_URL, type BcpSearchResult } from '@/lib/bcp';
-import { GOOGLE_CALENDAR_API_URL, TIME_ZONE, type CalendarConfig, type GoogleApiEvent } from '@/lib/calendar';
+import { addDays, dateOf, GOOGLE_CALENDAR_API_URL, TIME_ZONE, type CalendarConfig, type GoogleApiEvent } from '@/lib/calendar';
 import { METAGAMES_RELAY_URL, type MetagamesEvent } from '@/lib/metagames';
 import type { BookingSource, CalendarEventTypeId, CalendarVenue } from '@/types/content';
-import { calendarBlock, type Locale } from './content';
+import { calendarBlock, highlightedEvents, type Locale } from './content';
 
 // Google Calendar answers, so tests do not depend on the live calendar. A later call replaces the earlier answers.
 export async function mockGoogleCalendar(page: Page, items: GoogleApiEvent[]) {
@@ -30,6 +30,16 @@ export function calendarConfig(locale: Locale): CalendarConfig {
 
 export function venueWith(config: CalendarConfig, source: BookingSource): CalendarVenue {
   return config.venues.find(({ booking_source }) => booking_source === source)!;
+}
+
+// First day from today on without a highlighted event (CMS) on it or on the next days. The pages show the real highlighted
+// events also when Google Calendar is a mock, so a test that expects fixed events must use such a day.
+export function quietDay(daysAfter: number): string {
+  const today = dateOf(new Date().toISOString());
+  const busy = highlightedEvents(today).map(({ start }) => dateOf(start));
+  let day = today;
+  while (busy.some((date) => date >= day && date <= addDays(day, daysAfter))) day = addDays(day, 1);
+  return day;
 }
 
 // Time offset of the club at noon of the date, for example "+01:00"

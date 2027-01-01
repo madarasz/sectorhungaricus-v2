@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { test, expect } from './fixtures';
-import { addDays, dateOf } from '@/lib/calendar';
-import { calendarConfig, googleEvent, mockGoogleCalendar, venueWith } from './helpers/calendar';
+import { addDays } from '@/lib/calendar';
+import { calendarConfig, googleEvent, mockGoogleCalendar, quietDay, venueWith } from './helpers/calendar';
 import { fillTemplate, pageContentBlocks, readCollection, type Locale } from './helpers/content';
 
 const HOME = 'welcome-to-sector-hungaricus';
@@ -11,7 +11,7 @@ test.describe('Home page', () => {
   test('next events show one event of each type first and link to the calendar', async ({ page }) => {
     const config = calendarConfig('en');
     const venue = venueWith(config, 'metagames');
-    const today = dateOf(new Date().toISOString());
+    const today = quietDay(5);
     const days = (['club-day', 'club-day', 'beginner', 'club-day', 'tournament'] as const).map((type, i) => ({ type, date: addDays(today, i + 1) }));
     await page.clock.setFixedTime(new Date(`${today}T11:00:00Z`));
     await mockGoogleCalendar(page, days.map(({ type, date }) => googleEvent(config, type, venue, date)));

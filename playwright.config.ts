@@ -44,6 +44,9 @@ export default defineConfig({
           NEXT_DIST_DIR: STATIC_DIR,
           STATIC_DIR,
           PORT: String(STATIC_PORT),
+          // The tests mock Google Calendar, but the page sends no request without a key. This value replaces the key
+          // of .env.local, so the tests have the same result on a computer without a key (GitHub Actions).
+          NEXT_PUBLIC_GOOGLE_CALENDAR_API_KEY: 'e2e-test-key',
         },
       },
 });

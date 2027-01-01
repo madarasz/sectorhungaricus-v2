@@ -4,6 +4,9 @@
 export const BCP_API_URL = 'https://newprod-api.bestcoastpairings.com/v1'
 export const BCP_EVENT_URL = 'https://www.bestcoastpairings.com/event'
 
+// A website that does not answer must not stop the build or the refresh of a page
+export const REQUEST_TIMEOUT_MS = 15_000
+
 const BCP_HEADERS = {
   'client-id': 'web-app',
   env: 'bcp',
@@ -65,7 +68,7 @@ async function bcpGet<T>(path: string): Promise<T> {
   // export does not allow, and 'force-cache' would keep old results in the Next.js data cache between builds.
   // Without a cache option Next.js fetches once in each build.
   const options: RequestInit = typeof window === 'undefined' ? { headers: BCP_HEADERS } : { headers: BCP_HEADERS, cache: 'no-store' }
-  const response = await fetch(`${BCP_API_URL}${path}`, options)
+  const response = await fetch(`${BCP_API_URL}${path}`, { ...options, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   if (!response.ok) {
     throw new Error(`BCP request failed: ${path}: ${response.status} ${response.statusText}`)
   }

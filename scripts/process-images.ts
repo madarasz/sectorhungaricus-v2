@@ -145,18 +145,21 @@ async function getKillTeamImages(): Promise<string[]> {
   }
 }
 
-// Images of the link cards on pages
+// Images of the link cards on pages and subpages
 async function getPageImages(): Promise<string[]> {
-  const contentDir = path.join(process.cwd(), 'content', 'pages');
   const publicDir = path.join(process.cwd(), 'public');
-  const files = (await fs.readdir(contentDir)).filter(file => file.endsWith('.md'));
   const allImages: string[] = [];
 
-  for (const file of files) {
-    const { data } = matter(await fs.readFile(path.join(contentDir, file), 'utf8'));
-    for (const block of data.content_blocks ?? []) {
-      for (const card of block.cards ?? []) {
-        allImages.push(path.join(publicDir, card.image));
+  for (const collection of ['pages', 'subpages']) {
+    const contentDir = path.join(process.cwd(), 'content', collection);
+    const files = (await fs.readdir(contentDir)).filter(file => file.endsWith('.md'));
+
+    for (const file of files) {
+      const { data } = matter(await fs.readFile(path.join(contentDir, file), 'utf8'));
+      for (const block of data.content_blocks ?? []) {
+        for (const card of block.cards ?? []) {
+          allImages.push(path.join(publicDir, card.image));
+        }
       }
     }
   }

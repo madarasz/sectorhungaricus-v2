@@ -5,12 +5,19 @@ interface ArtistBlockProps {
   block: ContentBlock & { type: 'artist_block' }
 }
 
+// Site name of the address, or undefined when the CMS text is not a web address
+function siteName(address: string): string | undefined {
+  if (!/^https?:\/\//.test(address) || !URL.canParse(address)) return undefined
+  return new URL(address).hostname.replace(/^www\./, '')
+}
+
 export default function ArtistBlock({ block }: ArtistBlockProps) {
   if (!block.artistData) {
     return null
   }
 
   const { name, portfolio, does_commission, commission_label, gallery, galleryData } = block.artistData
+  const portfolioSite = portfolio && siteName(portfolio)
 
   return (
     <section className="pt-5 border-t-3 border-charcoal" data-testid="artist-block">
@@ -23,7 +30,7 @@ export default function ArtistBlock({ block }: ArtistBlockProps) {
           </span>
         )}
 
-        {portfolio && (
+        {portfolioSite ? (
           <a
             href={portfolio}
             target="_blank"
@@ -31,8 +38,10 @@ export default function ArtistBlock({ block }: ArtistBlockProps) {
             className="inline-flex items-center min-h-11 md:ml-auto font-semibold underline underline-offset-4 hover:no-underline"
             data-testid="artist-portfolio-link"
           >
-            {new URL(portfolio).hostname.replace(/^www\./, '')}
+            {portfolioSite}
           </a>
+        ) : portfolio && (
+          <span className="md:ml-auto break-all">{portfolio}</span>
         )}
       </div>
 

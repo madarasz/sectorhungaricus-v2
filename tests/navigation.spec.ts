@@ -34,6 +34,22 @@ test.describe('Navigation Tests', () => {
     await expect(button).toHaveAttribute('aria-current', 'true');
   });
 
+  test('menu closes after a click on a link to the current page', async ({ page }) => {
+    await page.goto(lastItem.href);
+    const nav = page.getByTestId('main-nav');
+    const links = nav.locator(`#nav-topic-${topic.slug} a`);
+    await nav.getByRole('button', { name: topic.title, exact: true }).click();
+    await links.last().click();
+    await expect(links.first()).toBeHidden();
+
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/en/');
+    await page.getByTestId('mobile-menu-button').click();
+    await expect(page.getByTestId('mobile-menu')).toBeVisible();
+    await page.locator('header a[href="/en/"]').click();
+    await expect(page.getByTestId('mobile-menu')).toBeHidden();
+  });
+
   test('phone menu opens the topic of the current page and closes after navigation', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(lastItem.href);

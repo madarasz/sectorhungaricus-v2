@@ -1,6 +1,8 @@
 // Event calendar of Metagames, for the reservation links.
 // Used at build time (directly) and in the browser (through the relay netlify/functions/metagames-events.mts).
 
+import { REQUEST_TIMEOUT_MS } from './bcp'
+
 const CALENDAR_PAGE_URL = 'https://www.metagames.hu/versenynaptar'
 export const METAGAMES_RELAY_URL = '/.netlify/functions/metagames-events'
 
@@ -20,7 +22,7 @@ export async function fetchMetagamesEvents(start: string, end: string): Promise<
   const url = typeof window === 'undefined'
     ? `${CALENDAR_PAGE_URL}?-.1-calendar&start=${start}&end=${end}&timezone=Europe%2FBudapest`
     : METAGAMES_RELAY_URL
-  const response = await fetch(url)
+  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   if (!response.ok) throw new Error(`Metagames request failed: ${response.status}`)
   return response.json() as Promise<MetagamesEvent[]>
 }

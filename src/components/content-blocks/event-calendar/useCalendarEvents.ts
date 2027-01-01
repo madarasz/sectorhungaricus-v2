@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CalendarEvent, buildCalendarEvents, dateOf, fetchCalendar } from '@/lib/calendar'
+import { CalendarEvent, buildCalendarEvents, dateOf, fetchGoogleEvents, fetchVenueBookings } from '@/lib/calendar'
 import type { CalendarData } from './loadCalendar'
 
 // Events of the build, then the current events. Today is in the time zone of the club.
@@ -13,12 +13,17 @@ export function useCalendarEvents({ config, highlights, buildSnapshot, buildTime
     setNow(current)
 
     let active = true
-    fetchCalendar(config, current, buildSnapshot.bookings)
-      .then((fresh) => {
-        if (active) setSnapshot(fresh)
+    // The events do not wait for the reservation websites, which can be slow
+    fetchGoogleEvents(config.calendarId, current)
+      .then((google) => {
+        if (active) setSnapshot((earlier) => ({ ...earlier, google }))
       })
       // The page keeps the events of the build
       .catch((error) => console.warn('Could not refresh the calendar events:', error))
+    fetchVenueBookings(config.venues, current, buildSnapshot.bookings)
+      .then((bookings) => {
+        if (active) setSnapshot((earlier) => ({ ...earlier, bookings }))
+      })
     return () => {
       active = false
     }

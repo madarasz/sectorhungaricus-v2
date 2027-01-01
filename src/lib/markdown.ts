@@ -266,10 +266,11 @@ export async function getGameWithSubpages(gameSlug: string, locale?: string) {
   return { game, subpages }
 }
 
-// Topics in the menu order, with the subpages that the menu shows, or with all subpages
+// Topics in the menu order, with the subpages that the menu shows, or with all subpages.
+// A topic without such subpages has an empty list.
 export async function getNavigationTopics(locale: string, { includeHidden = false } = {}): Promise<NavigationTopic[]> {
   const games = (await getAllContent('games', locale)) as unknown as GameContent[]
-  const topics = await Promise.all(games
+  return Promise.all(games
     .sort((a, b) => a.data.order - b.data.order)
     .map(async (game) => {
       const subpages = (await getGameWithSubpages(game.slug, locale)).subpages as unknown as SubpageContent[]
@@ -281,7 +282,6 @@ export async function getNavigationTopics(locale: string, { includeHidden = fals
           .map(({ data }) => ({ title: data['menu-title'] || data.title, href: `/${locale}/${game.slug}/${data.slug}/` })),
       }
     }))
-  return topics.filter((topic) => topic.items.length > 0)
 }
 
 const SITE_SETTINGS_FIELDS = ['menu_label', 'commission_label', 'footer_note', 'not_found_title', 'not_found_text', 'not_found_link'] as const

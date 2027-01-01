@@ -100,6 +100,15 @@ test.describe('Event calendar logic', () => {
     expect(build([], { highlights: [highlight] })).toMatchObject([{ place: 'Győr', address: undefined }]);
   });
 
+  test('removes a highlighted event after its Google end time', () => {
+    const highlight: HighlightedEvent = { slug: 'cup', title: 'Cup', start: '2027-01-23T09:00:00.000Z', url: `${BCP_EVENT_URL}/cup1`, city: 'Győr', type: 'tournament' };
+    // Ends at 22:00 in Budapest
+    const google = { ...googleEvent(config, 'tournament', shopVenue, '2027-01-23', '10:00'), description: highlight.url };
+    const at = (time: string) => build([google], { highlights: [highlight], now: new Date(`2027-01-23T${time}:00Z`) });
+    expect(at('20:59')).toHaveLength(1);
+    expect(at('21:00')).toEqual([]);
+  });
+
   test('reads the parts of a Google location, with the district only in Budapest', () => {
     const label = '{city} {district}. district';
     expect(splitLocation('Klub, Budapest, Kresz Géza u 36, 1132 Magyarország', label)).toEqual({ name: 'Klub', city: 'Budapest XIII. district', street: 'Kresz Géza u 36' });

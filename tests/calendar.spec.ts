@@ -1,17 +1,17 @@
 import { test, expect } from './fixtures';
 import type { Page } from './fixtures';
 import { BCP_EVENT_URL } from '@/lib/bcp';
-import { metagamesEventUrl } from '@/lib/metagames';
-import { addDays, buildCalendarEvents, dateOf, daySuffix, toGoogleEvent, type CalendarEvent } from '@/lib/calendar';
+import { METAGAMES_RELAY_URL, metagamesEventUrl } from '@/lib/metagames';
+import { addDays, buildCalendarEvents, daySuffix, toGoogleEvent, type CalendarEvent } from '@/lib/calendar';
 import { calendarBlock, fillTemplate, highlightedEvents, markdownHeadings, markdownListTerms, pageContentBlocks, type Locale } from './helpers/content';
-import { calendarConfig, failGoogleCalendar, googleEvent, mockBcpSearch, mockGoogleCalendar, mockMetagames, venueWith } from './helpers/calendar';
+import { calendarConfig, failGoogleCalendar, googleEvent, mockBcpSearch, mockGoogleCalendar, mockMetagames, quietDay, venueWith } from './helpers/calendar';
 
 const LIST_STEP = 8;
 
-// Opens the calendar at noon of today with 12 events from tomorrow on. The first one has a BCP event, the second one a Metagames event.
+// Opens the calendar at noon of a day without highlighted events on it and on the next day, with 12 events from tomorrow on. The first one has a BCP event, the second one a Metagames event.
 async function openCalendar(page: Page, locale: Locale, query = ''): Promise<{ events: CalendarEvent[]; today: string }> {
   const config = calendarConfig(locale);
-  const today = dateOf(new Date().toISOString());
+  const today = quietDay(1);
   const now = new Date(`${today}T11:00:00Z`);
   const bcpVenue = venueWith(config, 'bcp');
   const metagames = venueWith(config, 'metagames');
@@ -146,6 +146,17 @@ test.describe('Calendar Page Tests', () => {
     [first, second, third] = await boxes(360);
     expect(second.top).toBeGreaterThan(first.bottom);
     expect(third.top).toBeGreaterThan(second.bottom);
+  });
+
+  test('shows the Google events before a slow reservation website answers', async ({ page }) => {
+    const config = calendarConfig('en');
+    const today = quietDay(1);
+    await page.clock.setFixedTime(new Date(`${today}T11:00:00Z`));
+    await mockGoogleCalendar(page, [googleEvent(config, 'club-day', venueWith(config, 'metagames'), addDays(today, 1))]);
+    // No answer
+    await page.route(`**${METAGAMES_RELAY_URL}`, () => {});
+    await page.goto('/en/calendar/');
+    await expect(page.getByTestId('next-event').locator('time')).toHaveAttribute('datetime', addDays(today, 1));
   });
 
   test('page keeps its content when Google Calendar fails', async ({ page }) => {

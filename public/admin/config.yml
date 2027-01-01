@@ -69,7 +69,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - {label: "Name", name: "name", widget: "string"}
-      - {label: "Portfolio URL", name: "portfolio", widget: "string", required: false}
+      - {label: "Portfolio URL", name: "portfolio", widget: "string", required: false, pattern: ["^https?://[^\\s/]+", "Must start with https://"]}
       - {label: "Does Commission", name: "does_commission", widget: "boolean", default: false}
       - label: "Gallery"
         name: "gallery"

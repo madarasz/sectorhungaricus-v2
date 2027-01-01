@@ -167,7 +167,7 @@ function findBooking(bookings: Booking[], venue: CalendarVenue | undefined, date
   return sameDay.find((booking) => booking.time === time) ?? (venue?.booking_source === 'metagames' ? sameDay[0] : undefined)
 }
 
-function fromGoogle(event: GoogleEvent, bookings: Booking[], { eventTypes, venues, districtLabel }: CalendarConfig): CalendarEvent & { bcpId?: string } {
+function fromGoogle(event: GoogleEvent, bookings: Booking[], { eventTypes, venues, districtLabel }: CalendarConfig): CalendarEvent & { bcpId?: string; end: string } {
   const venue = findVenue(event.location, venues)
   const { name, city, street } = splitLocation(event.location, districtLabel)
   const date = dateOf(event.start)
@@ -184,6 +184,7 @@ function fromGoogle(event: GoogleEvent, bookings: Booking[], { eventTypes, venue
     address: venue ? [city, street].filter(Boolean).join(', ') || undefined : street,
     url: booking?.url ?? (event.bcpId ? `${BCP_EVENT_URL}/${event.bcpId}` : undefined),
     bcpId: bcpIdOf(booking?.url) ?? event.bcpId,
+    end: event.end,
   }
 }
 
@@ -192,15 +193,17 @@ export function buildCalendarEvents({ google, bookings }: CalendarSnapshot, high
   const today = dateOf(now.toISOString())
   const googleEvents = google
     .filter(({ title }) => containsText(title, config.titleWords))
-    .filter(({ end }) => !end.includes('T') || new Date(end) > now)
     .map((event) => fromGoogle(event, bookings, config))
+  const isFinished = (end: string) => end.includes('T') && new Date(end) <= now
 
   const merged = new Set<string>()
-  const highlightEvents = highlights.map((highlight): CalendarEvent => {
+  const highlightEvents = highlights.flatMap((highlight): CalendarEvent[] => {
     const bcpId = bcpIdOf(highlight.url)
     const same = bcpId ? googleEvents.find((event) => event.bcpId === bcpId) : undefined
     if (same) merged.add(same.id)
-    return {
+    // Only Google has the end time of a highlighted event
+    if (same && isFinished(same.end)) return []
+    return [{
       id: highlight.slug,
       title: highlight.title,
       type: config.eventTypes.find(({ id }) => id === highlight.type),
@@ -210,10 +213,10 @@ export function buildCalendarEvents({ google, bookings }: CalendarSnapshot, high
       place: same?.place || highlight.city,
       address: same?.address,
       url: highlight.url || undefined,
-    }
+    }]
   })
 
-  return [...googleEvents.filter(({ id }) => !merged.has(id)), ...highlightEvents]
+  return [...googleEvents.filter(({ id, end }) => !merged.has(id) && !isFinished(end)), ...highlightEvents]
     .filter(({ date }) => date >= today)
     .map(({ id, title, type, date, time, endTime, place, address, url }) => ({ id, title, type, date, time, endTime, place, address, url }))
     .sort((a, b) => `${a.date} ${a.time ?? ''}`.localeCompare(`${b.date} ${b.time ?? ''}`))
@@ -227,7 +230,11 @@ export function nextOfEachType(events: CalendarEvent[], count: number): Calendar
   return events.filter((event) => chosen.includes(event))
 }
 
-async function fetchGoogleEvents(calendarId: string, now: Date, end: Date): Promise<GoogleEvent[]> {
+function endOfPeriod(now: Date): Date {
+  return new Date(now.getTime() + DAYS_AHEAD * DAY_MS)
+}
+
+export async function fetchGoogleEvents(calendarId: string, now: Date): Promise<GoogleEvent[]> {
   const key = process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_API_KEY
   if (!key) throw new Error('NEXT_PUBLIC_GOOGLE_CALENDAR_API_KEY is not set')
   const query = new URLSearchParams({
@@ -235,8 +242,9 @@ async function fetchGoogleEvents(calendarId: string, now: Date, end: Date): Prom
     singleEvents: 'true',
     orderBy: 'startTime',
     maxResults: '250',
-    timeMin: now.toISOString(),
-    timeMax: end.toISOString(),
+    // Also the events that finished today: buildCalendarEvents needs their end time to remove the highlighted event
+    timeMin: new Date(now.getTime() - DAY_MS).toISOString(),
+    timeMax: endOfPeriod(now).toISOString(),
   })
   // The browser sends its own Referer header, and it must not use an old answer (see bcpGet)
   const options: RequestInit = typeof window === 'undefined' ? { headers: { Referer: API_KEY_REFERER } } : { cache: 'no-store' }
@@ -259,22 +267,24 @@ async function fetchBookings(source: BookingSource, search: string, now: Date, e
   return events.map(({ id, eventDate }) => ({ source, search, url: `${BCP_EVENT_URL}/${id}`, date: dateOf(eventDate), time: timeOf(eventDate) }))
 }
 
-// Fails when Google Calendar fails. When a reservation website fails, its earlier links stay.
-export async function fetchCalendar({ calendarId, venues }: CalendarConfig, now: Date, earlier: Booking[] = []): Promise<CalendarSnapshot> {
-  const end = new Date(now.getTime() + DAYS_AHEAD * DAY_MS)
-  const [google, ...bookings] = await Promise.all([
-    fetchGoogleEvents(calendarId, now, end),
-    ...venues.map(async ({ booking_source: source, booking_search: search }) => {
-      if (!source || !search) return []
-      try {
-        return await fetchBookings(source, search, now, end)
-      } catch (error) {
-        console.warn(`Could not load the reservation pages (${source}):`, error)
-        return earlier.filter((booking) => booking.source === source && booking.search === search)
-      }
-    }),
-  ])
-  return { google, bookings: bookings.flat() }
+// Reservation pages of the venues. When a reservation website fails, its earlier links stay.
+export async function fetchVenueBookings(venues: CalendarVenue[], now: Date, earlier: Booking[] = []): Promise<Booking[]> {
+  const bookings = await Promise.all(venues.map(async ({ booking_source: source, booking_search: search }) => {
+    if (!source || !search) return []
+    try {
+      return await fetchBookings(source, search, now, endOfPeriod(now))
+    } catch (error) {
+      console.warn(`Could not load the reservation pages (${source}):`, error)
+      return earlier.filter((booking) => booking.source === source && booking.search === search)
+    }
+  }))
+  return bookings.flat()
+}
+
+// Fails when Google Calendar fails
+export async function fetchCalendar({ calendarId, venues }: CalendarConfig, now: Date): Promise<CalendarSnapshot> {
+  const [google, bookings] = await Promise.all([fetchGoogleEvents(calendarId, now), fetchVenueBookings(venues, now)])
+  return { google, bookings }
 }
 
 // --- Dates on the page ---

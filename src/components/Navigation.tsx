@@ -47,6 +47,7 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
     setOpenTopic(null)
   }
 
+  // A link to the current page does not change the path, so the links also close the menu
   useEffect(closeAll, [pathname])
 
   useEffect(() => {
@@ -101,6 +102,7 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
       <div className="page-width flex items-center gap-3 lg:gap-8 h-[4.75rem] lg:h-24 font-semibold">
         <Link
           href={getLocalizedPath('/', locale)}
+          onClick={closeAll}
           className="mr-auto flex items-center gap-2.5 lg:gap-3.5 min-h-11 font-display text-[1.125rem] lg:text-[1.375rem] whitespace-nowrap"
         >
           <Image
@@ -116,7 +118,7 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
         </Link>
 
         <nav aria-label={menuLabel} className="hidden lg:flex items-center gap-7" data-testid="main-nav">
-          <Link href={calendarHref} className="nav-item" aria-current={isSamePath(pathname, calendarHref) ? 'page' : undefined}>
+          <Link href={calendarHref} onClick={closeAll} className="nav-item" aria-current={isSamePath(pathname, calendarHref) ? 'page' : undefined}>
             {calendarTitle}
           </Link>
 
@@ -142,6 +144,7 @@ export default function Navigation({ calendarTitle, aboutTitle, supportTitle, me
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      onClick={closeAll}
                       className="menu-item px-5"
                       aria-current={isSamePath(pathname, item.href) ? 'page' : undefined}
                     >

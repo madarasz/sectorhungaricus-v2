@@ -182,7 +182,7 @@ Request:
 
 ```
 GET https://www.googleapis.com/calendar/v3/calendars/{calendarId}/events
-    ?key={apiKey}&singleEvents=true&orderBy=startTime&timeMin={now}&timeMax={end}
+    ?key={apiKey}&singleEvents=true&orderBy=startTime&timeMin={one day ago}&timeMax={end}
 ```
 
 `singleEvents=true` changes a repeating event into single dates. The current calendar has 4 repeating events.

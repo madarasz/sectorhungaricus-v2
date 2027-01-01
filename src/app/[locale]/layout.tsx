@@ -3,6 +3,7 @@ import { Locale } from "@/lib/locale-utils";
 import Navigation from "@/components/Navigation";
 import { getMarkdownContent, getNavigationTopics, getSiteSettings } from "@/lib/markdown";
 import { BASE_URL, SITE_NAME, DISCORD_INVITE_URL } from "@/lib/seo";
+import { NavigationTopic } from "@/types/content";
 import JsonLd from "@/components/JsonLd";
 import Footer from "@/components/Footer";
 
@@ -46,6 +47,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     getSiteSettings(validLocale),
   ])
 
+  // The menu and the footer do not show a topic without links
+  const withItems = (list: NavigationTopic[]) => list.filter(({ items }) => items.length > 0)
+
   const organizationLd = {
     '@context': 'https://schema.org',
     '@type': 'SportsOrganization',
@@ -76,7 +80,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         aboutTitle={aboutTitle}
         supportTitle={supportTitle}
         menuLabel={settings.menu_label}
-        topics={topics}
+        topics={withItems(topics)}
       />
       <main className="min-h-screen">
         {children}
@@ -87,7 +91,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         aboutTitle={aboutTitle}
         supportTitle={supportTitle}
         note={settings.footer_note}
-        topics={sitemapTopics}
+        topics={withItems(sitemapTopics)}
       />
     </LocaleProvider>
   );
