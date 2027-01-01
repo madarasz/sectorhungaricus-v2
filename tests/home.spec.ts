@@ -71,7 +71,8 @@ test.describe('Home page', () => {
 
   for (const width of [360, 1280]) test(`${width}px: an image with an artist shows the name below the base on hover and focus`, async ({ page }) => {
     const banners = pageContentBlocks(HOME, 'en').filter(({ type }) => type === 'banner_block');
-    const bannerIndex = banners.findIndex(({ images }) => images?.some(({ artist }) => artist));
+    // On a phone the banner with the logo does not show the names
+    const bannerIndex = banners.findIndex(({ images, show_logo }) => images?.some(({ artist }) => artist) && !(show_logo && width < 768));
     test.skip(bannerIndex === -1, 'No banner image has an artist');
     const imageIndex = banners[bannerIndex].images!.findIndex(({ artist }) => artist);
     const { name } = imageArtist(banners[bannerIndex].images![imageIndex].artist!);
@@ -99,6 +100,16 @@ test.describe('Home page', () => {
       expect(text.x).toBeGreaterThanOrEqual(0);
       expect(text.x + text.width).toBeLessThanOrEqual(width);
     }).toPass();
+  });
+
+  test('the banner with the logo shows the names of the artists only from the tablet size', async ({ page }) => {
+    await page.goto('/en/');
+    const credits = page.getByTestId('banner').first().locator('figcaption');
+    test.skip(await credits.count() === 0, 'No image of the banner has an artist');
+    for (const width of [360, 767, 768]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(credits.first()).toHaveCSS('display', width < 768 ? 'none' : 'block');
+    }
   });
 
   test('each link card ends with its link label', async ({ page }) => {

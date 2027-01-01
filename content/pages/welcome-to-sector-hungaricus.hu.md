@@ -35,7 +35,8 @@ content_blocks:
       - label: Válassz Kill Teamet
         link: /hu/kill-team/choose-a-team/
     images:
-      - image: /uploads/cutout-angels-of-death.webp
+      - image: /uploads/cutout-plague-marines.webp
+        artist: map-does_commission-true-name-fogtunder-portfolio-https-discord-com-channels-me-1257717324056887397-gallery-artist-fogtunder
       - image: /uploads/cutout-wrecka-krew-mack.webp
         artist: mack
       - image: /uploads/cutout-hernkyn-yaegirs.webp

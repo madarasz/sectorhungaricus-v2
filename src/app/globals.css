@@ -316,13 +316,15 @@ body {
 }
 
 /* Banner without the logo: a row of images that the lower edge crops.
-   A narrow screen shows fewer images. An image that the right edge crops looks like a list that can scroll. */
+   A narrow screen shows fewer images. An image that the right edge crops looks like a list that can scroll.
+   On a phone the images move up less and the space above is smaller: an image that moves up can cover the edge of the button. */
 .banner-images {
+  --credit-lift: -4.25rem;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.5rem;
-  margin: 5.5rem 0 -2.5rem;
+  margin: 3.5rem 0 -2.5rem;
 }
 
 .banner-images figure {
@@ -355,12 +357,14 @@ body {
   z-index: 1;
 }
 
+/* The figure gets the pointer, so that a button below the moved image still works */
 .credited-image {
   position: relative;
+  pointer-events: none;
 }
 
 .banner-images figure:is(:hover, :focus) .credited-image {
-  translate: 0 var(--credit-lift, -5.25rem);
+  translate: 0 var(--credit-lift);
 }
 
 .image-credit {
@@ -398,13 +402,10 @@ body {
   gap: 0;
 }
 
-/* The right image is at the edge of the screen, so a centred name does not fit.
-   !important: the centre of the base is an inline style. */
-@media (max-width: 35.99rem) {
-  .banner-hero .banner-images figure:nth-child(2) .image-credit {
-    left: auto !important;
-    right: 0;
-    translate: none;
+/* The small images have no space for the name of the artist */
+@media (max-width: 47.99rem) {
+  .banner-hero .image-credit {
+    display: none;
   }
 }
 
@@ -412,6 +413,11 @@ body {
   .banner-buttons {
     flex-flow: row wrap;
     align-items: center;
+  }
+
+  .banner-images {
+    --credit-lift: -5.25rem;
+    margin-top: 5.5rem;
   }
 }
 
