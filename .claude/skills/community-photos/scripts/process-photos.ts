@@ -30,6 +30,8 @@ interface Recipe {
   leader?: Photo
   cutout?: boolean
   tiles?: Tile[]
+  // Three tiles only: part of the montage height (0 to 1) that the merged lower row gets, 0.5 = equal rows
+  lower_row?: number
 }
 
 interface Model {
@@ -165,17 +167,20 @@ async function writeLeader(model: Model, file: string) {
 }
 
 // Close-ups with the same thin frames as the store photos: 2x2, or with three tiles the last one fills the lower row
-async function writeMontage(tiles: Tile[], models: Model[], file: string) {
+async function writeMontage(tiles: Tile[], models: Model[], lowerRow: number, file: string) {
   const margin = 6
   const gap = 20
   const columnWidth = (VISIBLE_WIDTH - 2 * margin - gap) / 2
-  const height = (CANVAS.height - 2 * margin - gap) / 2
-  const frame = (width: number, fill: string, stroke: string) =>
+  const rowsHeight = CANVAS.height - 2 * margin - gap
+  const lowerHeight = Math.round(rowsHeight * lowerRow)
+  const upperHeight = rowsHeight - lowerHeight
+  const frame = (width: number, height: number, fill: string, stroke: string) =>
     Buffer.from(`<svg width="${width}" height="${height}"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`)
 
   const images = await Promise.all(tiles.map(async (tile, index) => {
     const model = models[index]
     const width = tiles.length === 3 && index === 2 ? 2 * columnWidth + gap : columnWidth
+    const height = index < 2 ? upperHeight : lowerHeight
     const cropWidth = Math.round(tile.width * model.width)
     const cropHeight = Math.round(cropWidth * height / width)
     const left = Math.round(tile.x * model.width - cropWidth / 2)
@@ -186,13 +191,13 @@ async function writeMontage(tiles: Tile[], models: Model[], file: string) {
     const crop = await sharpened(sharp(padded).extract({ left: left + padding.left, top: top + padding.top, width: cropWidth, height: cropHeight })
       .resize(width, height)).flatten({ background: '#FFFFFF' }).png().toBuffer()
     const input = await sharp(crop).composite([
-      { input: frame(width, '#FFFFFF', '#FFFFFF'), blend: 'dest-in' },
-      { input: frame(width, 'none', '#B5B5B5') },
+      { input: frame(width, height, '#FFFFFF', '#FFFFFF'), blend: 'dest-in' },
+      { input: frame(width, height, 'none', '#B5B5B5') },
     ]).png().toBuffer()
     return {
       input,
       left: (CANVAS.width - VISIBLE_WIDTH) / 2 + margin + (index % 2) * (columnWidth + gap),
-      top: margin + Math.floor(index / 2) * (height + gap),
+      top: margin + (index < 2 ? 0 : upperHeight + gap),
     }
   }))
   await canvas('#FFFFFF').composite(images).jpeg({ quality: 92 }).toFile(file)
@@ -283,6 +288,9 @@ async function main() {
     throw new Error(`Unknown team "${recipe.slug}". Run the script from the root of the repository.`)
   }
   if (recipe.tiles && ![3, 4].includes(recipe.tiles.length)) throw new Error('The montage must have 3 or 4 tiles')
+  const lowerRow = recipe.lower_row ?? 0.5
+  if (lowerRow !== 0.5 && recipe.tiles?.length !== 3) throw new Error('lower_row is only for a montage of 3 tiles')
+  if (!(lowerRow >= 0.4 && lowerRow <= 0.7)) throw new Error('lower_row must be between 0.4 and 0.7')
 
   // Paths in the recipe are relative to the recipe. The masks go next to it, so you can check them.
   const recipeDir = path.dirname(path.resolve(recipeFile))
@@ -306,7 +314,7 @@ async function main() {
   if (recipe.tiles) {
     const models: Model[] = []
     for (const tile of recipe.tiles) models.push(await load(tile))
-    await writeMontage(recipe.tiles, models, output(`killteam-${recipe.slug}-montage.jpg`))
+    await writeMontage(recipe.tiles, models, lowerRow, output(`killteam-${recipe.slug}-montage.jpg`))
   }
 }
 

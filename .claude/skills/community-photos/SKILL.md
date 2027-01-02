@@ -10,7 +10,7 @@ Input: photos of painted miniatures of one team, and the name of the artist. Out
 | File in `public/uploads/` | Content | Where the site shows it |
 |---|---|---|
 | `killteam-<slug>-leader.jpg` | Full model of the team leader on white | `image`: team card and first image of the team details |
-| `killteam-<slug>-montage.jpg` | 2x2 close-ups of four other models, or two close-ups above one wide group photo | `second_image`: second image of the team details |
+| `killteam-<slug>-montage.jpg` | 2x2 close-ups of four other models, or two close-ups above one team photo (the two lower tiles merged) | `second_image`: second image of the team details |
 | `cutout-<slug>.webp` | Leader as a paper sticker, transparent background | Banners of the Home page |
 
 `scripts/process-photos.ts` makes the files from a recipe (JSON). You decide which photo goes where, set the crops, and check the result by eye.
@@ -31,7 +31,9 @@ Look at each photo with Read.
 
 - **Leader**: the operative with the leader role in the team rules (for example the Visionary in Nemesis Claw). It is often the most decorated model. If you are not sure, ask the user.
 - **Montage**: four different models, not the leader. Prefer front views, sharp faces, and different poses and weapons. Do not use a view from behind if there are four others.
-- **Group photo**: if one photo shows two or three models side by side, give three tiles. The last tile then fills the full lower row.
+- **Team photo**: if one photo shows the full team, or two or more models together, suggest to merge the two lower tiles of the 2x2 pattern for it. Give three tiles: two close-ups, then the team photo. The last tile fills the full lower row. A team photo in a single tile makes the models too small.
+  - The leader can be in the team photo. For the close-ups, use the sharpest photos of single models.
+  - With four or more models, or models in two rows, make the lower row taller with `lower_row` (0.6 is a good start).
 - If there are not sufficient photos for one of these layouts, make only the leader image and keep the `second_image` field empty. Do not mix community photos with store photos: the credit is for both images.
 
 ## Step 3: Write the recipe
@@ -52,11 +54,26 @@ Save `recipe.json` next to the photos. Paths are relative to the recipe.
 }
 ```
 
+For a montage with a team photo, give three tiles and, if necessary, `lower_row`:
+
+```json
+{
+  "slug": "murderwing",
+  "lower_row": 0.6,
+  "tiles": [
+    { "src": "3.webp", "x": 0.47, "y": 0.4, "width": 0.8 },
+    { "src": "4.webp", "x": 0.51, "y": 0.35, "width": 0.78 },
+    { "src": "1.webp", "x": 0.51, "y": 0.49, "width": 1.26 }
+  ]
+}
+```
+
 All positions are parts of the photo, from 0 (left, top) to 1 (right, bottom).
 
 | Field | Use |
 |---|---|
-| `x`, `y`, `width` (tiles) | Centre and width of the close-up. The height follows (about 0.83 × the width in pixels, or 0.41 × for the wide tile of a three-tile montage). Show the head, the chest and the weapon, with the face in the upper half. Cut the legs and the base. |
+| `x`, `y`, `width` (tiles) | Centre and width of the close-up. The height follows (about 0.83 × the width in pixels, or 0.4 × for the merged tile of a three-tile montage; with `lower_row` 0.6: 0.66 × and 0.49 ×). For a close-up, show the head, the chest and the weapon, with the face in the upper half. Cut the legs and the base. For a team photo, show all models in full, with their bases. `width` can be more than 1: the rest of the tile is white. |
+| `lower_row` (recipe) | Only with three tiles: part of the montage height for the merged lower row, 0.4 to 0.7. Default 0.5 (equal rows). |
 | `holes` | Areas `[left, top, right, bottom]` where background is visible through the model, for example inside a ring or between an arm and the body. The script makes light grey pixels there transparent. Keep the areas small, away from skulls and white armour. |
 | `brightness`, `saturation` | Correction after the automatic adjustment, 1 = no change. Stay between 0.85 and 1.15. |
 | `white_balance: false` | For a photo with a coloured background. |
@@ -66,7 +83,7 @@ All positions are parts of the photo, from 0 (left, top) to 1 (right, bottom).
 
 ## Step 4: Run and check
 
-Run from the root of the repository:
+Run from the root of the repository. The script replaces files with the same name. If `public/uploads/cutout-<slug>.webp` already exists (for example from a different artist), copy it to the scratchpad before the run. After the run, rename the new cutout to `cutout-<slug>-<artist>.webp` and put the old file back.
 
 ```bash
 npx tsx .claude/skills/community-photos/scripts/process-photos.ts <scratchpad>/<folder>/recipe.json
@@ -78,8 +95,8 @@ Open each output with Read. For the cutout, put it on a colour first: `magick cu
 
 - **Mask**: no weapon tip, antenna or hair is missing, and no grey background is left in gaps. Fix with `holes` or `mask`.
 - **Leader**: the full model is visible and the base is at the lower edge.
-- **Montage**: each face is clear, all models have a similar size, and no important part is cut off.
-- **Colours**: the four tiles and the leader look like one set. White is neutral, blacks have detail, and reds and blues do not glow. The paint colours must stay true to the artist's work: adjust light, do not repaint.
+- **Montage**: each face is clear, the close-ups have a similar size, and no important part is cut off. In a team photo, all models are complete and as large as possible.
+- **Colours**: the tiles and the leader look like one set. White is neutral, blacks have detail, and reds and blues do not glow. The paint colours must stay true to the artist's work: adjust light, do not repaint.
 
 Change the recipe and run again until all points are correct. Two or three runs are normal.
 

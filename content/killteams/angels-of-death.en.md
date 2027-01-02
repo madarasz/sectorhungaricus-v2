@@ -19,7 +19,8 @@ style:
   - tough
   - high-damage
 legal_until: 2028
-image: https://www.warhammer.com/app/resources/catalog/product/threeSixty/60010199071_KTStarterSetAngelsOfDeathKillTeamOTT1360/01-01.jpg?fm=webp&w=892
-second_image: https://www.warhammer.com/app/resources/catalog/product/920x950/60010199071_ENGKTStarterSet6.jpg?fm=webp&w=892&h=920
+image: /uploads/killteam-angels-of-death-leader.jpg
+second_image: /uploads/killteam-angels-of-death-montage.jpg
+image_artist: bushi
 ---
 Genetically modified transhuman warriors, space marines are amongst Humanity’s most elite fighting forces. This is a generic space marine team from the Imperium. They have various chapter tactic options, a flexible roster that can be suited to both melee and ranged combat. Their sturdy operatives tolerate mistakes, and their simple rules make them one of the best beginner-friendly team.

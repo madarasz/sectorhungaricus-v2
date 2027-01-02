@@ -13,6 +13,11 @@ const BUTTON = 'inline-flex items-center justify-center min-h-14 px-7 font-displ
 const RED_BUTTON = `${BUTTON} bg-red text-cream`
 const OUTLINE_BUTTON = `${BUTTON} border-3 border-charcoal`
 
+const DAY_SIZE = 'text-[clamp(9.5rem,27vw,27rem)]'
+// The line above the day makes the day smaller: (height of the line + its margin) / line height of the day.
+// Thus the date has the same height in all languages, and the page does not jump on a language switch
+const DAY_SIZE_WITH_LINE_ABOVE = 'text-[calc(clamp(9.5rem,27vw,27rem)-(1.5rem*1.25+1rem)/0.8)] lg:text-[calc(clamp(9.5rem,27vw,27rem)-(clamp(1.75rem,2.7vw,2.75rem)*1.25+1.25rem)/0.86)]'
+
 export default function NextEvent({ event, today, labels, locale }: NextEventProps) {
   if (!event) {
     return (
@@ -47,7 +52,7 @@ export default function NextEvent({ event, today, labels, locale }: NextEventPro
           {labels.date_above && (
             <span className="block mb-4 lg:mb-5 text-2xl lg:text-[clamp(1.75rem,2.7vw,2.75rem)] leading-tight first-letter:uppercase">{dateText(labels.date_above)}</span>
           )}
-          <span className="block -ml-[0.03em] text-[clamp(9.5rem,27vw,27rem)] leading-[0.8] lg:leading-[0.86]">
+          <span className={`block -ml-[0.03em] leading-[0.8] lg:leading-[0.86] ${labels.date_above ? DAY_SIZE_WITH_LINE_ABOVE : DAY_SIZE}`}>
             {Number(date.slice(8))}
             {/* Letters are small, a dot has the full size */}
             {/\p{L}/u.test(suffix) ? <span className="text-[0.3em] leading-none">{suffix}</span> : suffix}

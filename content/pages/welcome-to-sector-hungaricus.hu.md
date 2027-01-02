@@ -35,15 +35,18 @@ content_blocks:
       - label: Válassz Kill Teamet
         link: /hu/kill-team/choose-a-team/
     images:
-      - image: /uploads/cutout-plague-marines.webp
-        artist: map-does_commission-true-name-fogtunder-portfolio-https-discord-com-channels-me-1257717324056887397-gallery-artist-fogtunder
+      - image: /uploads/cutout-angels-of-death-bushi.webp
+        artist: bushi
       - image: /uploads/cutout-wrecka-krew-mack.webp
         artist: mack
-      - image: /uploads/cutout-hernkyn-yaegirs.webp
-      - image: /uploads/cutout-legion-of-the-damned.webp
+      - image: /uploads/cutout-mandrakes.webp
+        artist: map-does_commission-true-name-fogtunder-portfolio-https-discord-com-channels-me-1257717324056887397-gallery-artist-fogtunder
+      - image: /uploads/cutout-plague-marines.webp
+        artist: map-does_commission-true-name-fogtunder-portfolio-https-discord-com-channels-me-1257717324056887397-gallery-artist-fogtunder
       - image: /uploads/cutout-murderwing-mack.webp
         artist: mack
-      - image: /uploads/cutout-wolf-scouts.webp
+      - image: /uploads/cutout-brood-brothers-gabf.webp
+        artist: map-does_commission-true-name-gabd-gallery-artist-gabf-portfolio-https-discord-com-channels-me-1114452166007074816
   - type: link_cards
     cards:
       - image: /uploads/kt-orks-csrphgqe.jpg

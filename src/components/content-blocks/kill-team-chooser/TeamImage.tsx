@@ -10,10 +10,8 @@ const SPIN_ZOOM_CLASS_NAME = 'scale-[1.35] origin-[50%_55%]'
 // Per team zoom: the base of the model touches the bottom of the card and no part of the model is cut off.
 // Write full class names: Tailwind only finds classes that appear literally in the code.
 const TEAM_SPIN_ZOOM_CLASS_NAMES: Record<string, string> = {
-  'angels-of-death': 'scale-[1.39] origin-[60.8%_63.3%]',
   'battleclade': 'scale-[1.30] origin-[69.7%_58.9%]',
   'blooded': 'scale-[1.69] origin-[45.1%_61.0%]',
-  'brood-brothers': 'scale-[1.34] origin-[71.3%_30.1%]',
   'celestian-insidiants': 'scale-[1.53] origin-[16.4%_54.2%]',
   'chaos-cult': 'scale-[1.03] origin-[-50.3%_-78.9%]',
   'corsair-voidscarred': 'scale-[1.17] origin-[39.1%_56.5%]',
@@ -32,7 +30,6 @@ const TEAM_SPIN_ZOOM_CLASS_NAMES: Record<string, string> = {
   'inquisitorial-agents': 'scale-[1.22] origin-[39.0%_17.7%]',
   'kasrkin': 'scale-[1.52] origin-[40.6%_53.0%]',
   'legionaries': 'scale-[1.53] origin-[45.7%_38.7%]',
-  'murderwing': 'scale-[1.24] origin-[64.3%_63.7%]',
   'pathfinders': 'scale-[1.44] origin-[55.3%_42.6%]',
   'phobos-strike-team': 'scale-[1.08] origin-[-40.2%_37.0%]',
   'ratlings': 'scale-[1.42] origin-[43.0%_73.8%]',
